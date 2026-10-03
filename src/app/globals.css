@@ -1,0 +1,954 @@
+@import "tailwindcss";
+
+
+/*
+==================================================
+ DESIGN TOKENS
+ سیستم رنگ پروژه MarketController
+==================================================
+
+Brand:
+- Indigo = هویت اصلی محصول
+- Gold = هویت بازار طلا و Accent
+
+Product:
+- Market
+- AI
+- Analysis
+- Alerts
+- Multi-market
+
+هدف:
+ساخت یک Design System حرفه‌ای، مدرن و قابل توسعه
+برای یک پلتفرم Market Intelligence و تحلیل بازار.
+
+==================================================
+*/
+
+
+:root {
+
+
+/*
+==================================================
+ BRAND
+ رنگ‌های اصلی هویت برند
+==================================================
+
+استفاده:
+- Logo
+- Primary Button
+- Main CTA
+- Active Navigation
+- مهم‌ترین عناصر تعاملی
+
+Primary دیگر طلایی نیست.
+
+Indigo به عنوان رنگ اصلی برند انتخاب شده
+تا محصول از ظاهر سنتی پلتفرم‌های مالی
+و کپی‌های TradingView فاصله بگیرد.
+
+==================================================
+*/
+
+
+--color-brand-primary: #3366FF;
+/* رنگ اصلی برند */
+
+
+--color-brand-primary-hover: #2952CC;
+/* Hover برای عناصر Primary */
+
+--color-brand-primary-active: #1F3D99;
+/* Active / Pressed */
+
+--color-brand-primary-soft: #EEF2FF;
+/* پس‌زمینه بسیار ملایم برند */
+
+--color-brand-primary-subtle: #E0E7FF;
+/* پس‌زمینه ملایم‌تر برای Badge و State */
+
+
+
+/*
+==================================================
+ GOLD ACCENT
+ رنگ اختصاصی بازار طلا
+==================================================
+
+استفاده:
+- Gold Market
+- Gold Price
+- Gold-related indicators
+- Accent
+- Iconهای مرتبط با طلا
+- بخش‌های اختصاصی Gold
+
+نکته:
+طلایی Accent است، نه Primary.
+
+==================================================
+*/
+
+
+--color-accent-gold: #D4AF37;
+/* طلایی اصلی */
+
+--color-accent-gold-hover: #B8941F;
+/* Hover طلایی */
+
+--color-accent-gold-soft: #F8F1D7;
+/* پس‌زمینه ملایم طلایی */
+
+--color-accent-gold-muted: #E8DFAF;
+/* طلایی کم‌رنگ برای Border / Divider */
+
+
+
+/*
+==================================================
+ MARKET
+ رنگ‌های مخصوص اطلاعات بازار
+==================================================
+
+استفاده:
+- قیمت بالا رفت
+- قیمت پایین آمد
+- سود
+- ضرر
+- تغییرات بازار
+- نمودار
+- Market Cards
+
+این رنگ‌ها باید در کل محصول ثابت باشند.
+
+==================================================
+*/
+
+
+--color-market-positive: #22C55E;
+/* افزایش قیمت، سود، رشد */
+
+--color-market-positive-hover: #16A34A;
+/* Hover وضعیت مثبت */
+
+--color-market-positive-bg: #DCFCE7;
+/* پس‌زمینه وضعیت مثبت */
+
+--color-market-positive-text: #15803D;
+/* متن وضعیت مثبت روی Background روشن */
+
+
+--color-market-negative: #EF4444;
+/* کاهش قیمت، ضرر، افت */
+
+--color-market-negative-hover: #DC2626;
+/* Hover وضعیت منفی */
+
+--color-market-negative-bg: #FEE2E2;
+/* پس‌زمینه وضعیت منفی */
+
+--color-market-negative-text: #B91C1C;
+/* متن وضعیت منفی روی Background روشن */
+
+
+--color-market-neutral: #64748B;
+/* وضعیت خنثی / بدون تغییر */
+
+--color-market-neutral-bg: #F1F5F9;
+/* پس‌زمینه وضعیت خنثی */
+
+
+
+/*
+==================================================
+ ALERT
+ هشدارهای مربوط به بازار
+==================================================
+
+استفاده:
+- Price Alert
+- Target Reached
+- Notification
+- Warning
+- Threshold
+
+==================================================
+*/
+
+
+--color-alert-warning: #F59E0B;
+/* هشدار */
+
+--color-alert-warning-hover: #D97706;
+/* Hover هشدار */
+
+--color-alert-warning-bg: #FEF3C7;
+/* پس‌زمینه هشدار */
+
+--color-alert-warning-text: #B45309;
+/* متن هشدار */
+
+
+
+/*
+==================================================
+ AI
+ رنگ‌های اختصاصی قابلیت‌های هوش مصنوعی
+==================================================
+
+استفاده:
+- AI Insights
+- AI Analysis
+- AI Signals
+- AI Recommendations
+- AI Badge
+
+AI از Primary جدا نگه داشته شده
+تا کاربر بتواند قابلیت‌های هوشمند را
+به‌صورت بصری تشخیص دهد.
+
+==================================================
+*/
+
+
+--color-ai-primary: #8B5CF6;
+/* رنگ اصلی AI */
+
+--color-ai-hover: #7C3AED;
+/* Hover AI */
+
+--color-ai-soft: #F3E8FF;
+/* پس‌زمینه AI */
+
+--color-ai-text: #6D28D9;
+/* متن AI */
+
+
+
+/*
+==================================================
+ ANALYSIS
+ رنگ‌های مخصوص تحلیل و داده
+==================================================
+
+استفاده:
+- Technical Analysis
+- Indicators
+- Signals
+- Analysis Cards
+- Data Visualization
+
+==================================================
+*/
+
+
+--color-analysis-primary: #06B6D4;
+/* رنگ اصلی Analysis */
+
+--color-analysis-hover: #0891B2;
+/* Hover Analysis */
+
+--color-analysis-soft: #CFFAFE;
+/* پس‌زمینه Analysis */
+
+--color-analysis-text: #0E7490;
+/* متن Analysis */
+
+
+
+/*
+==================================================
+ MULTI-MARKET
+ رنگ‌های مربوط به بازارهای مختلف
+==================================================
+
+استفاده:
+- Gold
+- Silver
+- Crypto
+- Forex
+- Other Markets
+
+برای جلوگیری از شلوغی بصری،
+این رنگ‌ها فقط برای دسته‌بندی بازارها
+استفاده شوند و جایگزین رنگ‌های
+Positive / Negative نشوند.
+
+==================================================
+*/
+
+
+--color-market-gold: #D4AF37;
+/* Gold */
+
+--color-market-silver: #94A3B8;
+/* Silver */
+
+--color-market-crypto: #F97316;
+/* Crypto */
+
+--color-market-forex: #06B6D4;
+/* Forex */
+
+
+
+/*
+==================================================
+ SURFACE
+ رنگ سطوح رابط کاربری
+==================================================
+
+Surface یعنی هر چیزی که روی صفحه قرار می‌گیرد:
+
+- Page
+- Card
+- Panel
+- Modal
+- Dropdown
+- Table
+
+==================================================
+*/
+
+
+--color-surface-page: #F7F8FA;
+/* پس‌زمینه اصلی سایت */
+
+--color-surface-card: #FFFFFF11;
+/* کارت‌ها */
+
+--color-surface-section: #f2f4f8;
+/* بخش‌های بزرگ صفحه */
+
+--color-surface-elevated: #FFFFFF;
+/* عناصر شناور و Elevated */
+--color-surface-hover: #e9ece6;
+
+--color-surface-active: #9ea8b6;
+
+--color-surface-overlay: rgba(15, 23, 42, 0.08);
+/* Overlay */
+
+
+
+/*
+==================================================
+ TEXT
+ رنگ نوشته‌ها
+==================================================
+
+Hierarchy:
+
+Primary
+Secondary
+Muted
+
+این ساختار باعث می‌شود UI
+بدون استفاده بیش از حد از رنگ
+خوانایی و Hierarchy خوبی داشته باشد.
+
+==================================================
+*/
+
+
+--color-text-primary: #1F2937;
+/* تیترها و متن‌های اصلی */
+
+--color-text-secondary: #475569;
+/* متن معمولی و توضیحات */
+
+--color-text-muted: #64748B;
+/* متن کم‌اهمیت */
+
+--color-text-disabled: #94A3B8;
+/* متن Disabled */
+
+--color-text-inverse: #FFFFFF;
+/* متن روی Background تیره یا Primary */
+
+
+
+/*
+==================================================
+ BORDER
+ خطوط و جداکننده‌ها
+==================================================
+
+استفاده:
+- Card Border
+- Input Border
+- Divider
+- Table Border
+
+Border نباید بیش از حد پررنگ باشد.
+
+==================================================
+*/
+
+
+--color-border-default: #cdcfd4;
+/* Border اصلی */
+
+--color-border-subtle: #F1F5F9;
+/* Border بسیار ملایم */
+
+--color-border-strong: #CBD5E1;
+/* Border پررنگ */
+
+--color-border-focus: #3366FF;
+/* Focus Ring / Input Focus */
+
+
+
+/*
+==================================================
+ STATUS
+ وضعیت‌های عمومی سیستم
+==================================================
+
+این رنگ‌ها مربوط به وضعیت سیستم هستند
+و با Market Positive / Negative تفاوت مفهومی دارند.
+
+==================================================
+*/
+
+
+--color-status-success: #22C55E;
+/* موفقیت */
+
+--color-status-success-bg: #DCFCE7;
+/* پس‌زمینه موفقیت */
+
+
+--color-status-error: #EF4444;
+/* خطا */
+
+--color-status-error-bg: #FEE2E2;
+/* پس‌زمینه خطا */
+
+
+--color-status-info: #3B82F6;
+/* اطلاعات */
+
+--color-status-info-bg: #DBEAFE;
+/* پس‌زمینه اطلاعات */
+
+
+--color-status-warning: #F59E0B;
+/* هشدار */
+
+--color-status-warning-bg: #FEF3C7;
+/* پس‌زمینه هشدار */
+
+
+
+/*
+==================================================
+ DARK MODE VALUES
+ مقادیر مخصوص Dark Theme
+==================================================
+*/
+
+
+--dark-surface-page: #0B0F14;
+/* پس‌زمینه اصلی Dark */
+
+--dark-surface-card: #111827;
+/* کارت Dark */
+
+--dark-surface-section: #151B23;
+/* Section Dark */
+
+--dark-surface-elevated: #1A2230;
+/* عناصر Elevated در Dark */
+
+
+--dark-text-primary: #F8FAFC;
+/* متن اصلی Dark */
+
+--dark-text-secondary: #CBD5E1;
+/* متن ثانویه Dark */
+
+--dark-text-muted: #939ca8;
+/* متن کم‌اهمیت Dark */
+
+--dark-text-disabled: #64748B;
+/* متن Disabled Dark */
+
+
+--dark-border-default: #263241;
+/* Border اصلی Dark */
+
+--dark-border-subtle: #1E293B;
+/* Border ملایم Dark */
+
+--dark-border-strong: #334155;
+/* Border پررنگ Dark */
+
+
+
+/*
+==================================================
+ DARK MARKET VALUES
+ رنگ‌های Market در Dark Mode
+==================================================
+*/
+
+
+--dark-market-positive-bg: #052E16;
+/* پس‌زمینه مثبت */
+
+--dark-market-negative-bg: #450A0A;
+/* پس‌زمینه منفی */
+
+--dark-alert-warning-bg: #451A03;
+/* پس‌زمینه هشدار */
+
+--dark-ai-soft: #2E1065;
+/* پس‌زمینه AI */
+
+--dark-analysis-soft: #083344;
+/* پس‌زمینه Analysis */
+
+--dark-gold-soft: #3A3218;
+/* پس‌زمینه Gold */
+
+
+
+}
+
+
+/*
+==================================================
+ TAILWIND v4 CONNECTION
+ تبدیل Variableها به کلاس‌های Tailwind
+==================================================
+*/
+
+
+@theme inline {
+
+
+/*
+==================================================
+ BRAND
+==================================================
+*/
+
+
+--color-brand-primary: var(--color-brand-primary);
+
+--color-brand-primary-hover:
+var(--color-brand-primary-hover);
+
+--color-brand-primary-active:
+var(--color-brand-primary-active);
+
+--color-brand-primary-soft:
+var(--color-brand-primary-soft);
+
+--color-brand-primary-subtle:
+var(--color-brand-primary-subtle);
+
+
+
+/*
+==================================================
+ GOLD
+==================================================
+*/
+
+
+--color-accent-gold:
+var(--color-accent-gold);
+
+--color-accent-gold-hover:
+var(--color-accent-gold-hover);
+
+--color-accent-gold-soft:
+var(--color-accent-gold-soft);
+
+--color-accent-gold-muted:
+var(--color-accent-gold-muted);
+
+
+
+/*
+==================================================
+ MARKET
+==================================================
+*/
+
+
+--color-market-positive:
+var(--color-market-positive);
+
+--color-market-positive-hover:
+var(--color-market-positive-hover);
+
+--color-market-positive-bg:
+var(--color-market-positive-bg);
+
+--color-market-positive-text:
+var(--color-market-positive-text);
+
+
+--color-market-negative:
+var(--color-market-negative);
+
+--color-market-negative-hover:
+var(--color-market-negative-hover);
+
+--color-market-negative-bg:
+var(--color-market-negative-bg);
+
+--color-market-negative-text:
+var(--color-market-negative-text);
+
+
+--color-market-neutral:
+var(--color-market-neutral);
+
+--color-market-neutral-bg:
+var(--color-market-neutral-bg);
+
+
+
+/*
+==================================================
+ ALERT
+==================================================
+*/
+
+
+--color-alert-warning:
+var(--color-alert-warning);
+
+--color-alert-warning-hover:
+var(--color-alert-warning-hover);
+
+--color-alert-warning-bg:
+var(--color-alert-warning-bg);
+
+--color-alert-warning-text:
+var(--color-alert-warning-text);
+
+
+
+/*
+==================================================
+ AI
+==================================================
+*/
+
+
+--color-ai-primary:
+var(--color-ai-primary);
+
+--color-ai-hover:
+var(--color-ai-hover);
+
+--color-ai-soft:
+var(--color-ai-soft);
+
+--color-ai-text:
+var(--color-ai-text);
+
+
+
+/*
+==================================================
+ ANALYSIS
+==================================================
+*/
+
+
+--color-analysis-primary:
+var(--color-analysis-primary);
+
+--color-analysis-hover:
+var(--color-analysis-hover);
+
+--color-analysis-soft:
+var(--color-analysis-soft);
+
+--color-analysis-text:
+var(--color-analysis-text);
+
+
+
+/*
+==================================================
+ MULTI-MARKET
+==================================================
+*/
+
+
+--color-market-gold:
+var(--color-market-gold);
+
+--color-market-silver:
+var(--color-market-silver);
+
+--color-market-crypto:
+var(--color-market-crypto);
+
+--color-market-forex:
+var(--color-market-forex);
+
+
+
+/*
+==================================================
+ SURFACE
+==================================================
+*/
+
+
+--color-surface-page:
+var(--color-surface-page);
+
+--color-surface-card:
+var(--color-surface-card);
+
+--color-surface-section:
+var(--color-surface-section);
+
+--color-surface-elevated:
+var(--color-surface-elevated);
+
+--color-surface-hover:
+var(--color-surface-hover);
+
+--color-surface-active:
+var(--color-surface-active);
+
+--color-surface-overlay:
+var(--color-surface-overlay);
+
+
+
+/*
+==================================================
+ TEXT
+==================================================
+*/
+
+
+--color-text-primary:
+var(--color-text-primary);
+
+--color-text-secondary:
+var(--color-text-secondary);
+
+--color-text-muted:
+var(--color-text-muted);
+
+--color-text-disabled:
+var(--color-text-disabled);
+
+--color-text-inverse:
+var(--color-text-inverse);
+
+
+
+/*
+==================================================
+ BORDER
+==================================================
+*/
+
+
+--color-border-default:
+var(--color-border-default);
+
+--color-border-subtle:
+var(--color-border-subtle);
+
+--color-border-strong:
+var(--color-border-strong);
+
+--color-border-focus:
+var(--color-border-focus);
+
+
+
+/*
+==================================================
+ STATUS
+==================================================
+*/
+
+
+--color-status-success:
+var(--color-status-success);
+
+--color-status-success-bg:
+var(--color-status-success-bg);
+
+--color-status-error:
+var(--color-status-error);
+
+--color-status-error-bg:
+var(--color-status-error-bg);
+
+--color-status-info:
+var(--color-status-info);
+
+--color-status-info-bg:
+var(--color-status-info-bg);
+
+--color-status-warning:
+var(--color-status-warning);
+
+--color-status-warning-bg:
+var(--color-status-warning-bg);
+
+
+}
+
+
+/*
+==================================================
+ DARK MODE
+ فعال شدن با class="dark"
+==================================================
+
+استفاده:
+
+<html class="dark">
+
+یا
+
+<div class="dark">
+
+==================================================
+*/
+
+
+.dark {
+
+
+/*
+==================================================
+ SURFACE
+==================================================
+*/
+
+
+--color-surface-page:
+var(--dark-surface-page);
+
+--color-surface-card:
+var(--dark-surface-card);
+
+--color-surface-section:
+var(--dark-surface-section);
+
+--color-surface-elevated:
+var(--dark-surface-elevated);
+
+
+
+/*
+==================================================
+ TEXT
+==================================================
+*/
+
+
+--color-text-primary:
+var(--dark-text-primary);
+
+--color-text-secondary:
+var(--dark-text-secondary);
+
+--color-text-muted:
+var(--dark-text-muted);
+
+--color-text-disabled:
+var(--dark-text-disabled);
+
+--color-text-inverse:
+#0B0F14;
+
+
+
+/*
+==================================================
+ BORDER
+==================================================
+*/
+
+
+--color-border-default:
+var(--dark-border-default);
+
+--color-border-subtle:
+var(--dark-border-subtle);
+
+--color-border-strong:
+var(--dark-border-strong);
+
+
+
+/*
+==================================================
+ MARKET / AI / ANALYSIS
+ Dark Backgrounds
+==================================================
+*/
+
+
+--color-market-positive-bg:
+var(--dark-market-positive-bg);
+
+--color-market-negative-bg:
+var(--dark-market-negative-bg);
+
+--color-alert-warning-bg:
+var(--dark-alert-warning-bg);
+
+--color-ai-soft:
+var(--dark-ai-soft);
+
+--color-analysis-soft:
+var(--dark-analysis-soft);
+
+--color-accent-gold-soft:
+var(--dark-gold-soft);
+
+
+}
+
+
+/*
+==================================================
+ GLOBAL
+ تنظیمات پایه پروژه
+==================================================
+*/
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+
+body {
+
+background:
+var(--color-surface-page);
+
+color:
+var(--color-text-secondary);
+
+
+ font-family: 
+ "Vazirmatn", sans-serif;
+
+}

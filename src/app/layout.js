@@ -1,22 +1,17 @@
 import "./globals.css";
-import HeaderPublic from "../components/layout/headerPublic/headerPublic";
-import FooterPublic from "../components/layout/footerPublic/FooterPublic";
 
 export const metadata = {
-  title: "کنترل مارکت",
-  description: "پایش و تحلیل بازارهای مالی برای تصمیم‌گیری هوشمندانه‌تر",
+  title: {
+    default: "فروشگاه اینترنتی ممورا",
+    template: "%s | ممورا",
+  },
+  description: "فروشگاه اینترنتی عطر و ادکلن ممورا",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl">
-      <body className="min-h-screen flex flex-col">
-        <HeaderPublic />
-
-        <main className="flex-1">{children}</main>
-
-        <FooterPublic />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

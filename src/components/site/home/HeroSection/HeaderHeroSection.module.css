@@ -1,0 +1,78 @@
+/* ======================================
+   MEMORA - HERO ANIMATION
+====================================== */
+
+/* TITLE FIRST */
+
+.titleFirst {
+  display: block;
+
+  animation:
+    heroReveal 2600ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    100ms both;
+}
+
+/* TITLE SECOND */
+
+.titleSecond {
+  display: block;
+
+  animation:
+    heroReveal 1200ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    300ms both;
+}
+
+/* DESCRIPTION */
+
+.description {
+  animation:
+    heroReveal 1500ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    550ms both;
+}
+
+/* ACTION BUTTONS */
+
+.actions {
+  animation:
+    heroReveal 200ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    750ms both;
+}
+
+/* KEYFRAMES */
+
+@keyframes heroReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 35px, 0);
+    filter: blur(6px);
+  }
+
+  60% {
+    opacity: 0.85;
+    filter: blur(1px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .titleFirst,
+  .titleSecond,
+  .description,
+  .actions {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

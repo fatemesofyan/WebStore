@@ -1,0 +1,247 @@
+
+
+/* MAIN BUTTON */
+
+.button {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 56px;
+
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  padding: 0 20px;
+
+  border: none;
+  border-radius: 9999px;
+
+  background-color: #684522;
+  color: #ffffff;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: background-color 250ms ease;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 640px) {
+  .button {
+    width: 200px;
+  }
+}
+
+/* SVG BORDER */
+
+.border {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* STATIC BORDER */
+
+.baseBorder {
+  fill: none;
+
+  stroke: #C69957;
+  stroke-width: 1;
+
+  opacity: 0.45;
+}
+
+/* ==========================================
+   OUTER GLOW
+   دنباله بلند و محو نور
+========================================== */
+
+.glowTrail {
+  fill: none;
+
+  stroke: #FFAA45;
+  stroke-width: 7;
+  stroke-linecap: round;
+
+  stroke-dasharray: 24 76;
+
+  opacity: 0.45;
+
+  filter:
+    blur(4px)
+    drop-shadow(0 0 8px #FFAA45);
+
+  animation: glowTrailRun 8s linear infinite;
+}
+
+/* ==========================================
+   MIDDLE GLOW
+   نور طلایی میانی
+========================================== */
+
+.midTrail {
+  fill: none;
+
+  stroke: #FFD36E;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+
+  stroke-dasharray: 15 85;
+
+  opacity: 0.85;
+
+  filter:
+    drop-shadow(0 0 4px #FFD36E)
+    drop-shadow(0 0 9px #FFB347);
+
+  animation: midTrailRun 8s linear infinite;
+}
+
+/* ==========================================
+   BRIGHT HEAD
+   نوک کشیده و درخشان
+========================================== */
+
+.lightBorder {
+  fill: none;
+
+  stroke: #FFFBEA;
+  stroke-width: 3;
+  stroke-linecap: round;
+
+  stroke-dasharray: 9 91;
+
+  opacity: 1;
+
+  filter:
+    drop-shadow(0 0 3px #FFFFFF)
+    drop-shadow(0 0 7px #FFE9A5)
+    drop-shadow(0 0 12px #FFBF55);
+
+  animation: lightHeadRun 8s linear infinite;
+}
+
+/* ==========================================
+   BUTTON SURFACE
+========================================== */
+
+.surface {
+  position: absolute;
+  inset: 3px;
+  z-index: 1;
+
+  border-radius: inherit;
+
+  background-color: #684522;
+
+  transition: background-color 250ms ease;
+}
+
+/* ==========================================
+   BUTTON CONTENT
+========================================== */
+
+.content {
+  position: relative;
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  white-space: nowrap;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes glowTrailRun {
+  from {
+    stroke-dashoffset: 24;
+  }
+
+  to {
+    stroke-dashoffset: -76;
+  }
+}
+
+@keyframes midTrailRun {
+  from {
+    stroke-dashoffset: 15;
+  }
+
+  to {
+    stroke-dashoffset: -85;
+  }
+}
+
+@keyframes lightHeadRun {
+  from {
+    stroke-dashoffset: 9;
+  }
+
+  to {
+    stroke-dashoffset: -91;
+  }
+}
+
+/* ==========================================
+   HOVER
+========================================== */
+
+.button:hover {
+  background-color: #80572B;
+}
+
+.button:hover .surface {
+  background-color: #80572B;
+}
+
+/* ==========================================
+   FOCUS
+========================================== */
+
+.button:focus-visible {
+  outline: 2px solid #FFD36E;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .glowTrail,
+  .midTrail,
+  .lightBorder {
+    animation: none;
+  }
+
+  .button,
+  .surface {
+    transition: none;
+  }
+}

@@ -52,20 +52,19 @@ Indigo به عنوان رنگ اصلی برند انتخاب شده
 */
 
 
---color-brand-primary: #3366FF;
+--color-brand-primary: #986B37;
 /* رنگ اصلی برند */
 
-
---color-brand-primary-hover: #2952CC;
+--color-brand-primary-hover: #80572B;
 /* Hover برای عناصر Primary */
 
---color-brand-primary-active: #1F3D99;
+--color-brand-primary-active: #684522;
 /* Active / Pressed */
 
---color-brand-primary-soft: #EEF2FF;
+--color-brand-primary-soft: #d1b794;
 /* پس‌زمینه بسیار ملایم برند */
 
---color-brand-primary-subtle: #E0E7FF;
+--color-brand-primary-subtle: #E8DED0;
 /* پس‌زمینه ملایم‌تر برای Badge و State */
 
 
@@ -91,16 +90,16 @@ Indigo به عنوان رنگ اصلی برند انتخاب شده
 */
 
 
---color-accent-gold: #D4AF37;
+--color-accent-gold: #B9925E;
 /* طلایی اصلی */
 
---color-accent-gold-hover: #B8941F;
+--color-accent-gold-hover: #9E7949;
 /* Hover طلایی */
 
---color-accent-gold-soft: #F8F1D7;
+--color-accent-gold-soft: #ebd3ae;
 /* پس‌زمینه ملایم طلایی */
 
---color-accent-gold-muted: #E8DFAF;
+--color-accent-gold-muted: #E8DED0;
 /* طلایی کم‌رنگ برای Border / Divider */
 
 
@@ -279,7 +278,7 @@ Positive / Negative نشوند.
 */
 
 
---color-market-gold: #D4AF37;
+--color-market-gold: #B9925E;
 /* Gold */
 
 --color-market-silver: #94A3B8;
@@ -312,22 +311,23 @@ Surface یعنی هر چیزی که روی صفحه قرار می‌گیرد:
 */
 
 
---color-surface-page: #F7F8FA;
+--color-surface-page: #ffff;
 /* پس‌زمینه اصلی سایت */
 
 --color-surface-card: #FFFFFF11;
 /* کارت‌ها */
 
---color-surface-section: #f2f4f8;
+--color-surface-section: #F7F5F1;
 /* بخش‌های بزرگ صفحه */
 
 --color-surface-elevated: #FFFFFF;
 /* عناصر شناور و Elevated */
---color-surface-hover: #e9ece6;
 
---color-surface-active: #9ea8b6;
+--color-surface-hover: #F7F1E7;
 
---color-surface-overlay: rgba(15, 23, 42, 0.08);
+--color-surface-active: #E8DED0;
+
+--color-surface-overlay: rgba(43, 33, 28, 0.08);
 /* Overlay */
 
 
@@ -352,16 +352,16 @@ Muted
 */
 
 
---color-text-primary: #1F2937;
+--color-text-primary: #352016;
 /* تیترها و متن‌های اصلی */
 
---color-text-secondary: #475569;
+--color-text-secondary: #5C4A3D;
 /* متن معمولی و توضیحات */
 
---color-text-muted: #64748B;
+--color-text-muted: #8A7868;
 /* متن کم‌اهمیت */
 
---color-text-disabled: #94A3B8;
+--color-text-disabled: #B7A99A;
 /* متن Disabled */
 
 --color-text-inverse: #FFFFFF;
@@ -387,16 +387,16 @@ Border نباید بیش از حد پررنگ باشد.
 */
 
 
---color-border-default: #cdcfd4;
+--color-border-default: #E8DED0;
 /* Border اصلی */
 
---color-border-subtle: #F1F5F9;
+--color-border-subtle: #F3EDE4;
 /* Border بسیار ملایم */
 
---color-border-strong: #CBD5E1;
+--color-border-strong: #D7C6B1;
 /* Border پررنگ */
 
---color-border-focus: #3366FF;
+--color-border-focus: #986B37;
 /* Focus Ring / Input Focus */
 
 
@@ -451,39 +451,39 @@ Border نباید بیش از حد پررنگ باشد.
 */
 
 
---dark-surface-page: #0B0F14;
+--dark-surface-page: #17120F;
 /* پس‌زمینه اصلی Dark */
 
---dark-surface-card: #111827;
+--dark-surface-card: #211A15;
 /* کارت Dark */
 
---dark-surface-section: #151B23;
+--dark-surface-section: #2B211C;
 /* Section Dark */
 
---dark-surface-elevated: #1A2230;
+--dark-surface-elevated: #34271E;
 /* عناصر Elevated در Dark */
 
 
---dark-text-primary: #F8FAFC;
+--dark-text-primary: #FBF8F2;
 /* متن اصلی Dark */
 
---dark-text-secondary: #CBD5E1;
+--dark-text-secondary: #E8DED0;
 /* متن ثانویه Dark */
 
---dark-text-muted: #939ca8;
+--dark-text-muted: #B7A99A;
 /* متن کم‌اهمیت Dark */
 
---dark-text-disabled: #64748B;
+--dark-text-disabled: #796A5C;
 /* متن Disabled Dark */
 
 
---dark-border-default: #263241;
+--dark-border-default: #49382A;
 /* Border اصلی Dark */
 
---dark-border-subtle: #1E293B;
+--dark-border-subtle: #34271E;
 /* Border ملایم Dark */
 
---dark-border-strong: #334155;
+--dark-border-strong: #604B38;
 /* Border پررنگ Dark */
 
 
@@ -511,12 +511,13 @@ Border نباید بیش از حد پررنگ باشد.
 --dark-analysis-soft: #083344;
 /* پس‌زمینه Analysis */
 
---dark-gold-soft: #3A3218;
+--dark-gold-soft: #3D2C1B;
 /* پس‌زمینه Gold */
 
 
 
 }
+
 
 
 /*
@@ -809,11 +810,11 @@ var(--color-status-warning-bg);
 }
 
 
+
 /*
 ==================================================
  DARK MODE
  فعال شدن با class="dark"
-==================================================
 
 استفاده:
 
@@ -871,7 +872,7 @@ var(--dark-text-muted);
 var(--dark-text-disabled);
 
 --color-text-inverse:
-#0B0F14;
+#2B211C;
 
 
 
@@ -923,12 +924,15 @@ var(--dark-gold-soft);
 }
 
 
+
 /*
 ==================================================
  GLOBAL
  تنظیمات پایه پروژه
 ==================================================
 */
+
+
 @font-face {
   font-family: "Vazirmatn";
   src: url("/fonts/Vazirmatn[wght].woff2") format("woff2");
@@ -948,7 +952,7 @@ color:
 var(--color-text-secondary);
 
 
- font-family: 
- "Vazirmatn", sans-serif;
+font-family:
+"Vazirmatn", sans-serif;
 
 }

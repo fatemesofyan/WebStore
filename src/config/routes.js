@@ -1,0 +1,83 @@
+
+
+export const ROUTES = Object.freeze({
+  // ========================
+  // Public Routes
+  // ========================
+
+  HOME: "/",
+
+  PRODUCTS: "/products",
+
+  PRODUCT_DETAIL: (slug) =>
+    `/products/${encodeURIComponent(slug)}`,
+
+  CATEGORY: {
+    ROOT: "/category",
+
+    WOMEN: "/category/women",
+
+    MEN: "/category/men",
+
+    DETAIL: (slug) =>
+      `/category/${encodeURIComponent(slug)}`,
+  },
+
+  BRANDS: "/brands",
+
+  BRAND_DETAIL: (slug) =>
+    `/brands/${encodeURIComponent(slug)}`,
+
+  SEARCH: "/search",
+
+  ABOUT: "/about",
+
+  CONTACT: "/contact",
+
+  BLOG: "/blog",
+
+  BLOG_DETAIL: (slug) =>
+    `/blog/${encodeURIComponent(slug)}`,
+
+  // ========================
+  // Customer Routes
+  // ========================
+
+  ACCOUNT: "/account",
+
+  FAVORITES: "/favorites",
+
+  CART: "/cart",
+
+  CHECKOUT: "/checkout",
+
+  // ========================
+  // Authentication Routes
+  // ========================
+
+  AUTH: {
+    LOGIN: "/login",
+
+    REGISTER: "/register",
+
+    FORGOT_PASSWORD: "/forgot-password",
+  },
+
+  // ========================
+  // Dashboard Routes
+  // ========================
+
+  DASHBOARD: {
+    HOME: "/dashboard",
+
+    PRODUCTS: "/dashboard/products",
+
+    ORDERS: "/dashboard/orders",
+
+    USERS: "/dashboard/users",
+
+    INVENTORY: "/dashboard/inventory",
+
+    SETTINGS: "/dashboard/settings",
+  },
+});

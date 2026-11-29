@@ -1,5 +1,5 @@
-import DesktopNavbar from "./components/DesktopNavbar";
-import MobileNavbar from "./components/MobileNavbar";
+import DesktopNavbar from "./components/DesktopNavbar/DesktopNavbar";
+import MobileNavbar from "./components/MobileNavbar/MobileNavbar";
 
 export default function HeaderPublic({ cartCount = 0 }) {
   return (

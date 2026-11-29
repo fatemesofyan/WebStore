@@ -2,13 +2,12 @@ import Link from "next/link";
 import { FiShoppingBag, FiChevronLeft } from "react-icons/fi";
 
 const variants = {
-  // 1. Soft Luxury Gradient
   gradient: `
-    border border-accent-gold/50
+    border border-accent-gold/40
 
     bg-linear-to-l
-    from-[#B99562]
-    via-brand-primary
+    from-accent-gold-hover
+    via-brand-primary-hover
     to-brand-primary-active
 
     text-text-inverse
@@ -16,59 +15,15 @@ const variants = {
     shadow-[0_8px_22px_rgba(104,69,34,0.20)]
 
     hover:-translate-y-0.5
-    hover:shadow-[0_12px_26px_rgba(104,69,34,0.24)]
+    hover:shadow-[0_12px_26px_rgba(104,69,34,0.28)]
 
     active:translate-y-0
-  `,
-
-  // 2. Soft Elevated
-  elevated: `
-    border border-brand-primary-active
-
-    bg-brand-primary-active
-    text-text-inverse
-
-    shadow-[0_5px_0_#4A301A,0_11px_22px_rgba(43,33,28,0.15)]
-
-    hover:translate-y-[2px]
-    hover:shadow-[0_3px_0_#4A301A,0_7px_18px_rgba(43,33,28,0.16)]
-
-    active:translate-y-[4px]
-    active:shadow-none
-  `,
-
-  // 3. Smooth Hover Fill
-  fill: `
-    border border-brand-primary
-
-    bg-transparent
-    text-brand-primary
-
-    before:absolute
-    before:inset-0
-    before:z-0
-    before:translate-x-full
-    before:rounded-full
-    before:bg-brand-primary-active
-
-    before:transition-transform
-    before:duration-500
-    before:ease-out
-
-    hover:border-brand-primary-active
-    hover:text-text-inverse
-    hover:before:translate-x-0
-
-    focus-visible:text-text-inverse
-    focus-visible:before:translate-x-0
-
-    motion-reduce:before:transition-none
   `,
 };
 
 export default function ShopButton({
   href,
-  children = "فروشگاه",
+  children = "مشاهده محصولات",
   variant = "gradient",
   className = "",
 }) {
@@ -82,11 +37,11 @@ export default function ShopButton({
 
         inline-flex h-14 w-full shrink-0
         items-center justify-center
-        gap-4 overflow-hidden
+        gap-5 overflow-hidden
 
         rounded-full px-6
 
-        text-sm font-medium
+        text-base font-medium
         leading-none
 
         transition-all
@@ -97,7 +52,7 @@ export default function ShopButton({
         focus-visible:outline-offset-2
         focus-visible:outline-accent-gold
 
-        sm:w-[200px]
+        sm:w-62.5
 
         motion-reduce:transform-none
         motion-reduce:transition-none
@@ -106,32 +61,41 @@ export default function ShopButton({
         ${className}
       `}
     >
-      {/* Shopping Icon */}
+      {/* SHOPPING ICON */}
+
       <FiShoppingBag
-        size={17}
+        size={20}
         aria-hidden="true"
         className="
           relative z-10 shrink-0
+
           transition-transform duration-300
           group-hover:-translate-y-0.5
+
           motion-reduce:transform-none
+          motion-reduce:transition-none
         "
       />
 
-      {/* Button Text */}
+      {/* BUTTON TEXT */}
+
       <span className="relative z-10 whitespace-nowrap">
         {children}
       </span>
 
-      {/* Arrow Icon */}
+      {/* ARROW ICON */}
+
       <FiChevronLeft
-        size={17}
+        size={20}
         aria-hidden="true"
         className="
           relative z-10 shrink-0
+
           transition-transform duration-300
           group-hover:-translate-x-1
+
           motion-reduce:transform-none
+          motion-reduce:transition-none
         "
       />
     </Link>

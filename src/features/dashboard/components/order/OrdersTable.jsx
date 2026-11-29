@@ -1,0 +1,82 @@
+import Link from "next/link";
+
+import DataTable from "@/components/ui/DataTable/DataTable";
+
+const orders = [
+  {
+    id: 1,
+    orderNumber: "MEM-1001",
+    customer: "علی محمدی",
+    date: "۱۴۰۵/۰۸/۲۹",
+    amount: 2450000,
+    status: "تکمیل شده",
+  },
+  {
+    id: 2,
+    orderNumber: "MEM-1002",
+    customer: "سارا احمدی",
+    date: "۱۴۰۵/۰۸/۳۰",
+    amount: 1850000,
+    status: "در انتظار پرداخت",
+  },
+];
+
+const columns = [
+  {
+    key: "orderNumber",
+    title: "شماره سفارش",
+    className: "font-semibold text-text-primary",
+  },
+  {
+    key: "customer",
+    title: "مشتری",
+  },
+  {
+    key: "date",
+    title: "تاریخ",
+    align: "center",
+  },
+  {
+    key: "amount",
+    title: "مبلغ",
+    render: (value) => `${value.toLocaleString("fa-IR")} تومان`,
+  },
+  {
+    key: "status",
+    title: "وضعیت",
+    align: "center",
+    render: (value) => (
+      <span className="rounded-full bg-brand-primary-soft px-3 py-1 text-xs text-brand-primary">
+        {value}
+      </span>
+    ),
+  },
+];
+
+export default function OrdersTable() {
+  return (
+    <DataTable
+      title="آخرین سفارش‌ها"
+      description="مدیریت و بررسی سفارش‌های فروشگاه"
+      columns={columns}
+      data={orders}
+      rowKey="id"
+      headerAction={
+        <Link
+          href="/dashboard/orders/new"
+          className="rounded-lg bg-brand-primary px-4 py-2.5 text-xs text-white hover:bg-brand-primary-hover"
+        >
+          سفارش جدید
+        </Link>
+      }
+      renderActions={(row) => (
+        <Link
+          href={`/dashboard/orders/${row.id}`}
+          className="text-xs text-brand-primary hover:text-accent-gold"
+        >
+          مشاهده جزئیات
+        </Link>
+      )}
+    />
+  );
+}

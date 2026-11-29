@@ -1,25 +1,20 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import { ROUTES } from "@/config/routes";
-import GlowButton from "@/components/ui/Button/GlowButton/GlowButton";
 
 import styles from "./HeaderHeroSection.module.css";
+
 import ShopButton from "@/components/ui/Button/ShopButton/ShopButton";
 
 export default function HeaderHeroSection() {
   return (
     <section
+      dir="rtl"
       aria-labelledby="hero-title"
       className="
         relative isolate w-full overflow-hidden
         bg-surface-section
-
-        min-h-110
-        sm:min-h-120
-        md:min-h-130
-        lg:min-h-137.5
-        xl:min-h-150
+        min-h-[clamp(35rem,82svh,50rem)]
       "
     >
       {/* =====================================
@@ -27,7 +22,7 @@ export default function HeaderHeroSection() {
       ===================================== */}
 
       <Image
-        src="/images/26.png"
+        src="/images/Hero.png"
         alt=""
         fill
         priority
@@ -47,18 +42,21 @@ export default function HeaderHeroSection() {
       <div
         aria-hidden="true"
         className="
+          pointer-events-none
           absolute inset-0 z-0
 
           bg-linear-to-l
           from-surface-section/90
-          via-surface-section/55
+          via-surface-section/45
           to-transparent
 
-          sm:from-surface-section/80
-          sm:via-surface-section/35
+          sm:from-surface-section/75
+          sm:via-surface-section/30
 
-          lg:from-transparent
-          lg:via-transparent
+          md:from-surface-section/50
+          md:via-transparent
+
+          lg:bg-none
         "
       />
 
@@ -69,32 +67,37 @@ export default function HeaderHeroSection() {
       <div
         className="
           relative z-10 mx-auto
-          flex w-full max-w-360
-          min-h-110 items-center
 
-          px-5 py-12
+          flex min-h-[clamp(35rem,82svh,50rem)]
+          w-full max-w-[1800px]
+          items-center
 
-          sm:min-h-120
+          px-5 pt-24 pb-12
+
           sm:px-8
-
-          md:min-h-130
           md:px-12
 
-          lg:min-h-137.5
           lg:px-16
+          lg:pt-28
+          lg:pb-16
 
-          xl:min-h-150
           xl:px-20
+          2xl:px-24
         "
       >
-        {/* Text Content + Buttons */}
+        {/* =====================================
+            TEXT CONTENT
+        ===================================== */}
+
         <div
           className="
-            w-full max-w-md text-right
+            flex w-full max-w-160
+            flex-col items-center
 
-            sm:max-w-lg
-            md:max-w-xl
-            lg:max-w-xl
+            text-center
+
+            lg:w-[45%]
+            lg:-translate-y-5
           "
         >
           {/* =====================================
@@ -104,27 +107,42 @@ export default function HeaderHeroSection() {
           <h1
             id="hero-title"
             className="
-              font-semibold
-              leading-[1.65]
-              tracking-normal
-              text-text-primary
+              w-full
 
-              text-[clamp(1.75rem,5vw,3.5rem)]
+              text-[clamp(3rem,4.5vw,5.5rem)]
+              font-medium
+              leading-tight
+              tracking-normal
+
+              text-text-primary
             "
           >
-            {/* First Animated Line */}
-            <span className={styles.titleFirst}>
-              داستان زندگی
+            {/* FIRST LINE */}
+
+            <span
+              className="
+                block
+                lg:translate-x-20
+                2xl:translate-x-12
+              "
+            >
+              <span className={styles.titleFirst}>
+                روایتِ تو،
+              </span>
             </span>
 
-            {/* Second Animated Line */}
+            {/* SECOND LINE */}
+
             <span
-              className={`
-                ${styles.titleSecond}
-                text-brand-primary
-              `}
+              className="
+                block
+                lg:-translate-x-8
+                2xl:-translate-x-12
+              "
             >
-              در رایحه نهفته است
+              <span className={styles.titleSecond}>
+                در یک رایحه
+              </span>
             </span>
           </h1>
 
@@ -136,83 +154,85 @@ export default function HeaderHeroSection() {
             className={`
               ${styles.description}
 
-              mt-4 max-w-md
-              text-sm leading-7
-              text-text-secondary
+              mt-6 lg:mt-7
 
-              sm:mt-5
+              flex w-full items-center
+              justify-center
+              gap-3 xl:gap-4
+
+              text-lg
               sm:text-base
-              sm:leading-8
-
-              lg:mt-6
               lg:text-lg
-              lg:leading-9
+              2xl:text-xl
+
+              leading-relaxed
+              text-text-secondary
             `}
           >
-            خاطره‌هایی که هنوز عطرشان حس می‌شود.
+            {/* RIGHT LINE */}
+
+        
+   <span
+              aria-hidden="true"
+              className="
+                h-px shrink-0
+                w-4 sm:w-8 xl:w-14 2xl:w-20
+
+                bg-linear-to-l
+                from-transparent
+                to-text-primary/70
+              "
+            />
+            {/* DESCRIPTION TEXT */}
+
+            <span>
+              خاطره‌هایی که هنوز عطرشان حس می‌شود
+            </span>
+
+            {/* LEFT LINE */}
+
+             <span
+              aria-hidden="true"
+              className="
+                h-px shrink-0
+                w-4 sm:w-8 xl:w-14 2xl:w-20
+
+                bg-linear-to-r
+                from-transparent
+                to-text-primary/70
+              "
+            />
           </p>
 
           {/* =====================================
-              ACTION BUTTONS
+              ACTION BUTTON
           ===================================== */}
 
-          {/* =====================================
-    ACTION BUTTONS - DESIGN PREVIEW
-===================================== */}
+          <div
+            className={`
+              ${styles.actions}
 
-<div
-  className={`
-    ${styles.actions ?? ""}
+              mt-7 lg:mt-8 2xl:mt-10
 
-    mt-7 grid w-full
-    grid-cols-1 gap-5
-
-    sm:mt-8
-    sm:grid-cols-2
-  `}
->
-  {/* MODEL 1 - GRADIENT */}
-  <div className="flex flex-col gap-3">
-    <span className="text-xs text-text-muted">
-      مدل ۱ - گرادیانت ملایم
-    </span>
-
-    <ShopButton
-      href={ROUTES.PRODUCTS}
-      variant="gradient"
-    >
-      فروشگاه
-    </ShopButton>
-  </div>
-
-  {/* MODEL 2 - ELEVATED */}
-  <div className="flex flex-col gap-3">
-    <span className="text-xs text-text-muted">
-      مدل ۲ - برجسته و سایه‌دار
-    </span>
-
-    <ShopButton
-      href={ROUTES.PRODUCTS}
-      variant="elevated"
-    >
-      فروشگاه
-    </ShopButton>
-  </div>
-
-  {/* MODEL 3 - HOVER FILL */}
-  <div className="flex flex-col gap-3">
-    <span className="text-xs text-text-muted">
-      مدل ۳ - پرشدن تدریجی
-    </span>
-
-    <ShopButton
-      href={ROUTES.PRODUCTS}
-      variant="fill"
-    >
-      فروشگاه
-    </ShopButton>
-  </div>
-</div>
+              flex w-full justify-center
+            `}
+          >
+            <div
+              className="
+                w-full
+                max-w-64
+                lg:max-w-72
+                2xl:max-w-96
+              "
+            >
+              <ShopButton
+                href={ROUTES.PRODUCTS}
+                variant="gradient"
+              >
+                مشاهده محصولات
+              </ShopButton>
+            </div>
+          </div>
         </div>
       </div>
     </section>

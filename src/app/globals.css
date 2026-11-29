@@ -61,12 +61,11 @@ Indigo به عنوان رنگ اصلی برند انتخاب شده
 --color-brand-primary-active: #684522;
 /* Active / Pressed */
 
---color-brand-primary-soft: #d1b794;
+--color-brand-primary-soft: #F5EEE4;
 /* پس‌زمینه بسیار ملایم برند */
 
 --color-brand-primary-subtle: #E8DED0;
 /* پس‌زمینه ملایم‌تر برای Badge و State */
-
 
 
 /*
@@ -96,7 +95,7 @@ Indigo به عنوان رنگ اصلی برند انتخاب شده
 --color-accent-gold-hover: #9E7949;
 /* Hover طلایی */
 
---color-accent-gold-soft: #ebd3ae;
+--color-accent-gold-soft: #F7F1E7;
 /* پس‌زمینه ملایم طلایی */
 
 --color-accent-gold-muted: #E8DED0;
@@ -311,7 +310,7 @@ Surface یعنی هر چیزی که روی صفحه قرار می‌گیرد:
 */
 
 
---color-surface-page: #ffff;
+--color-surface-page: #FDFCFA;
 /* پس‌زمینه اصلی سایت */
 
 --color-surface-card: #FFFFFF11;
@@ -352,7 +351,7 @@ Muted
 */
 
 
---color-text-primary: #352016;
+--color-text-primary: #402821;
 /* تیترها و متن‌های اصلی */
 
 --color-text-secondary: #5C4A3D;
@@ -393,7 +392,7 @@ Border نباید بیش از حد پررنگ باشد.
 --color-border-subtle: #F3EDE4;
 /* Border بسیار ملایم */
 
---color-border-strong: #D7C6B1;
+--color-border-strong: #604841;
 /* Border پررنگ */
 
 --color-border-focus: #986B37;

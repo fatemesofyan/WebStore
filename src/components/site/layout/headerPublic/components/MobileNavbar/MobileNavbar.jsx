@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-// import HeaderSearch from "./HeaderSearch";
-import NavIcon from "./NavIcon";
+import { ROUTES } from "@/config/routes";
+import NavIcon from "../NavIcon";
 import SearchBox from "@/components/ui/SearchBox/SearchBox";
+import MobileCategoriesModal from "./MobileCategoriesModal";
 
 const categories = [
   { label: "عطر زنانه", href: "/category/women" },
@@ -66,12 +66,7 @@ export default function MobileNavbar({ cartCount = 0 }) {
     };
   }, []);
 
-  // با تغییر مسیر پنل بسته می‌شود.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setCategoriesOpen(false);
-  }, [pathname]);
-
+  
   function isActive(tab) {
     if (tab.action === "categories") {
       return (
@@ -95,7 +90,6 @@ export default function MobileNavbar({ cartCount = 0 }) {
     <>
       {/* هدر بالای موبایل و تبلت */}
       <div
-        dir="rtl"
         className="
           border-b border-accent-gold-muted/35
           bg-surface-elevated lg:hidden
@@ -107,40 +101,82 @@ export default function MobileNavbar({ cartCount = 0 }) {
             max-w-180 pb-3
           "
         >
-          <Link
-            href="/"
-            aria-label="ممورا، صفحه اصلی"
-            dir="ltr"
-            className="
-              mx-auto flex w-fit flex-col
-              items-center py-4
-            "
-          >
-            <span
-              className="
-                font-[Georgia,serif] text-[29px]
-                leading-none tracking-[0.18em]
-              "
-            >
-              MEMORA
-            </span>
+         <Link
+  href={ROUTES.HOME}
+  aria-label="ممورا، صفحه اصلی"
+  dir="ltr"
+  className="group flex flex-col items-center gap-2 py-3 mt-4"
+>
+  {/* MAIN LOGO */}
 
-            <span
-              className="
-                mt-2 font-[Georgia,serif]
-                text-[6px] tracking-[0.22em]
-              "
-            >
-              THE PERFORMANCE HOUSE
-            </span>
-          </Link>
+  <div className="flex items-center gap-4">
+
+    {/* LEFT LINE */}
+    {/* <span
+      aria-hidden="true"
+      className="
+        h-px w-4 xl:w-8 2xl:w-24
+        bg-linear-to-r
+        from-transparent
+        to-text-primary/80
+      "
+    /> */}
+
+    <span
+      className="
+      font-serif
+        whitespace-nowrap
+        text-xl xl:text-[32px]
+        leading-none
+        tracking-[0.18em]
+        text-text-primary/98
+      "
+    >
+      MEMORA
+    </span>
+
+    {/* RIGHT LINE */}
+    {/* <span
+      aria-hidden="true"
+      className="
+        h-px w-4 xl:w-8 2xl:w-24
+        bg-linear-to-l
+        from-transparent
+        to-text-primary
+      "
+    /> */}
+
+  </div>
+
+  {/* SUBTITLE */}
+
+  <div className="flex items-center gap-2">
+
+  
+
+    {/* <span
+      className="
+        whitespace-nowrap
+        font-[Georgia,serif]
+        text-[4px]
+        tracking-[0.22em]
+        text-text-primary
+      "
+    >
+      THE PERFORMANCE HOUSE
+    </span> */}
+
+  
+
+  </div>
+</Link>
 
 <SearchBox
   action="/search"
   placeholder="جست‌وجو ..."
   label="جست‌وجو"
   variant="gold"
-  shape="rounded"
+  shape="pill"
   size="md"
   required
   className="mx-auto max-w-130"
@@ -243,143 +279,12 @@ export default function MobileNavbar({ cartCount = 0 }) {
       </nav>
 
       {/* پنل دسته‌بندی */}
-      <dialog
-        id="mobile-categories"
-        ref={dialogRef}
-        dir="rtl"
-        aria-labelledby="mobile-categories-title"
-        onCancel={() => setCategoriesOpen(false)}
-        onClose={() => setCategoriesOpen(false)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            setCategoriesOpen(false);
-          }
-        }}
-        className="
-          fixed inset-0 m-0
-          h-dvh max-h-none w-full max-w-none
-          overflow-hidden border-0 bg-transparent p-0
-          text-text-primary
-          backdrop:bg-black/40
-          lg:hidden
-        "
-      >
-        {/* تکرار نوار در dialog برای باقی ماندن دسترسی */}
-        <div
-          className="
-            pointer-events-none absolute inset-x-0 bottom-0
-            flex flex-col items-center
-          "
-        >
-          <section
-            className="
-              pointer-events-auto max-h-[70dvh]
-              w-full max-w-180 overflow-y-auto
-              rounded-t-3xl bg-surface-elevated
-              p-5 shadow-xl sm:p-6
-            "
-          >
-            <div
-              aria-hidden="true"
-              className="
-                mx-auto mb-4 h-1 w-10
-                rounded-full bg-border-strong
-              "
-            />
-
-            <div className="mb-5 flex items-center justify-between">
-              <h2
-                id="mobile-categories-title"
-                className="text-lg font-semibold"
-              >
-                دسته‌بندی عطرها
-              </h2>
-
-              <button
-                type="button"
-                autoFocus
-                aria-label="بستن دسته‌بندی"
-                onClick={() => setCategoriesOpen(false)}
-                className="
-                  grid size-11 place-items-center
-                  rounded-full transition-colors
-                  hover:bg-accent-gold-soft
-                  focus-visible:outline-2
-                  focus-visible:outline-accent-gold
-                "
-              >
-                <NavIcon name="close" />
-              </button>
-            </div>
-
-            <nav aria-label="دسته‌بندی عطرها">
-              {categories.map((category) => (
-                <Link
-                  key={category.href}
-                  href={category.href}
-                  onClick={() => setCategoriesOpen(false)}
-                  className="
-                    flex min-h-16 items-center justify-between
-                    border-b border-border-subtle px-2
-                    text-sm transition-colors
-                    last:border-b-0
-                    hover:bg-accent-gold-soft
-                    hover:text-accent-gold
-                  "
-                >
-                  <span>{category.label}</span>
-                  <NavIcon name="chevron" className="size-4" />
-                </Link>
-              ))}
-            </nav>
-          </section>
-
-          {/* dialog در لایه بالاتر است؛ نوار خودش را دارد. */}
-          <nav
-            aria-label="مسیرهای اصلی"
-            className="
-              pointer-events-auto w-full
-              border-t border-accent-gold-muted/35
-              bg-surface-elevated
-              pb-[env(safe-area-inset-bottom)]
-            "
-          >
-            <div className="mx-auto grid h-16 max-w-180 grid-cols-4">
-              {tabs.map((tab) =>
-                tab.action ? (
-                  <button
-                    key={tab.action}
-                    type="button"
-                    aria-label="بستن دسته‌بندی"
-                    onClick={() => setCategoriesOpen(false)}
-                    className="
-                      flex flex-col items-center justify-center
-                      gap-1 text-[11px] font-semibold
-                      text-accent-gold
-                    "
-                  >
-                    <NavIcon name={tab.icon} className="size-6" />
-                    <span>{tab.label}</span>
-                  </button>
-                ) : (
-                  <Link
-                    key={tab.href}
-                    href={tab.href}
-                    onClick={() => setCategoriesOpen(false)}
-                    className="
-                      flex flex-col items-center justify-center
-                      gap-1 text-[11px] text-text-secondary
-                    "
-                  >
-                    <NavIcon name={tab.icon} className="size-6" />
-                    <span>{tab.label}</span>
-                  </Link>
-                ),
-              )}
-            </div>
-          </nav>
-        </div>
-      </dialog>
+<MobileCategoriesModal
+  open={categoriesOpen}
+  onClose={() => setCategoriesOpen(false)}
+  tabs={tabs}
+  cartCount={cartCount}
+/>
     </>
   );
 }

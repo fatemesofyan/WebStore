@@ -1,3 +1,4 @@
+
 "use client";
 import { FiSearch } from "react-icons/fi";
 import { useId } from "react";
@@ -5,15 +6,35 @@ import { useId } from "react";
 const variantClasses = {
   default:
     "border-border-default bg-surface-card " +
-    "focus-within:border-border-focus",
+    "focus-within:border-border-focus focus-within:border-1",
 
   gold:
-    "border-accent-gold-muted/50 bg-surface-card " +
-    "focus-within:border-accent-gold",
+    "border-text-primary/40 bg-surface-card " +
+    "focus-within:border-border-strong/30 focus-within:border-1",
 
   outline:
     "border-border-default bg-transparent " +
-    "focus-within:border-border-focus",
+    "focus-within:border-border-focus focus-within:border-1",
+
+ luxury: `
+  rounded-full
+  border-border-strong/10
+
+  bg-brand-soft/80
+  backdrop-blur-sm
+
+  shadow-[0_4px_16px_rgba(104,69,34,0.08)]
+
+  hover:bg-brand-soft/85
+  hover:border-border-strong/25
+
+  focus-within:bg-brand-soft/95
+  focus-within:border-border-strong/30
+
+  [&_input]:placeholder:text-text-secondary
+  [&_input]:placeholder:opacity-100
+  [&_input]:font-medium
+`,
 };
 
 const shapeClasses = {
@@ -107,23 +128,29 @@ export default function SearchBox({
         `}
       />
 
-      <button
-        type="submit"
-        disabled={disabled}
-        aria-label={submitLabel}
-        className={`
-          grid size-9 shrink-0 place-items-center
-          rounded-md text-text-secondary
-          transition-colors
-          enabled:cursor-pointer
-          enabled:hover:text-brand-primary
-          focus-visible:outline-2
-          focus-visible:outline-offset-2
-          focus-visible:outline-border-focus
-          disabled:cursor-not-allowed
-          ${buttonClassName}
-        `}
-      >
+<button
+  type="submit"
+  disabled={disabled}
+  aria-label={submitLabel}
+  className={`
+    grid size-9 shrink-0 place-items-center
+    rounded-md text-text-primary
+
+    transition-[color,transform] duration-200 ease-out
+
+    enabled:cursor-pointer
+    enabled:hover:text-text-primary
+    enabled:hover:scale-115
+
+    focus-visible:outline-2
+    focus-visible:outline-offset-2
+    focus-visible:outline-border-focus
+
+    disabled:cursor-not-allowed
+
+    ${buttonClassName}
+  `}
+>
       <FiSearch size={20} aria-hidden="true" />
       </button>
     </form>

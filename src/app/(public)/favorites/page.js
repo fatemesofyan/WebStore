@@ -1,4 +1,4 @@
-import FavoritesPage from '@/features/FavoritesPage/FavoritesPage'
+import FavoritesPage from '@/features/site/FavoritesPage/FavoritesPage'
 
 export default function page() {
   return (

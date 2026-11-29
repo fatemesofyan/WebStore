@@ -22,7 +22,7 @@ const icons = {
 
 export default function NavIcon({
   name,
-  className = "size-5",
+  className = "size-6.5",
   ...props
 }) {
   const Icon = icons[name];
@@ -33,7 +33,7 @@ export default function NavIcon({
     <Icon
       aria-hidden="true"
       focusable="false"
-      strokeWidth={1.6}
+      strokeWidth={1.3}
       className={className}
       {...props}
     />

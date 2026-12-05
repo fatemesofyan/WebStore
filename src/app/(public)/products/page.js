@@ -1,7 +1,5 @@
-import React from 'react'
+import ProductCardPreview from "@/features/site/products/mocks/ProductCardPreview";
 
-export default function page() {
-  return (
-    <div>page</div>
-  )
+export default function ProductsPage() {
+  return <ProductCardPreview />;
 }

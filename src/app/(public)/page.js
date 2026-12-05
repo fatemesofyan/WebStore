@@ -4,6 +4,7 @@ import GiftSection from "@/components/site/home/giftSection/GiftSection";
 import StoreAccessSection from "@/components/site/home/giftSection/GiftSection";
 import CategoriesSection from "@/components/site/home/sections/CategoriesSection/CategoriesSection";
 import PerfumeFinderBanner from "@/features/site/perfume-finder/components/PerfumeFinderBanner/PerfumeFinderBanner";
+import ProductCardPreview from "@/features/site/products/mocks/ProductCardPreview";
 
 export const metadata = {
   title: "خرید عطر و ادکلن ممورا",
@@ -16,8 +17,9 @@ export default function Home() {
     <HeaderHeroSection />
     <CategoriesSection/>
   <PerfumeFinderBanner/>
-    <PurchaseBenefits />
     <GiftSection/>
+    <PurchaseBenefits />
+    <ProductCardPreview/>
     </>
   );
 

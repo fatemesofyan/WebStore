@@ -40,7 +40,7 @@ export default function GiftSection() {
             grid grid-cols-1
             overflow-hidden
             rounded-3xl
-            border border-border-subtle
+             border-[2.5px] border-border-subtle
             bg-brand-soft
 
             min-[700px]:grid-cols-2

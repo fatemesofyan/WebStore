@@ -52,8 +52,6 @@ export default function ShopButton({
         focus-visible:outline-offset-2
         focus-visible:outline-accent-gold
 
-        sm:w-62.5
-
         motion-reduce:transform-none
         motion-reduce:transition-none
 

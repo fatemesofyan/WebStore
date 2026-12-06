@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function CustomerLayout({ children }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col pb-[calc(4rem_+_env(safe-area-inset-bottom,0px))] lg:pb-0">
       <HeaderPublic />
 
       <main className="flex-1">

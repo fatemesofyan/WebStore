@@ -4,7 +4,7 @@
   position: relative;
   display: block;
   aspect-ratio: 3 / 4;
-  min-height: 240px;
+  min-height: clamp(12rem, 24vw, 18rem);
   overflow: hidden;
   isolation: isolate;
   border-radius: 24px;

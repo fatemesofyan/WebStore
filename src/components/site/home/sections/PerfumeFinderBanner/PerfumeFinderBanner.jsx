@@ -25,8 +25,8 @@ export default function PerfumeFinderBanner() {
     <section
       aria-labelledby="perfume-finder-title"
   className="
-  relative isolate left-1/2 -translate-x-1/2
-  flex w-screen max-w-none flex-col items-center
+  relative isolate
+  flex w-full max-w-none flex-col items-center
   overflow-hidden border-y border-accent-gold/40
 
   bg-[#4C2A13]

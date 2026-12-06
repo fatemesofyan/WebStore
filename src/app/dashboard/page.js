@@ -1,6 +1,6 @@
 export default function DashboardPage() {
   return (
-    <section dir="rtl" className="p-6">
+    <section dir="rtl" className="space-y-2">
       <h1 className="text-2xl font-bold text-text-primary">
         داشبورد مدیریت ممورا
       </h1>

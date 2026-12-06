@@ -7,44 +7,44 @@ export default function ProductInfo({
   href,
 }) {
   return (
-    <div className="space-y-2 text-center">
+    <div className="w-full min-w-0 space-y-2 text-center">
 
       {/* Brand */}
-      <div className="flex items-center justify-center gap-3">
-
-
-  <span
+      <div className="flex min-w-0 items-center justify-center gap-2 sm:gap-3">
+        <span
           aria-hidden="true"
           className="
-            h-px w-10
+            h-px w-4 shrink-0
             bg-linear-to-r
             from-accent-gold/70
             to-transparent
+            sm:w-10
           "
         />
+
         <span
           dir="auto"
           className="
-            font-serif
-            text-lg font-medium
-            tracking-widest
-            uppercase
+            min-w-0 max-w-full truncate
+            font-serif text-sm font-medium
+            tracking-wide uppercase
             text-brand-primary
+            sm:text-lg sm:tracking-widest
           "
         >
           {brand}
         </span>
 
-       <span
+        <span
           aria-hidden="true"
           className="
-            h-px w-10
+            h-px w-4 shrink-0
             bg-linear-to-l
             from-accent-gold/70
             to-transparent
+            sm:w-10
           "
         />
-
       </div>
 
       {/* Product Name */}

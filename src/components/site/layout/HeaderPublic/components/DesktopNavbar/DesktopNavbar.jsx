@@ -38,8 +38,7 @@ const navigationLinkClass = `
   relative inline-flex items-center
   whitespace-nowrap py-3
 
-  text-lg 
-   xl:text-base
+  text-base
    text-text-primary
 
   transition-colors duration-300
@@ -129,7 +128,7 @@ className={`
 
     <nav
   aria-label="ناوبری اصلی"
-  className="flex items-center gap-3 xl:gap-6"
+  className="flex min-w-0 items-center gap-2 xl:gap-6"
 >
   {navigation.map((item) => (
     <Link
@@ -271,7 +270,7 @@ className={`
             shape="pill"
             size="md"
             required
-            className="mx-auto max-w-56"
+            className="mx-auto min-w-0 max-w-48 xl:max-w-56"
           />
         </div>
       </div>

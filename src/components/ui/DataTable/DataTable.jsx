@@ -75,7 +75,7 @@ export default function DataTable({
           TABLE CONTENT
       ===================================== */}
 
-      <div className="w-full overflow-x-auto">
+      <div className="w-full max-w-full overflow-x-auto overscroll-x-contain">
 
         <table
           dir="rtl"

@@ -22,8 +22,8 @@ export default function ProductImage({
         alt={product.name}
         fill
         sizes="
-          (max-width: 640px) 50vw,
-          (max-width: 1024px) 33vw,
+          (max-width: 1023px) 50vw,
+          (max-width: 1279px) 33vw,
           25vw
         "
         className="

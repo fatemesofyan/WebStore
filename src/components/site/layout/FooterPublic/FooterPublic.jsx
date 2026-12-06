@@ -3,9 +3,9 @@ import BrandInfo from "./components/BrandInfo";
 import CustomerSupport from "./components/CustomerSupport";
 import AboutUs from "./components/AboutUs";
 import Legal from "./components/Legal";
-import AIResources from "./components/AIResources";
 import TrustBadges from "./components/TrustBadges";
 import SubscribeForm from "./components/SubscribeForm";
+import SocialLinks from "./components/SocialLinks";
 
 export default function FooterPublic() {
   return (
@@ -20,10 +20,7 @@ export default function FooterPublic() {
         pt-12
       "
     >
-      {/* =========================
-          TOP LIGHT
-      ========================== */}
-
+      {/* TOP LIGHT */}
       <div
         className="
           absolute
@@ -37,65 +34,94 @@ export default function FooterPublic() {
         "
       />
 
-
-      {/* =========================
-          FOOTER CONTENT
-      ========================== */}
-
+      {/* FOOTER CONTENT */}
       <div className="relative z-10">
         <div
+          dir="rtl"
           className="
             mx-auto
-            flex
+            grid
+            w-full
             max-w-360
-            flex-col
-            items-center
-            gap-10
+            grid-cols-1
+            items-start
+            gap-y-10
             px-5
             pb-10
 
             sm:px-8
+            lg:px-8
 
-            md:gap-12
+            xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]
+            xl:gap-x-8
 
-            lg:flex-row
-            lg:items-start
-            lg:justify-between
-            lg:gap-8
-            lg:px-10
+            2xl:gap-x-10
+            2xl:px-10
+
+            [&>*]:min-w-0
           "
         >
-          <BrandInfo />
-
+          {/* BRAND INFO - RIGHT */}
           <div
             className="
+              order-1
+              w-full
+              min-w-0
+            "
+          >
+            <BrandInfo />
+          </div>
+
+          {/* SUBSCRIBE - LEFT */}
+          <div
+            className="
+              order-2
+              flex
+              w-full
+              min-w-0
+              flex-col
+              gap-6
+
+              xl:order-3
+            "
+          >
+            <SocialLinks />
+            <SubscribeForm />
+
+          </div>
+
+          {/* FOOTER LINKS - CENTER */}
+          <div
+            className="
+              order-3
               grid
               w-full
-              grid-cols-2
+              min-w-0
+              grid-cols-1
               items-start
-              justify-items-center
               gap-x-6
-              gap-y-10
+              gap-y-8
 
-              min-[700px]:grid-cols-4
-              min-[700px]:gap-x-8
+              sm:grid-cols-2
 
-              lg:contents
+              lg:grid-cols-3
+              lg:gap-x-8
 
-              *:min-w-0
+              xl:order-2
+
+              [&>*]:min-w-0
             "
           >
             <AboutUs />
             <CustomerSupport />
             <Legal />
-            <AIResources />
           </div>
-
-          <SubscribeForm />
         </div>
 
+        {/* TRUST BADGES */}
         <TrustBadges />
 
+        {/* COPYRIGHT */}
         <Copyright />
       </div>
     </footer>

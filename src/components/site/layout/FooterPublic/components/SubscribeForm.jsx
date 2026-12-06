@@ -3,15 +3,13 @@
 import React, { useState } from "react";
 import Input from "../../../../ui/Input/Input";
 import Button from "../../../../ui/Button/Button";
-import SocialLinks from "./SocialLinks";
 
 
 export default function SubscribeForm() {
   const [email, setEmail] = useState("");
 
   return (
-    <div className="flex flex-col items-center justify-center">
-        <SocialLinks/>
+    <div className="flex w-full max-w-md flex-col items-center justify-center">
 
       <div className="flex w-full max-w-md flex-col">
         <h2 className="text-sm font-semibold text-text-secondary">

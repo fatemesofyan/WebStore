@@ -110,34 +110,78 @@ const menuItems = [
   },
 ];
 
+// Only routes currently present in the App Router are shown in the mobile nav.
+const mobileItems = [
+  { title: "داشبورد", href: "/dashboard", icon: FiHome },
+  { title: "محصولات", href: "/dashboard/products", icon: FiPackage },
+  { title: "سفارش‌ها", href: "/dashboard/orders", icon: FiShoppingBag },
+];
+
 // ==========================================
 // DASHBOARD SIDEBAR
 // ==========================================
 
 export default function DashboardSidebar() {
   const pathname = usePathname();
-
   const dashboardActive = pathname === "/dashboard";
 
   return (
     <aside
       className="
-        sticky top-0 hidden
-        h-dvh
-        flex-col self-start
-        border-e border-border-default
+        w-full min-w-0
+        border-b border-border-default
         bg-surface-elevated
-        lg:flex
+        lg:sticky lg:top-0 lg:flex
+        lg:h-dvh lg:w-[260px] lg:flex-col
+        lg:self-start lg:border-b-0 lg:border-e
       "
     >
+      {/* MOBILE NAVIGATION */}
+      <nav
+        aria-label="ناوبری پنل مدیریت"
+        className="w-full overflow-x-auto overscroll-x-contain px-3 py-2 lg:hidden"
+      >
+        <ul className="flex min-w-max items-center gap-2">
+          {mobileItems.map(({ title, href, icon: Icon }) => {
+            const isActive =
+              href === "/dashboard"
+                ? dashboardActive
+                : pathname === href || pathname.startsWith(`${href}/`);
+
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`
+                    flex min-h-11 shrink-0 items-center gap-2
+                    rounded-full px-4 text-sm font-medium
+                    transition-colors
+                    focus-visible:outline-2
+                    focus-visible:outline-offset-2
+                    focus-visible:outline-brand-primary
+                    ${
+                      isActive
+                        ? "bg-brand-primary-soft text-brand-primary"
+                        : "text-text-secondary hover:bg-surface-section hover:text-text-primary"
+                    }
+                  `}
+                >
+                  <Icon aria-hidden="true" className="size-4 shrink-0" />
+                  <span>{title}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      {/* DESKTOP NAVIGATION */}
       <nav
         aria-label="منوی مدیریت فروشگاه"
-        className="min-h-0 flex-1 overflow-y-auto p-3"
+        className="hidden min-h-0 flex-1 overflow-y-auto p-3 lg:block"
       >
         <ul className="space-y-1">
-
-          {/* DASHBOARD */}
-
           <li>
             <Link
               href="/dashboard"
@@ -154,18 +198,10 @@ export default function DashboardSidebar() {
                 }
               `}
             >
-              <FiHome
-                aria-hidden="true"
-                className="size-4.5 shrink-0"
-              />
-
-              <span className="flex-1">
-                داشبورد
-              </span>
+              <FiHome aria-hidden="true" className="size-4.5 shrink-0" />
+              <span className="flex-1">داشبورد</span>
             </Link>
           </li>
-
-          {/* MENU GROUPS */}
 
           {menuItems.map((item, index) => (
             <SidebarGroup
@@ -175,17 +211,16 @@ export default function DashboardSidebar() {
               pathname={pathname}
             />
           ))}
-
         </ul>
       </nav>
 
-      {/* FOOTER */}
-
+      {/* DESKTOP FOOTER */}
       <footer
         className="
-          shrink-0
+          hidden shrink-0
           border-t border-border-default
           p-4 text-xs text-text-muted
+          lg:block
         "
       >
         Memora © 2026
@@ -201,14 +236,13 @@ export default function DashboardSidebar() {
 function SidebarGroup({ item, panelId, pathname }) {
   const { title, icon: Icon, links } = item;
 
-  const isActive = links.some(([, href]) =>
-    pathname === href ||
-    (href !== "/dashboard" && pathname?.startsWith(`${href}/`))
+  const isActive = links.some(
+    ([, href]) =>
+      pathname === href ||
+      (href !== "/dashboard" && pathname?.startsWith(`${href}/`))
   );
 
   const [isOpen, setIsOpen] = useState(isActive);
-
-  // Automatically open active menu group after navigation
 
   useEffect(() => {
     if (isActive) {
@@ -219,9 +253,6 @@ function SidebarGroup({ item, panelId, pathname }) {
 
   return (
     <li>
-
-      {/* GROUP HEADER */}
-
       <button
         type="button"
         aria-expanded={isOpen}
@@ -239,15 +270,8 @@ function SidebarGroup({ item, panelId, pathname }) {
           }
         `}
       >
-        <Icon
-          aria-hidden="true"
-          className="size-4.5 shrink-0"
-        />
-
-        <span className="flex-1">
-          {title}
-        </span>
-
+        <Icon aria-hidden="true" className="size-4.5 shrink-0" />
+        <span className="flex-1">{title}</span>
         <FiChevronDown
           aria-hidden="true"
           className={`
@@ -257,8 +281,6 @@ function SidebarGroup({ item, panelId, pathname }) {
           `}
         />
       </button>
-
-      {/* GROUP LINKS */}
 
       <ul
         id={panelId}
@@ -296,7 +318,6 @@ function SidebarGroup({ item, panelId, pathname }) {
           );
         })}
       </ul>
-
     </li>
   );
 }

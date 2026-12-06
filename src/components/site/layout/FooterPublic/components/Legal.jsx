@@ -6,7 +6,9 @@ export default function Legal() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h3 className="
+      <h3  className="
+  
+    relative
     pr-3
     text-sm font-semibold text-text-secondary
     after:absolute

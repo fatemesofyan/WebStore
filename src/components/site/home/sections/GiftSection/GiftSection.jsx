@@ -43,7 +43,7 @@ export default function GiftSection() {
              border-[2.5px] border-border-subtle
             bg-brand-soft
 
-            min-[700px]:grid-cols-2
+            md:grid-cols-2
           "
         >
 
@@ -62,6 +62,7 @@ export default function GiftSection() {
               alt="باکس هدیه اختصاصی عطر ممورا"
               fill
               unoptimized
+              sizes="(max-width: 767px) 100vw, 50vw"
               className="object-cover object-center"
             />
           </div>

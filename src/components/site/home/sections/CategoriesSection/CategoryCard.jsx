@@ -22,7 +22,7 @@ export default function CategoryCard({
           src={image}
           alt=""
           fill
-          sizes="(max-width: 768px) 50vw, 25vw"
+          sizes="(max-width: 767px) 50vw, 25vw"
           className={styles.image}
         />
       )}

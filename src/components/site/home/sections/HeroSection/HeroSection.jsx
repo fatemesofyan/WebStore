@@ -1,10 +1,9 @@
 import Image from "next/image";
 
 import { ROUTES } from "@/config/routes";
+import ShopButton from "@/components/ui/Button/ShopButton/ShopButton";
 
 import styles from "./HeroSection.module.css";
-
-import ShopButton from "@/components/ui/Button/ShopButton/ShopButton";
 
 export default function HeroSection() {
   return (
@@ -14,12 +13,12 @@ export default function HeroSection() {
       className="
         relative isolate w-full overflow-hidden
         bg-surface-section
-        min-h-[clamp(35rem,82svh,50rem)]
+
+        min-h-[clamp(27.5rem,55svh,30rem)]
+        md:min-h-[clamp(35rem,82svh,50rem)]
       "
     >
-      {/* =====================================
-          HERO BACKGROUND
-      ===================================== */}
+      {/* HERO BACKGROUND */}
 
       <Image
         src="/images/Hero.png"
@@ -35,9 +34,7 @@ export default function HeroSection() {
         "
       />
 
-      {/* =====================================
-          BACKGROUND OVERLAY
-      ===================================== */}
+      {/* BACKGROUND OVERLAY */}
 
       <div
         aria-hidden="true"
@@ -60,15 +57,16 @@ export default function HeroSection() {
         "
       />
 
-      {/* =====================================
-          CONTENT CONTAINER
-      ===================================== */}
+      {/* CONTENT CONTAINER */}
 
       <div
         className="
           relative z-10 mx-auto
 
-          flex min-h-[clamp(35rem,82svh,50rem)]
+          flex
+          min-h-[clamp(27.5rem,55svh,30rem)]
+          md:min-h-[clamp(35rem,82svh,50rem)]
+
           w-full max-w-[1800px]
           items-center
 
@@ -85,9 +83,7 @@ export default function HeroSection() {
           2xl:px-24
         "
       >
-        {/* =====================================
-            TEXT CONTENT
-        ===================================== */}
+        {/* TEXT CONTENT */}
 
         <div
           className="
@@ -100,9 +96,7 @@ export default function HeroSection() {
             lg:-translate-y-5
           "
         >
-          {/* =====================================
-              HERO TITLE
-          ===================================== */}
+          {/* HERO TITLE */}
 
           <h1
             id="hero-title"
@@ -146,9 +140,7 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          {/* =====================================
-              HERO DESCRIPTION
-          ===================================== */}
+          {/* HERO DESCRIPTION */}
 
           <p
             className={`
@@ -171,8 +163,7 @@ export default function HeroSection() {
           >
             {/* RIGHT LINE */}
 
-        
-   <span
+            <span
               aria-hidden="true"
               className="
                 h-px shrink-0
@@ -183,6 +174,7 @@ export default function HeroSection() {
                 to-text-primary/70
               "
             />
+
             {/* DESCRIPTION TEXT */}
 
             <span>
@@ -191,7 +183,7 @@ export default function HeroSection() {
 
             {/* LEFT LINE */}
 
-             <span
+            <span
               aria-hidden="true"
               className="
                 h-px shrink-0
@@ -204,9 +196,7 @@ export default function HeroSection() {
             />
           </p>
 
-          {/* =====================================
-              ACTION BUTTON
-          ===================================== */}
+          {/* ACTION BUTTON */}
 
           <div
             className={`

@@ -1,4 +1,4 @@
-import CartPage from "@/features/site/cart/cart";
+import { CartPage } from "@/features/cart";
 
 export default function Cart() {
   return (

@@ -1,4 +1,4 @@
-import CategoryCard from "@/components/ui/CategoryCard/CategoryCard";
+import CategoryCard from "./CategoryCard";
 
 const defaultCategories = [
   {

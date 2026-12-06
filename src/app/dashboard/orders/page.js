@@ -1,4 +1,4 @@
-import OrdersTable from "@/features/dashboard/components/order/OrdersTable";
+import { OrdersTable } from "@/features/dashboard";
 
 export const metadata = {
   title: "مدیریت سفارش‌ها",

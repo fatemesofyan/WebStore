@@ -1,6 +1,6 @@
-import FavoritesPage from '@/features/site/FavoritesPage/FavoritesPage'
+import { FavoritesPage } from "@/features/favorites";
 
-export default function page() {
+export default function FavoritesRoutePage() {
   return (
     <FavoritesPage/>
   )

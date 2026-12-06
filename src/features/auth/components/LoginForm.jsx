@@ -10,8 +10,8 @@ import {
   FiEyeOff,
   FiLogIn,
 } from "react-icons/fi";
-import Input from "@/components/ui/Input/input";
-import Button from "@/components/ui/Button/button";
+import Input from "@/components/ui/Input/Input";
+import Button from "@/components/ui/Button/Button";
 
 
 export default function LoginForm({ onLogin }) {

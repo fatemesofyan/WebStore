@@ -1,5 +1,5 @@
-import HeaderPublic from "@/components/site/layout/headerPublic/headerPublic";
-import FooterPublic from "@/components/site/layout/footerPublic/FooterPublic";
+import HeaderPublic from "@/components/site/layout/HeaderPublic/HeaderPublic";
+import FooterPublic from "@/components/site/layout/FooterPublic/FooterPublic";
 
 export default function PublicLayout({ children }) {
   return (

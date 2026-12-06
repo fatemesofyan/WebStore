@@ -1,4 +1,4 @@
-import AccountPage from "@/features/site/account/components/AccountPage";
+import { AccountPage } from "@/features/account";
 
 export const metadata = {
   title: "حساب کاربری",

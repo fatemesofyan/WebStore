@@ -1,4 +1,4 @@
-import LoginPage from "@/features/auth/components/LoginPage";
+import { LoginPage } from "@/features/auth";
 
 export const metadata = {
   title: "ورود به حساب کاربری",

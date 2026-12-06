@@ -1,5 +1,5 @@
-import ProductCardPreview from "@/features/site/products/mocks/ProductCardPreview";
+import { ProductSection } from "@/features/products";
 
 export default function ProductsPage() {
-  return <ProductCardPreview />;
+  return <ProductSection />;
 }

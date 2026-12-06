@@ -112,7 +112,7 @@ export default function MobileNavbar({ cartCount = 0 }) {
   <div className="flex items-center gap-4">
 
     {/* LEFT LINE */}
-    {/* <span
+     <span
       aria-hidden="true"
       className="
         h-px w-4 xl:w-8 2xl:w-24
@@ -120,7 +120,7 @@ export default function MobileNavbar({ cartCount = 0 }) {
         from-transparent
         to-text-primary/80
       "
-    /> */}
+    /> 
 
     <span
       className="
@@ -136,7 +136,7 @@ export default function MobileNavbar({ cartCount = 0 }) {
     </span>
 
     {/* RIGHT LINE */}
-    {/* <span
+    <span
       aria-hidden="true"
       className="
         h-px w-4 xl:w-8 2xl:w-24
@@ -144,7 +144,7 @@ export default function MobileNavbar({ cartCount = 0 }) {
         from-transparent
         to-text-primary
       "
-    /> */}
+    /> 
 
   </div>
 

@@ -72,7 +72,7 @@ export default function OrdersTable() {
       headerAction={
         <Link
           href="/dashboard/orders/new"
-          className="rounded-lg bg-brand-primary px-4 py-2.5 text-xs text-text-inverse hover:bg-brand-primary-hover"
+          className="rounded-md bg-brand-primary px-4 py-2.5 text-xs text-text-inverse transition-colors hover:bg-brand-primary-hover active:bg-brand-primary-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus motion-reduce:transition-none"
         >
           سفارش جدید
         </Link>

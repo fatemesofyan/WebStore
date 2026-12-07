@@ -48,10 +48,7 @@ export default function ProductImage({
           absolute right-2 top-2 z-20 sm:right-3 sm:top-3
           flex size-11
           items-center justify-center
-          rounded-full
-          bg-surface-card
           text-brand-ink
-          border border-border-subtle shadow-memora-sm
           cursor-pointer
           transition-colors duration-300
           hover:text-product-favorite

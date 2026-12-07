@@ -167,8 +167,6 @@ bg-surface-gift
               <Button
                 as={Link}
                 href="/products"
-                variant="luxury"
-                shape="pill"
                 className="min-h-12 min-w-48 gap-3 px-8 py-3"
               >
                 مشاهده محصولات

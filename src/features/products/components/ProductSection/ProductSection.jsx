@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Button from "@/components/ui/Button/Button";
 import { ROUTES } from "@/config/routes";
 
 import ProductCard from "../ProductCard/ProductCard";
@@ -64,12 +65,14 @@ export default function ProductSection({ showCatalogLink = false }) {
       </div>
       {showCatalogLink && (
         <div className="mt-7 flex justify-center sm:mt-9">
-          <Link
+          <Button
+            as={Link}
             href={ROUTES.PRODUCTS}
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-brand-primary px-7 text-sm font-semibold text-brand-ink transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-border-focus"
+            variant="outline"
+            className="min-h-12 px-7 text-sm font-semibold"
           >
             مشاهده همه محصولات
-          </Link>
+          </Button>
         </div>
       )}
     </section>

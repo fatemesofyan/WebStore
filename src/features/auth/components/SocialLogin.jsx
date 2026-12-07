@@ -4,19 +4,10 @@ import { FaApple } from "react-icons/fa";
 export default function SocialLogin() {
   const buttonClass = `
     grid size-12 place-items-center
-    rounded-full
-
-    bg-surface-glass/50
-    backdrop-blur-md
-
+    rounded-md bg-surface-glass/50
     border border-border-strong/20
-
-    shadow-memora-social
-
-    transition-all duration-300
-
+    transition-colors duration-200 motion-reduce:transition-none
     enabled:hover:bg-surface-glass/90
-    enabled:hover:scale-105
 
     disabled:cursor-not-allowed
   `;

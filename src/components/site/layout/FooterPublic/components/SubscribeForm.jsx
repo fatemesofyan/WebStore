@@ -27,8 +27,7 @@ export default function SubscribeForm() {
           />
 
           <Button
-            variant="primary"
-            shape="pill"
+            variant="newsletter"
             type="submit"
             className="absolute left-2 top-1/2 -translate-y-1/2 px-5 py-2"
           >

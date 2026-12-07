@@ -100,39 +100,18 @@ export default function PerfumeFinderBanner() {
           </p>
 
           {/* CTA button */}
-          <Link
+          <Button
+            as={Link}
             href="/perfumeFinder"
+            variant="finder"
             className="
-              mt-2 inline-flex w-full max-w-72 rounded-full
-              focus-visible:outline-2 focus-visible:outline-offset-4
-              focus-visible:outline-brand-primary-soft
+              mt-2 min-h-11 w-full max-w-72 gap-3 px-7 py-3
               lg:mt-3 lg:w-auto lg:max-w-none
             "
           >
-            <Button
-              as="span"
-              variant="category"
-              shape="pill"
-              className="
-                inline-flex min-h-11 w-full items-center justify-center
-                gap-3 border border-accent-gold/75! px-7 py-3
-
-                transition-colors duration-300
-
-                bg-none!
-                bg-accent-gold-muted!
-                text-brand-primary-active!
-                hover:bg-brand-primary-soft!
-
-                lg:bg-brand-primary-active/95!
-                lg:text-text-inverse!
-                lg:hover:bg-brand-primary-hover!
-              "
-            >
-              انتخاب رایحه من
-              <FiArrowLeft size={18} aria-hidden="true" />
-            </Button>
-          </Link>
+            انتخاب رایحه من
+            <FiArrowLeft size={18} aria-hidden="true" />
+          </Button>
         </div>
       </section>
     </div>

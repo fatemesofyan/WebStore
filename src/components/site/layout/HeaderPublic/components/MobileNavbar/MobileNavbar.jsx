@@ -171,20 +171,13 @@ export default function MobileNavbar({ cartCount = 0 }) {
   </div>
 </Link>
 
-<SearchBox
-  action="/search"
-  placeholder="جست‌وجو ..."
-  label="جست‌وجو"
-  variant="gold"
-  shape="pill"
-  size="md"
-  required
-  className="mx-auto max-w-130"
-/>
-          {/* <HeaderSearch
-            id="mobile-header-search"
-            className="mx-auto w-full sm:max-w-[520px]"
-          /> */}
+          <SearchBox
+            action="/search"
+            placeholder="جست‌وجو ..."
+            label="جست‌وجو"
+            required
+            className="mx-auto max-w-130"
+          />
         </div>
       </div>
 

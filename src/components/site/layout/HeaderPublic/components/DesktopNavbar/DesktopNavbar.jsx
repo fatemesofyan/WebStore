@@ -101,9 +101,6 @@ className={`
     isTransparent
       ? `
         border-b border-transparent
-        bg-linear-to-b from-surface-search/45 to-transparent
-
-
       `
       : `
         border-b border-border-default
@@ -267,8 +264,6 @@ className={`
             placeholder="جست‌وجو ..."
             label="جست‌وجو"
             variant="luxury"
-            shape="pill"
-            size="md"
             required
             className="mx-auto min-w-0 max-w-48 xl:max-w-56"
           />

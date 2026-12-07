@@ -134,7 +134,6 @@ export default function LoginForm({ onLogin }) {
 
       <Button
         type="submit"
-        variant="luxury"
         className="mt-3 h-13 w-full"
       >
         <FiLogIn size={20} aria-hidden="true" />

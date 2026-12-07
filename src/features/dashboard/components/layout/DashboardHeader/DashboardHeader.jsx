@@ -36,8 +36,6 @@ export default function DashboardHeader({
             placeholder="جست‌وجو در پنل مدیریت..."
             label="جست‌وجو در پنل مدیریت"
             variant="outline"
-            shape="rounded"
-            size="md"
             className="w-full max-w-xl"
           />
         </div>
@@ -54,7 +52,7 @@ export default function DashboardHeader({
             className="
               relative grid size-10
               shrink-0 place-items-center
-              rounded-full
+              rounded-md
               text-text-secondary
               transition-colors
               hover:bg-surface-section

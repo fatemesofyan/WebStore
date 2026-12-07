@@ -125,7 +125,7 @@ export default function MobileCategoriesModal({
               onClick={onClose}
               className="
                 grid size-11 place-items-center
-                rounded-full
+                rounded-md
                 transition-colors
 
                 hover:bg-accent-gold-soft

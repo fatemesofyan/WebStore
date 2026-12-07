@@ -62,7 +62,6 @@ export default function CategoryCard({
         <Button
           as="span"
           variant="category"
-          shape="pill"
           className="mt-3 min-h-11 px-3! text-sm! sm:mt-4 sm:px-5!"
         >
           {buttonText}

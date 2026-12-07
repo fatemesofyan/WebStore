@@ -1,7 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
+import {
+  FiShoppingBag,
+  FiChevronLeft,
+  FiGift,
+} from "react-icons/fi";
 
 import { ROUTES } from "@/config/routes";
-import ShopButton from "@/components/ui/Button/ShopButton/ShopButton";
+import Button from "@/components/ui/Button/Button";
 
 import styles from "./HeroSection.module.css";
 
@@ -199,31 +205,108 @@ export default function HeroSection() {
 
           {/* ACTION BUTTON */}
 
-          <div
-            className={`
-              ${styles.actions}
+          {/* ACTION BUTTONS */}
 
-              mt-7 lg:mt-8 2xl:mt-10
+<div
+  className={`
+    ${styles.actions}
 
-              flex w-full justify-center
-            `}
-          >
-            <div
-              className="
-                w-full
-                max-w-64
-                lg:max-w-72
-                2xl:max-w-96
-              "
-            >
-              <ShopButton
-                href={ROUTES.PRODUCTS}
-                variant="gradient"
-              >
-                مشاهده محصولات
-              </ShopButton>
-            </div>
-          </div>
+    mt-7 lg:mt-8 2xl:mt-10
+
+    flex w-full justify-center
+  `}
+>
+ <div
+  className="
+    grid
+    w-full
+    max-w-72
+    grid-cols-1
+    gap-3
+
+    sm:max-w-110
+    sm:grid-cols-2
+  "
+>
+    {/* PRIMARY BUTTON */}
+
+    <Button
+      as={Link}
+      variant="primary"
+      href={ROUTES.PRODUCTS}
+      className="
+        h-12
+        w-full
+        gap-2.5
+        px-4
+        text-sm
+        leading-none
+
+        sm:h-14
+        sm:w-auto
+        sm:flex-1
+        sm:gap-3
+        sm:px-5
+        sm:text-base
+      "
+    >
+      <FiShoppingBag
+        size={20}
+        aria-hidden="true"
+        className="shrink-0"
+      />
+
+      <span className="whitespace-nowrap">
+        مشاهده محصولات
+      </span>
+
+      <FiChevronLeft
+        size={18}
+        aria-hidden="true"
+        className="shrink-0"
+      />
+    </Button>
+
+    {/* OUTLINE BUTTON */}
+
+    <Button
+      as={Link}
+      variant="outline"
+      href={ROUTES.PRODUCTS}
+      className="
+        h-12
+        w-full
+        gap-2.5
+        px-4
+        text-sm
+        leading-none
+
+        sm:h-14
+        sm:w-auto
+        sm:flex-1
+        sm:gap-3
+        sm:px-5
+        sm:text-base
+      "
+    >
+      <FiGift
+        size={20}
+        aria-hidden="true"
+        className="shrink-0"
+      />
+
+      <span className="whitespace-nowrap">
+        گیفت
+      </span>
+
+      <FiChevronLeft
+        size={18}
+        aria-hidden="true"
+        className="shrink-0"
+      />
+    </Button>
+  </div>
+</div>
         </div>
       </div>
     </section>

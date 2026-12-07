@@ -51,12 +51,12 @@ export default function LoginPage() {
           w-full max-w-md
           rounded-[32px]
 
-          border border-white/60
+          border border-text-inverse/60
 
-          bg-surface-card/55
+          bg-surface-glass/55
           backdrop-blur-2xl
 
-          shadow-[0_20px_65px_rgba(104,69,34,0.18)]
+          shadow-memora-auth
 
           p-6
           sm:p-9
@@ -82,7 +82,7 @@ export default function LoginPage() {
             className="
               mt-2 text-[10px]
               tracking-[0.25em]
-              text-brand-primary
+              text-brand-ink
             "
           >
             THE PERFORMANCE HOUSE
@@ -113,7 +113,7 @@ export default function LoginPage() {
           className="
             mt-7 rounded-full
             border border-border-strong/15
-            bg-surface-card/25
+            bg-surface-glass/25
             px-4 py-3
             text-center text-sm
           "
@@ -126,7 +126,7 @@ export default function LoginPage() {
             href="/register"
             className="
               mr-2 font-semibold
-              text-brand-primary
+              text-brand-ink
               hover:text-brand-primary-active
             "
           >

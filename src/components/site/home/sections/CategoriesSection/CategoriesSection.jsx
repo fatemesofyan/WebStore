@@ -37,27 +37,27 @@ export default function CategoriesSection({
   return (
   <section
   aria-labelledby="categories-title"
-  className="mx-auto w-full max-w-7xl px-4 py-16 sm:py-20 lg:px-6"
+  className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8"
 >
   {/* Section Header */}
-  <div className="mx-auto mb-10 flex max-w-2xl flex-col items-center text-center lg:mb-14">
+  <div className="mx-auto mb-7 flex max-w-2xl flex-col items-center text-center lg:mb-9">
 
 
-  
+
     {/* Section Title */}
-    <div className="flex items-center justify-center gap-3">
+    <div className="flex w-full items-center justify-center gap-2 sm:gap-3">
      <span
       aria-hidden="true"
       className="
-      h-[1.60px] w-14 xl:w-20 2xl:w-32
+      h-px w-6 shrink-0 sm:w-14 xl:w-20
         bg-linear-to-l
         from-transparent
-        to-text-primary
+        to-brand-primary
       "
     />
       <h2
         id="categories-title"
-        className="text-2xl font-semibold text-text-primary sm:text-3xl lg:text-2xl"
+        className="text-2xl font-bold leading-tight text-text-primary sm:text-3xl"
       >
         دسته‌بندی محصولات
       </h2>
@@ -65,16 +65,16 @@ export default function CategoriesSection({
      <span
       aria-hidden="true"
       className="
-        h-[1.60px] w-14 xl:w-20 2xl:w-32
+        h-px w-6 shrink-0 sm:w-14 xl:w-20
         bg-linear-to-r
         from-transparent
-        to-text-primary/80
+        to-brand-primary/80
       "
     />
     </div>
 
     {/* Section Subtitle */}
-    <p className="mt-4 text-sm leading-relaxed text-brand-primary sm:text-base lg:text-lg">
+    <p className="mt-2 text-sm leading-7 text-text-secondary sm:text-base">
       دنیای ممورا را کشف کنید
     </p>
 
@@ -82,7 +82,7 @@ export default function CategoriesSection({
   </div>
 
   {/* Category Cards */}
-  <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-5">
+  <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:gap-5">
     {categories.map((category) => (
       <CategoryCard
         key={category.id}

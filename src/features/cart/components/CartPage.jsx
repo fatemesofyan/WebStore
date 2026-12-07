@@ -10,7 +10,7 @@ export default function CartPage() {
         سبد خرید
       </h1>
 
-      <p className="mt-4 text-gray-500">
+      <p className="mt-4 text-text-muted">
         سبد خرید شما خالی است.
       </p>
     </div>

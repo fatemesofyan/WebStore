@@ -12,8 +12,8 @@ export default function ProductImage({
       className="
         relative aspect-square
         overflow-hidden
-        rounded-2xl
-        bg-brand-soft
+        rounded-xl
+        bg-surface-product-image
       "
     >
       {/* Product Image */}
@@ -29,7 +29,7 @@ export default function ProductImage({
         className="
           object-cover
           transition-transform duration-500
-          group-hover:scale-105
+          motion-safe:group-hover:scale-[1.025]
           motion-reduce:transform-none
         "
       />
@@ -45,25 +45,25 @@ export default function ProductImage({
         aria-pressed={isFavorite}
         onClick={onToggleFavorite}
         className="
-          absolute right-3 top-3 z-20
-          flex size-10
+          absolute right-2 top-2 z-20 sm:right-3 sm:top-3
+          flex size-11
           items-center justify-center
           rounded-full
-          bg-surface-card/95
-          text-brand-primary
-          shadow-sm
+          bg-surface-card
+          text-brand-ink
+          border border-border-subtle shadow-memora-sm
           cursor-pointer
           transition-colors duration-300
-          hover:text-red-700
+          hover:text-product-favorite
           focus-visible:outline-2
-          focus-visible:outline-accent-gold
+          focus-visible:outline-border-focus
         "
       >
         <FiHeart
-          size={20}
+          size={18}
           className={
             isFavorite
-              ? "fill-red-700 text-red-700"
+              ? "fill-product-favorite text-product-favorite"
               : ""
           }
         />

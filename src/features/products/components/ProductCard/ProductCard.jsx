@@ -20,17 +20,17 @@ export default function ProductCard({
         group relative isolate
         flex h-full w-full flex-col
         overflow-hidden
-        rounded-3xl
-        border border-border-subtle
+        rounded-2xl
+        border border-border-default
         bg-surface-card
         p-2
-        shadow-sm
+        shadow-none
         transition-[border-color,box-shadow]
         duration-300
-        hover:border-accent-gold/40
-        hover:shadow-md
+        hover:border-accent-gold/80
+        hover:shadow-memora-sm
         focus-within:ring-2
-        focus-within:ring-accent-gold
+        focus-within:ring-border-focus
       "
     >
       <ProductImage
@@ -49,9 +49,9 @@ export default function ProductCard({
         className="
           flex flex-1 flex-col
           items-center
-          gap-3
-          px-3
-          pb-5 pt-4
+          gap-2 sm:gap-2.5
+          px-1 sm:px-3
+          pb-3 pt-3 sm:pb-4 sm:pt-4
         "
       >
         <ProductInfo
@@ -61,12 +61,14 @@ export default function ProductCard({
           href={ROUTES.PRODUCT_DETAIL(product.slug)}
         />
 
-        <ProductRating
-          rating={product.rating}
-          reviewCount={product.reviewCount}
-        />
+        <div className="flex min-h-5 items-center justify-center">
+          <ProductRating
+            rating={product.rating}
+            reviewCount={product.reviewCount}
+          />
+        </div>
 
-        <div className="mt-auto">
+        <div className="mt-auto w-full">
           <ProductPrice
             price={pricing.price}
             originalPrice={pricing.originalPrice}

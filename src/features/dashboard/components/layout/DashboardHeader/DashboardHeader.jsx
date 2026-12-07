@@ -58,10 +58,10 @@ export default function DashboardHeader({
               text-text-secondary
               transition-colors
               hover:bg-surface-section
-              hover:text-brand-primary
+              hover:text-brand-ink
               focus-visible:outline-2
               focus-visible:outline-offset-2
-              focus-visible:outline-brand-primary
+              focus-visible:outline-border-focus
             "
           >
             <FiBell className="size-5" />
@@ -73,7 +73,7 @@ export default function DashboardHeader({
                 absolute right-2 top-2
                 size-2
                 rounded-full
-                bg-accent-gold
+                bg-accent-gold-strong
                 ring-2 ring-surface-elevated
               "
             />
@@ -101,7 +101,7 @@ export default function DashboardHeader({
                 border border-border-default
                 bg-brand-primary-soft
                 text-sm font-bold
-                text-brand-primary
+                text-brand-ink
               "
             >
               م

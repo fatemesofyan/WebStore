@@ -29,19 +29,23 @@ export default function ProductBadges({
       dir={hasDiscount && !isOutOfStock ? "ltr" : "rtl"}
       className={`
         pointer-events-none
-        absolute left-3 top-3 z-10
+        absolute left-2 top-2 z-10 sm:left-3 sm:top-3
         rounded-full
-        px-3 py-1.5
+        px-2 py-1 sm:px-3 sm:py-1.5
         text-xs sm:text-sm
         font-semibold
-        text-white
-        shadow-sm
+        text-text-inverse
+        shadow-memora-sm
         ${
           isOutOfStock
-            ? "bg-neutral-600"
+            ? "bg-product-out-of-stock"
             : hasDiscount
-              ? "bg-red-700"
-              : "bg-brand-primary"
+              ? "bg-product-promotion"
+              : badgeLabel === badgeLabels.NEW
+                ? "bg-product-new"
+                : badgeLabel === badgeLabels.BEST_SELLER
+                  ? "bg-product-bestseller"
+                  : "bg-brand-primary"
         }
       `}
     >

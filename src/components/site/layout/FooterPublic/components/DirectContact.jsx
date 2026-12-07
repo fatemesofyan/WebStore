@@ -16,7 +16,7 @@ export default function DirectContact() {
 
         <a
           href="tel:0215531000"
-          className="min-w-0 break-all text-sm font-normal leading-7 text-text-secondary hover:scale-105 hover:text-brand-primary sm:text-base"
+          className="min-w-0 break-all text-sm font-normal leading-7 text-text-secondary hover:scale-105 hover:text-brand-ink sm:text-base"
         >
           021-5531000
         </a>
@@ -27,7 +27,7 @@ export default function DirectContact() {
 
         <a
           href="mailto:info@faraz.io"
-          className="min-w-0 break-all text-sm font-normal leading-7 text-text-secondary hover:scale-105 hover:text-brand-primary sm:text-base"
+          className="min-w-0 break-all text-sm font-normal leading-7 text-text-secondary hover:scale-105 hover:text-brand-ink sm:text-base"
         >
           info@faraz.io
         </a>

@@ -13,8 +13,8 @@ export default function ProductPrice({
           <del
             className="
               text-xs sm:text-sm
-              font-medium
-              text-text-secondary/70
+              font-normal
+              text-text-muted
               decoration-1
             "
           >
@@ -23,22 +23,22 @@ export default function ProductPrice({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
         {priceFrom && (
           <span className="text-xs text-text-secondary">از</span>
         )}
 
         <span
-          className="
-            text-lg sm:text-xl
-            font-bold
-            text-brand-primary
-          "
+          className={`
+            text-base sm:text-lg lg:text-xl
+            font-bold tabular-nums
+            ${hasOriginalPriceDiscount ? "text-product-promotion" : "text-text-primary"}
+          `}
         >
           {formatPrice(price)}
         </span>
 
-        <span className="text-xs text-text-secondary">تومان</span>
+        <span className="text-xs font-medium text-text-secondary">تومان</span>
       </div>
     </div>
   );

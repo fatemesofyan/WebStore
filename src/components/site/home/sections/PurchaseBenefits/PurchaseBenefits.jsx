@@ -32,10 +32,11 @@ function BenefitItem({ title, description, icon: Icon }) {
     <article
       className="
         flex flex-col items-center justify-center
-        gap-3 px-2 py-3 text-center
+        gap-2 px-2 py-3 text-center
+        lg:flex-row lg:gap-4 lg:px-4 lg:text-start
 
-        sm:min-h-25 sm:py-2
-        sm:border-s sm:border-[#D6B78C]/20
+        sm:min-h-24 sm:py-2 lg:min-h-20
+        sm:border-s sm:border-border-default
         sm:first:border-s-0
       "
     >
@@ -44,11 +45,11 @@ function BenefitItem({ title, description, icon: Icon }) {
         className="
           grid size-11 shrink-0 place-items-center
           rounded-full
-          border border-[#D6B78C]/80
-          bg-[#D6B78C]/5
-          text-[#D6B78C]
+          border border-border-default
+          bg-surface-card
+          text-brand-ink
 
-          sm:size-10
+          sm:size-12
         "
       >
         <Icon
@@ -58,12 +59,12 @@ function BenefitItem({ title, description, icon: Icon }) {
       </span>
 
       {/* Benefit Content */}
-      <div className="space-y-1.5">
-        <h3 className="text-sm font-bold text-text-inverse">
+      <div className="space-y-0.5">
+        <h3 className="text-sm font-bold text-text-primary sm:text-base">
           {title}
         </h3>
 
-        <p className="text-xs text-text-inverse/90">
+        <p className="text-sm leading-6 text-text-secondary">
           {description}
         </p>
       </div>
@@ -75,7 +76,7 @@ export default function PurchaseBenefits() {
   return (
     <section
       aria-label="مزایای خرید از ممورا"
-      className="w-full py-10"
+      className="mx-auto mt-5 w-full max-w-7xl px-4 sm:mt-7 sm:px-6 lg:px-8"
     >
       {/* Background */}
       <div
@@ -83,24 +84,21 @@ export default function PurchaseBenefits() {
           relative isolate
           w-full overflow-hidden
 
-          border-y border-[#D6B78C]/25
+          rounded-2xl border border-border-default
+          bg-surface-card
 
-          bg-[#64412B]
-          bg-[linear-gradient(90deg,#492E1E_0%,#543522_25%,#64412B_50%,#714A30_75%,#7A5436_100%)]
-
-          px-5 py-4
+          px-3 py-2
 
           sm:px-7
 
-          lg:min-h-27.5
-          lg:px-10 lg:py-3
+          lg:px-4 lg:py-2
         "
       >
         {/* Benefits Grid */}
         <div
           className="
             relative z-10
-            grid grid-cols-2 items-stretch
+            mx-auto grid max-w-7xl grid-cols-2 items-stretch
             gap-y-3
 
             sm:grid-cols-4 sm:gap-y-0

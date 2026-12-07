@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Button from "@/components/ui/Button/Button";
 
 import {
@@ -30,7 +31,7 @@ export default function GiftSection() {
   return (
     <section
       aria-labelledby="gift-section-title"
-      className="w-full py-12 sm:py-16 lg:py-24"
+      className="w-full pt-8 pb-12 sm:pt-10 sm:pb-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -39,9 +40,9 @@ export default function GiftSection() {
           className="
             grid grid-cols-1
             overflow-hidden
-            rounded-3xl
-             border-[2.5px] border-border-subtle
-            bg-brand-soft
+            rounded-2xl sm:rounded-3xl
+            border border-border-default
+            bg-surface-gift
 
             md:grid-cols-2
           "
@@ -72,20 +73,20 @@ export default function GiftSection() {
             className="
               flex flex-col
               items-center justify-center
-              px-6 py-10
+              px-5 py-8 sm:py-10
               text-center
-
+bg-surface-gift
               sm:px-10
-              lg:px-14 lg:py-14
+              lg:px-10
             "
           >
 
             {/* Section Label */}
             <span
               className="
-                mb-4
-                text-sm font-medium
-                text-brand-primary
+                mb-3
+                text-sm font-semibold
+                text-brand-ink
               "
             >
               هدایای اختصاصی ممورا
@@ -100,12 +101,11 @@ export default function GiftSection() {
                 leading-relaxed
                 text-text-primary
 
-                lg:text-3xl
-                xl:text-4xl
+                sm:text-3xl
               "
             >
               هدیه‌ای که رایحه‌اش،
-              <span className="block text-brand-primary">
+              <span className="block text-brand-ink">
                 یادآور شماست
               </span>
             </h2>
@@ -113,9 +113,9 @@ export default function GiftSection() {
             {/* Description */}
             <p
               className="
-                mt-5
+                mt-4
                 max-w-md
-                text-sm
+                text-base
                 leading-8
                 text-text-secondary
 
@@ -129,10 +129,10 @@ export default function GiftSection() {
             {/* Occasions */}
             <ul
               className="
-                mt-7
+                mt-5
                 flex flex-wrap
                 items-center justify-center
-                gap-3
+                gap-2.5
               "
             >
               {occasions.map(({ id, title, icon: Icon }) => (
@@ -141,9 +141,9 @@ export default function GiftSection() {
                   className="
                     flex items-center gap-2
                     rounded-full
-                    border border-accent-gold/40
-                    bg-surface-card/60
-                    px-4 py-2.5
+                   border border-border-default
+                    bg-surface-card
+                    px-3 py-2
                     text-xs font-medium
                     text-text-primary
 
@@ -154,7 +154,7 @@ export default function GiftSection() {
                     aria-hidden="true"
                     size={17}
                     strokeWidth={1.8}
-                    className="shrink-0 text-brand-primary"
+                    className="shrink-0 text-brand-ink"
                   />
 
                   <span>{title}</span>
@@ -163,12 +163,13 @@ export default function GiftSection() {
             </ul>
 
             {/* Action */}
-            <div className="mt-8 flex justify-center">
+            <div className="mt-6 flex justify-center">
               <Button
+                as={Link}
+                href="/products"
                 variant="luxury"
                 shape="pill"
-                type="button"
-                className="min-w-48 gap-3 px-8 py-3"
+                className="min-h-12 min-w-48 gap-3 px-8 py-3"
               >
                 مشاهده محصولات
 

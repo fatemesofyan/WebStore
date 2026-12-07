@@ -5,31 +5,30 @@ import { useId } from "react";
 
 const variantClasses = {
   default:
-    "border-border-default bg-surface-card " +
+    "border-border-strong bg-surface-search " +
     "focus-within:border-border-focus focus-within:border-1",
 
   gold:
-    "border-text-primary/40 bg-surface-card " +
-    "focus-within:border-border-strong/30 focus-within:border-1",
+    "border-border-strong bg-surface-search " +
+    "focus-within:border-border-focus focus-within:border-1",
 
   outline:
-    "border-border-default bg-transparent " +
+    "border-border-strong bg-transparent " +
     "focus-within:border-border-focus focus-within:border-1",
 
  luxury: `
   rounded-full
-  border-border-strong/10
+  border-border-strong
 
-  bg-brand-soft/80
-  backdrop-blur-sm
+  bg-surface-search
 
-  shadow-[0_4px_16px_rgba(104,69,34,0.08)]
+  shadow-memora-search
 
-  hover:bg-brand-soft/85
-  hover:border-border-strong/25
+  hover:bg-surface-search
+  hover:border-border-focus
 
-  focus-within:bg-brand-soft/95
-  focus-within:border-border-strong/30
+  focus-within:bg-surface-search
+  focus-within:border-border-focus
 
   [&_input]:placeholder:text-text-secondary
   [&_input]:placeholder:opacity-100
@@ -84,7 +83,7 @@ export default function SearchBox({
   const baseClasses =
     "flex w-full items-center gap-2 border " +
     "text-text-primary transition-colors " +
-    "focus-within:ring-2 focus-within:ring-border-focus/15";
+    "focus-within:ring-2 focus-within:ring-border-focus/30";
 
   return (
     <form
@@ -121,7 +120,7 @@ export default function SearchBox({
         maxLength={maxLength}
         className={`
           min-w-0 flex-1 bg-transparent
-          text-base text-text-primary outline-none
+          text-sm sm:text-base text-text-primary outline-none
           placeholder:text-text-muted
           disabled:cursor-not-allowed
           ${inputClassName}
@@ -139,11 +138,11 @@ export default function SearchBox({
     transition-[color,transform] duration-200 ease-out
 
     enabled:cursor-pointer
-    enabled:hover:text-text-primary
-    enabled:hover:scale-115
+    enabled:hover:text-brand-ink
+    motion-safe:enabled:hover:scale-105
 
-    focus-visible:outline-2
-    focus-visible:outline-offset-2
+    focus-visible:outline-1
+    focus-visible:outline-offset-1
     focus-visible:outline-border-focus
 
     disabled:cursor-not-allowed

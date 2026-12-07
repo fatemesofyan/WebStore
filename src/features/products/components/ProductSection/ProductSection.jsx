@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { ROUTES } from "@/config/routes";
 
 import ProductCard from "../ProductCard/ProductCard";
 import { mockProducts } from "../../mocks/products";
 import getProductPricing from "../../utils/getProductPricing";
 
-export default function ProductSection() {
+export default function ProductSection({ showCatalogLink = false }) {
   // Temporary local state until favorites are moved to the planned Redux store.
   const [favorites, setFavorites] = useState({});
 
@@ -19,22 +21,25 @@ export default function ProductSection() {
 
   return (
     <section
+      aria-labelledby="products-section-title"
       className="
         mx-auto w-full max-w-7xl
         px-4 sm:px-6 lg:px-8
-        py-12 sm:py-16
+        pb-12 pt-2 sm:pb-14 sm:pt-4
       "
     >
-      <div className="mb-10 text-center">
+      <div className="mb-7 text-center sm:mb-9">
         <h2
+          id="products-section-title"
           className="
             text-2xl sm:text-3xl
-            font-semibold
+            font-bold leading-tight
             text-text-primary
           "
         >
           محصولات ممورا
         </h2>
+        <p className="mt-2 text-sm leading-7 text-text-secondary sm:text-base">رایحه‌ای برای سلیقه و لحظه‌های شما</p>
       </div>
 
       <div
@@ -57,6 +62,16 @@ export default function ProductSection() {
           />
         ))}
       </div>
+      {showCatalogLink && (
+        <div className="mt-7 flex justify-center sm:mt-9">
+          <Link
+            href={ROUTES.PRODUCTS}
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-brand-primary px-7 text-sm font-semibold text-brand-ink transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-border-focus"
+          >
+            مشاهده همه محصولات
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

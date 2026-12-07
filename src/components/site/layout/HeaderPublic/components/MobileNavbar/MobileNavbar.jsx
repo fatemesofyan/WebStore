@@ -210,11 +210,11 @@ export default function MobileNavbar({ cartCount = 0 }) {
               transition-colors
               focus-visible:outline-2
               focus-visible:-outline-offset-4
-              focus-visible:outline-accent-gold
+              focus-visible:outline-border-focus
               ${
                 active
-                  ? "font-semibold text-accent-gold"
-                  : "text-text-secondary hover:text-accent-gold"
+                  ? "font-semibold text-brand-ink"
+                  : "text-text-secondary hover:text-brand-ink"
               }
             `;
 
@@ -228,8 +228,8 @@ export default function MobileNavbar({ cartCount = 0 }) {
                       className="
                         absolute -right-2 -top-1
                         grid min-w-4 place-items-center
-                        rounded-full bg-accent-gold px-1
-                        text-[9px] leading-4 text-white
+                        rounded-full bg-brand-primary px-1
+                        text-[9px] leading-4 text-text-inverse
                       "
                     >
                       {cartCount > 99

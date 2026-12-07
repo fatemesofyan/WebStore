@@ -12,7 +12,7 @@ export default function HeroSection() {
       aria-labelledby="hero-title"
       className="
         relative isolate w-full overflow-hidden
-        bg-surface-section
+        bg-surface-hero
 
         min-h-[clamp(27.5rem,55svh,30rem)]
         md:min-h-[clamp(35rem,82svh,50rem)]
@@ -43,14 +43,14 @@ export default function HeroSection() {
           absolute inset-0 z-0
 
           bg-linear-to-l
-          from-surface-section/90
-          via-surface-section/45
+          from-surface-hero/90
+          via-surface-hero/45
           to-transparent
 
-          sm:from-surface-section/75
-          sm:via-surface-section/30
+          sm:from-surface-hero/75
+          sm:via-surface-hero/30
 
-          md:from-surface-section/50
+          md:from-surface-hero/50
           md:via-transparent
 
           lg:bg-none
@@ -103,8 +103,9 @@ export default function HeroSection() {
             className="
               w-full
 
-              text-[clamp(3rem,4.5vw,5.5rem)]
-              font-medium
+              text-[clamp(2.25rem,8vw,3rem)]
+              md:text-[clamp(3rem,4.5vw,5.5rem)]
+              font-semibold
               leading-tight
               tracking-normal
 
@@ -152,7 +153,7 @@ export default function HeroSection() {
               justify-center
               gap-3 xl:gap-4
 
-              text-lg
+              text-sm
               sm:text-base
               lg:text-lg
               2xl:text-xl

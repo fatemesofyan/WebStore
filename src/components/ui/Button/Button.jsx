@@ -19,59 +19,59 @@ export default function Button({
     disabled:opacity-60
     focus-visible:outline-2
     focus-visible:outline-offset-2
-    focus-visible:outline-accent-gold
+    focus-visible:outline-border-focus
     motion-reduce:transition-none
   `;
 
   const variantClasses = {
     primary: `
-      bg-brand-primary text-white
-      hover:bg-brand-primary hover:scale-105"
+      bg-brand-primary text-text-inverse
+      hover:bg-brand-primary-hover active:bg-brand-primary-active hover:scale-105
     `,
 
     secondary: `
-      bg-surface-card text-brand-primary
+      bg-surface-card text-brand-ink
       border-2 border-brand-primary
-      hover:bg-brand-primary hover:text-white hover:scale-105"
+      hover:bg-brand-primary-hover hover:text-text-inverse active:bg-brand-primary-active hover:scale-105
     `,
 
     outline: `
-      bg-transparent text-brand-primary
+      bg-transparent text-brand-ink
       border border-brand-primary
-      hover:bg-surface-hover hover:scale-105"
+      hover:bg-surface-hover active:bg-surface-active hover:scale-105
     `,
 
     ghost: `
-      bg-transparent text-brand-primary
+      bg-transparent text-brand-ink
       border border-brand-primary
-      hover:bg-brand-primary hover:text-white hover:scale-105"
+      hover:bg-brand-primary-hover hover:text-text-inverse active:bg-brand-primary-active hover:scale-105
     `,
 
     luxury: `
       border border-accent-gold/40
 
       bg-linear-to-l
-      from-accent-gold-hover
+      from-brand-primary
       via-brand-primary-hover
       to-brand-primary-active
-hover:scale-105
+      hover:scale-105
 
-      text-white
+      text-text-inverse
 
-      shadow-[0_8px_22px_rgba(104,69,34,0.20)]
+      shadow-memora-button
 
       enabled:hover:-translate-y-0.5
-      enabled:hover:shadow-[0_12px_26px_rgba(104,69,34,0.28)]
+      enabled:hover:shadow-memora-button-hover
       enabled:active:translate-y-0
     `,
     category: `
-  bg-white/5
-  text-white
-  border border-white/35
+  bg-text-inverse/5
+  text-text-inverse
+  border border-text-inverse/35
 
   backdrop-blur-sm
-  hover:bg-white/15
-  hover:border-white/65
+  hover:bg-text-inverse/15
+  hover:border-text-inverse/65
 `,
   };
 

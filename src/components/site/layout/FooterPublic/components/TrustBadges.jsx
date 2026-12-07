@@ -12,12 +12,12 @@ export default function TrustBadges() {
     border-border-default
     bg-surface-card
     p-2
-    shadow-sm
+    shadow-memora-sm
     transition-all
     duration-200
     hover:-translate-y-1
     hover:border-brand-primary/40
-    hover:shadow-md
+    hover:shadow-memora-md
   `;
 
   return (

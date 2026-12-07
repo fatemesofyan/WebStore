@@ -1,7 +1,7 @@
 
 export default function AboutUs() {
   const linkClass =
-    "text-sm text-text-muted transition-all duration-300 ease-out hover:text-brand-primary hover:scale-105 origin-right";
+    "text-sm text-text-muted transition-all duration-300 ease-out hover:text-brand-ink hover:scale-105 origin-right";
 
   return (
     <div className="flex flex-col gap-4">

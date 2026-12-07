@@ -14,7 +14,7 @@ export default function CategoryCard({
   return (
     <Link
       href={href}
-      className={`${styles.card} bg-brand-soft`}
+      className={`${styles.card} bg-brand-primary-soft`}
     >
       {/* Category Image */}
       {image && (
@@ -35,7 +35,7 @@ export default function CategoryCard({
 
       {/* Card Content */}
       <div className={styles.content}>
-        <h3 className="text-base font-bold text-white lg:text-xl">
+        <h3 className="text-sm font-bold leading-6 text-text-inverse sm:text-base lg:text-lg">
           {title}
         </h3>
 
@@ -49,7 +49,7 @@ export default function CategoryCard({
                   text-sm
                   font-medium
                   leading-6
-                  text-white
+                  text-text-inverse
                 "
               >
                 {description}
@@ -63,7 +63,7 @@ export default function CategoryCard({
           as="span"
           variant="category"
           shape="pill"
-          className="mt-5"
+          className="mt-3 min-h-11 px-3! text-sm! sm:mt-4 sm:px-5!"
         >
           {buttonText}
           <FiArrowLeft

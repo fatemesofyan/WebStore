@@ -19,27 +19,26 @@ const navigation = [
 
 const iconClass = `
   relative grid size-11 shrink-0 place-items-center
-   text-text-primary transition-colors 
-  
+   text-text-primary transition-colors
+
 
   transition-all duration-300 ease-out
 
-  hover:font-extrabold
-  hover:text-text-primary
-  hover:scale-125
-  hover:drop-shadow-[0_2px_4px_rgba(185,146,94,0.35)]
+  hover:text-brand-ink
+  motion-safe:hover:scale-105
+  hover:drop-shadow-memora-nav
 
   focus-visible:outline-2
   focus-visible:outline-offset-2
-  focus-visible:outline-accent-gold
+  focus-visible:outline-border-focus
 `;
 
 const navigationLinkClass = `
   relative inline-flex items-center
   whitespace-nowrap py-3
 
-  text-base
-   text-text-primary
+  text-sm font-medium xl:text-base
+  text-text-primary
 
   transition-colors duration-300
 
@@ -57,12 +56,12 @@ const navigationLinkClass = `
   after:duration-300
   after:ease-out
 
-  hover:text-text-primary
+  hover:text-brand-ink
   hover:after:scale-x-100
 
   focus-visible:outline-2
   focus-visible:outline-offset-4
-  focus-visible:outline-accent-gold
+  focus-visible:outline-border-focus
 `;
 export default function DesktopNavbar({ cartCount = 0 }) {
   const pathname = usePathname();
@@ -101,15 +100,15 @@ className={`
   ${
     isTransparent
       ? `
-        border-b border-transparent 
-        bg-transparent
-      
+        border-b border-transparent
+        bg-linear-to-b from-surface-search/45 to-transparent
+
 
       `
       : `
-        border-b border-accent-gold-muted/20
-        bg-white/92
-        shadow-sm
+        border-b border-border-default
+        bg-surface-elevated/95
+        shadow-memora-sm
         backdrop-blur-md
         backdrop-saturate-150
       `
@@ -119,7 +118,7 @@ className={`
       <div
         className="
           mx-auto grid min-h-20
-          w-[calc(100%-48px)] max-w-360
+          w-[calc(100%-48px)] max-w-7xl
           grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
           items-center gap-4
         "
@@ -128,13 +127,14 @@ className={`
 
     <nav
   aria-label="ناوبری اصلی"
-  className="flex min-w-0 items-center gap-2 xl:gap-6"
+  className="flex min-w-0 items-center gap-2 xl:gap-4"
 >
   {navigation.map((item) => (
     <Link
       key={item.href}
       href={item.href}
-      className={navigationLinkClass}
+      aria-current={pathname === item.href ? "page" : undefined}
+      className={`${navigationLinkClass} ${pathname === item.href ? "font-semibold after:scale-x-100" : ""}`}
     >
       {item.label}
     </Link>
@@ -145,18 +145,18 @@ className={`
 <Link
   href={ROUTES.HOME}
   aria-label="ممورا، صفحه اصلی"
-  className="group flex flex-col items-center gap-2 py-3 mt-4"
+  className="group flex flex-col items-center gap-2 py-3"
 >
   {/* MAIN LOGO */}
 
   <div className="flex items-center gap-4">
 
     {/* LEFT LINE */}
-  
+
   <span
       aria-hidden="true"
       className="
-        h-px w-4 xl:w-8 2xl:w-24
+        h-px w-4 xl:w-8 2xl:w-14
         bg-linear-to-l
         from-transparent
         to-text-primary
@@ -169,18 +169,18 @@ className={`
         text-xl xl:text-[32px]
         leading-none
         tracking-[0.18em]
-        text-text-primary/80
+        text-text-primary
       "
     >
       MEMORA
     </span>
 
     {/* RIGHT LINE */}
-  
+
   <span
       aria-hidden="true"
       className="
-        h-px w-4 xl:w-8 2xl:w-24
+        h-px w-4 xl:w-8 2xl:w-14
         bg-linear-to-r
         from-transparent
         to-text-primary/80
@@ -249,8 +249,8 @@ className={`
                 className="
                   absolute right-0 top-0
                   grid min-w-4 place-items-center
-                  rounded-full bg-accent-gold px-1
-                  text-[10px] leading-4 
+                  rounded-full bg-brand-primary px-1
+                  text-[10px] leading-4 text-text-inverse
                 "
               >
                 {cartCount > 99

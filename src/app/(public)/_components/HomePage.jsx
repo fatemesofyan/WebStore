@@ -10,10 +10,10 @@ export default function HomePage() {
     <>
       <HeroSection />
       <CategoriesSection />
+      <ProductSection showCatalogLink />
       <PerfumeFinderBanner />
-      <GiftSection />
       <PurchaseBenefits />
-      <ProductSection />
+      <GiftSection />
     </>
   );
 }

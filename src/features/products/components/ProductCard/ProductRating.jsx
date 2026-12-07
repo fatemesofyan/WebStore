@@ -18,13 +18,13 @@ export default function ProductRating({
       aria-label={`امتیاز ${rating} از ۵، ${reviewCount} نظر`}
       className="
         flex items-center justify-center
-        gap-1
+        flex-wrap gap-1
         text-xs sm:gap-1.5 sm:text-sm
       "
     >
       <FaStar
         aria-hidden="true"
-        className="text-amber-500"
+        className="text-product-rating"
         size={14}
       />
 
@@ -32,7 +32,7 @@ export default function ProductRating({
         {rating.toLocaleString("fa-IR")}
       </span>
 
-      <span className="text-[10px] text-text-secondary sm:text-xs">
+      <span className="text-xs leading-5 text-text-secondary">
         ({reviewCount.toLocaleString("fa-IR")} نظر)
       </span>
 

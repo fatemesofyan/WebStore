@@ -9,7 +9,7 @@ export default function FavoritesPage() {
         علاقه‌مندی‌های من
       </h1>
 
-      <p className="mt-4 text-gray-500">
+      <p className="mt-4 text-text-muted">
         محصولات موردعلاقه شما اینجا نمایش داده می‌شوند.
       </p>
     </main>

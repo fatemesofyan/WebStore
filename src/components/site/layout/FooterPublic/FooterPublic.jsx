@@ -16,7 +16,7 @@ export default function FooterPublic() {
         overflow-hidden
         border-t
         border-border-subtle
-        bg-surface-section
+        bg-surface-footer
         pt-12
       "
     >
@@ -29,7 +29,7 @@ export default function FooterPublic() {
           h-px
           bg-linear-to-l
           from-transparent
-          via-brand-primary/60
+          via-brand-primary
           to-transparent
         "
       />

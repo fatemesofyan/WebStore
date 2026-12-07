@@ -9,11 +9,11 @@ export default function Input({
 }) {
 const baseClasses =
   "w-full rounded-full py-3 pr-5 pl-5 " +
-  "bg-surface-card text-right text-text-primary placeholder:text-text-muted " +
-  "border border-border-default " +
+  "bg-surface-input text-right text-text-primary placeholder:text-text-muted " +
+  "border border-border-strong " +
   "transition-all duration-200 " +
-  "focus:outline-none focus:ring-0 " +
-  "focus:border-brand-primary/80 " +
+  "focus:outline-none " +
+  "focus:border-border-focus focus:ring-2 focus:ring-border-focus/30 " +
   "disabled:cursor-not-allowed disabled:opacity-60";
 
   return (

@@ -5,7 +5,7 @@ export default function AccountPage() {
         حساب کاربری من
       </h1>
 
-      <p className="mt-4 text-gray-500">
+      <p className="mt-4 text-text-muted">
         به حساب کاربری خود در ممورا خوش آمدید.
       </p>
     </div>

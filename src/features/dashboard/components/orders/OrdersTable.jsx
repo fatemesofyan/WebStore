@@ -46,7 +46,15 @@ const columns = [
     title: "وضعیت",
     align: "center",
     render: (value) => (
-      <span className="rounded-full bg-brand-primary-soft px-3 py-1 text-xs text-brand-primary">
+      <span
+        className={`rounded-full px-3 py-1 text-xs ${
+          value === "تکمیل شده"
+            ? "bg-status-success-soft text-status-success"
+            : value === "در انتظار پرداخت"
+              ? "bg-status-warning-soft text-status-warning"
+              : "bg-status-neutral-soft text-status-neutral"
+        }`}
+      >
         {value}
       </span>
     ),
@@ -64,7 +72,7 @@ export default function OrdersTable() {
       headerAction={
         <Link
           href="/dashboard/orders/new"
-          className="rounded-lg bg-brand-primary px-4 py-2.5 text-xs text-white hover:bg-brand-primary-hover"
+          className="rounded-lg bg-brand-primary px-4 py-2.5 text-xs text-text-inverse hover:bg-brand-primary-hover"
         >
           سفارش جدید
         </Link>
@@ -72,7 +80,7 @@ export default function OrdersTable() {
       renderActions={(row) => (
         <Link
           href={`/dashboard/orders/${row.id}`}
-          className="text-xs text-brand-primary hover:text-accent-gold"
+          className="text-xs text-brand-ink hover:text-brand-primary-active"
         >
           مشاهده جزئیات
         </Link>

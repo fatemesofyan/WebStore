@@ -6,16 +6,16 @@ export default function SocialLogin() {
     grid size-12 place-items-center
     rounded-full
 
-    bg-surface-card/50
+    bg-surface-glass/50
     backdrop-blur-md
 
     border border-border-strong/20
 
-    shadow-[0_4px_12px_rgba(104,69,34,0.08)]
+    shadow-memora-social
 
     transition-all duration-300
 
-    enabled:hover:bg-surface-card/90
+    enabled:hover:bg-surface-glass/90
     enabled:hover:scale-105
 
     disabled:cursor-not-allowed

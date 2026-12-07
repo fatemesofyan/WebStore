@@ -65,7 +65,7 @@ export default function MobileCategoriesModal({
         h-dvh max-h-none w-full max-w-none
         overflow-hidden border-0 bg-transparent p-0
         text-text-primary
-        backdrop:bg-black/40
+        backdrop:bg-surface-overlay/40
         lg:hidden
       "
     >
@@ -92,7 +92,7 @@ export default function MobileCategoriesModal({
             overflow-y-auto
             rounded-t-3xl
             bg-surface-elevated
-            p-5 shadow-xl
+            p-5 shadow-memora-xl
             sm:p-6
           "
         >
@@ -131,7 +131,7 @@ export default function MobileCategoriesModal({
                 hover:bg-accent-gold-soft
 
                 focus-visible:outline-2
-                focus-visible:outline-accent-gold
+                focus-visible:outline-border-focus
               "
             >
               <NavIcon name="close" />
@@ -160,7 +160,7 @@ export default function MobileCategoriesModal({
                   last:border-b-0
 
                   hover:bg-accent-gold-soft
-                  hover:text-accent-gold
+                  hover:text-brand-ink
                 "
               >
                 <span>{category.label}</span>
@@ -214,7 +214,7 @@ export default function MobileCategoriesModal({
 
                       text-[11px]
                       font-semibold
-                      text-accent-gold
+                      text-brand-ink
                     "
                   >
                     <NavIcon
@@ -254,9 +254,9 @@ export default function MobileCategoriesModal({
                             absolute -right-2 -top-1
                             grid min-w-4 place-items-center
                             rounded-full
-                            bg-accent-gold px-1
+                            bg-brand-primary px-1
                             text-[9px] leading-4
-                            text-white
+                            text-text-inverse
                           "
                         >
                           {cartCount > 99

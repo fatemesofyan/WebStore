@@ -21,8 +21,8 @@
   border: none;
   border-radius: 9999px;
 
-  background-color: #684522;
-  color: #ffffff;
+  background-color: var(--brand-primary-active);
+  color: var(--text-inverse);
 
   text-decoration: none;
   cursor: pointer;
@@ -59,7 +59,7 @@
 .baseBorder {
   fill: none;
 
-  stroke: #C69957;
+  stroke: var(--effect-glow-base);
   stroke-width: 1;
 
   opacity: 0.45;
@@ -73,7 +73,7 @@
 .glowTrail {
   fill: none;
 
-  stroke: #FFAA45;
+  stroke: var(--effect-glow-outer);
   stroke-width: 7;
   stroke-linecap: round;
 
@@ -83,7 +83,7 @@
 
   filter:
     blur(4px)
-    drop-shadow(0 0 8px #FFAA45);
+    drop-shadow(0 0 8px var(--effect-glow-outer));
 
   animation: glowTrailRun 8s linear infinite;
 }
@@ -96,7 +96,7 @@
 .midTrail {
   fill: none;
 
-  stroke: #FFD36E;
+  stroke: var(--effect-glow-mid);
   stroke-width: 3.5;
   stroke-linecap: round;
 
@@ -105,8 +105,8 @@
   opacity: 0.85;
 
   filter:
-    drop-shadow(0 0 4px #FFD36E)
-    drop-shadow(0 0 9px #FFB347);
+    drop-shadow(0 0 4px var(--effect-glow-mid))
+    drop-shadow(0 0 9px var(--effect-glow-mid-halo));
 
   animation: midTrailRun 8s linear infinite;
 }
@@ -119,7 +119,7 @@
 .lightBorder {
   fill: none;
 
-  stroke: #FFFBEA;
+  stroke: var(--effect-glow-head);
   stroke-width: 3;
   stroke-linecap: round;
 
@@ -128,9 +128,9 @@
   opacity: 1;
 
   filter:
-    drop-shadow(0 0 3px #FFFFFF)
-    drop-shadow(0 0 7px #FFE9A5)
-    drop-shadow(0 0 12px #FFBF55);
+    drop-shadow(0 0 3px var(--text-inverse))
+    drop-shadow(0 0 7px var(--effect-glow-head-halo))
+    drop-shadow(0 0 12px var(--effect-glow-head-outer));
 
   animation: lightHeadRun 8s linear infinite;
 }
@@ -146,7 +146,7 @@
 
   border-radius: inherit;
 
-  background-color: #684522;
+  background-color: var(--brand-primary-active);
 
   transition: background-color 250ms ease;
 }
@@ -167,7 +167,7 @@
 
   white-space: nowrap;
 
-  color: #ffffff;
+  color: var(--text-inverse);
 
   font-size: 14px;
   font-weight: 500;
@@ -213,11 +213,11 @@
 ========================================== */
 
 .button:hover {
-  background-color: #80572B;
+  background-color: var(--brand-primary-hover);
 }
 
 .button:hover .surface {
-  background-color: #80572B;
+  background-color: var(--brand-primary-hover);
 }
 
 /* ==========================================
@@ -225,7 +225,7 @@
 ========================================== */
 
 .button:focus-visible {
-  outline: 2px solid #FFD36E;
+  outline: 2px solid var(--border-focus);
   outline-offset: 4px;
 }
 

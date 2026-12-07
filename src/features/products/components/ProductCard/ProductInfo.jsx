@@ -7,18 +7,18 @@ export default function ProductInfo({
   href,
 }) {
   return (
-    <div className="w-full min-w-0 space-y-2 text-center">
+    <div className="w-full min-w-0 space-y-1.5 text-center">
 
       {/* Brand */}
       <div className="flex min-w-0 items-center justify-center gap-2 sm:gap-3">
         <span
           aria-hidden="true"
           className="
-            h-px w-4 shrink-0
+            h-px w-2 shrink-0
             bg-linear-to-r
             from-accent-gold/70
             to-transparent
-            sm:w-10
+            sm:w-4 lg:w-5
           "
         />
 
@@ -26,10 +26,10 @@ export default function ProductInfo({
           dir="auto"
           className="
             min-w-0 max-w-full truncate
-            font-serif text-sm font-medium
+            font-serif text-xs font-medium
             tracking-wide uppercase
-            text-brand-primary
-            sm:text-lg sm:tracking-widest
+            text-brand-ink
+            sm:text-sm sm:tracking-wider
           "
         >
           {brand}
@@ -38,11 +38,11 @@ export default function ProductInfo({
         <span
           aria-hidden="true"
           className="
-            h-px w-4 shrink-0
+            h-px w-2 shrink-0
             bg-linear-to-l
             from-accent-gold/70
             to-transparent
-            sm:w-10
+            sm:w-4 lg:w-5
           "
         />
       </div>
@@ -51,13 +51,13 @@ export default function ProductInfo({
       <h3
         dir="auto"
         className="
-          line-clamp-2
+          line-clamp-2 min-h-10 sm:min-h-12
           text-sm sm:text-base
           font-semibold
-          leading-6
+          leading-5 sm:leading-6
           text-text-primary
           transition-colors duration-300
-          group-hover:text-brand-primary
+          group-hover:text-brand-ink
         "
       >
         <Link
@@ -77,8 +77,8 @@ export default function ProductInfo({
       {description && (
         <p
           className="
-            truncate
-            text-xs sm:text-sm
+            line-clamp-1
+            text-xs leading-5 sm:text-sm sm:leading-6
             text-text-secondary
           "
         >

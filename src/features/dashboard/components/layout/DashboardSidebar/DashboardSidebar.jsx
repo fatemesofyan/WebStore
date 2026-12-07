@@ -159,10 +159,10 @@ export default function DashboardSidebar() {
                     transition-colors
                     focus-visible:outline-2
                     focus-visible:outline-offset-2
-                    focus-visible:outline-brand-primary
+                    focus-visible:outline-border-focus
                     ${
                       isActive
-                        ? "bg-brand-primary-soft text-brand-primary"
+                        ? "bg-brand-primary-soft text-brand-ink"
                         : "text-text-secondary hover:bg-surface-section hover:text-text-primary"
                     }
                   `}
@@ -193,7 +193,7 @@ export default function DashboardSidebar() {
                 transition-colors
                 ${
                   dashboardActive
-                    ? "bg-brand-primary-soft text-brand-primary"
+                    ? "bg-brand-primary-soft text-brand-ink"
                     : "text-text-secondary hover:bg-surface-section hover:text-text-primary"
                 }
               `}
@@ -265,7 +265,7 @@ function SidebarGroup({ item, panelId, pathname }) {
           transition-colors
           ${
             isActive
-              ? "bg-brand-primary-soft text-brand-primary"
+              ? "bg-brand-primary-soft text-brand-ink"
               : "text-text-secondary hover:bg-surface-section hover:text-text-primary"
           }
         `}
@@ -307,7 +307,7 @@ function SidebarGroup({ item, panelId, pathname }) {
                   transition-colors
                   ${
                     isCurrentPage
-                      ? "bg-brand-primary-soft font-semibold text-brand-primary"
+                      ? "bg-brand-primary-soft font-semibold text-brand-ink"
                       : "text-text-secondary hover:bg-surface-section hover:text-text-primary"
                   }
                 `}

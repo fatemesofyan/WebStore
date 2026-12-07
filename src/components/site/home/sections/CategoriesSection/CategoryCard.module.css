@@ -3,11 +3,13 @@
 .card {
   position: relative;
   display: block;
+  width: 100%;
+  min-width: 0;
   aspect-ratio: 3 / 4;
-  min-height: clamp(12rem, 24vw, 18rem);
+  min-height: clamp(13rem, 24vw, 18rem);
   overflow: hidden;
   isolation: isolate;
-  border-radius: 24px;
+  border-radius: 20px;
 
   transition:
     transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -33,14 +35,7 @@
   z-index: 1;
   pointer-events: none;
 
-  background: linear-gradient(
-    to bottom,
-    transparent 32%,
-    rgba(40, 26, 18, 0.08) 45%,
-    rgba(40, 26, 18, 0.20) 58%,
-    rgba(40, 26, 18, 0.48) 78%,
-    rgba(40, 26, 18, 0.78) 100%
-  );
+  background: var(--gradient-category);
 }
 
 
@@ -51,13 +46,7 @@
   inset: 0;
   content: "";
 
-  background: linear-gradient(
-    to bottom,
-    transparent 10%,
-    rgba(30, 25, 22, 0.08) 35%,
-    rgba(30, 25, 22, 0.25) 65%,
-    rgba(30, 25, 22, 0.35) 100%
-  );
+  background: var(--gradient-category-hover);
 
   opacity: 0;
 
@@ -75,9 +64,7 @@
   left: 24px;
   bottom: 28px;
 
-  text-shadow:
-    0 1px 3px rgba(40, 26, 18, 0.45),
-    0 2px 8px rgba(40, 26, 18, 0.25);
+  text-shadow: var(--effect-text-shadow-category);
 
   transition: text-shadow 450ms ease;
 }
@@ -106,12 +93,12 @@
 @media (hover: hover) and (pointer: fine) {
 
   .card:hover {
-    transform: scale(1.035);
-    box-shadow: 0 12px 32px rgba(56, 37, 26, 0.12);
+    transform: translateY(-3px);
+    box-shadow: var(--effect-shadow-category);
   }
 
   .card:hover .image {
-    transform: scale(1.12);
+    transform: scale(1.06);
   }
 
   .card:hover .overlay::after {
@@ -124,9 +111,7 @@
   }
 
   .card:hover .content {
-    text-shadow:
-      0 1px 4px rgba(40, 26, 18, 0.65),
-      0 2px 10px rgba(40, 26, 18, 0.35);
+    text-shadow: var(--effect-text-shadow-category-hover);
   }
 }
 
@@ -134,7 +119,7 @@
 /* Keyboard Accessibility */
 
 .card:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
+  outline: 2px solid var(--border-focus);
   outline-offset: 4px;
 }
 
@@ -148,9 +133,7 @@
 }
 
 .card:focus-visible .content {
-  text-shadow:
-    0 1px 4px rgba(40, 26, 18, 0.65),
-    0 2px 10px rgba(40, 26, 18, 0.35);
+  text-shadow: var(--effect-text-shadow-category-hover);
 }
 
 
@@ -168,9 +151,7 @@
   }
 
   .content {
-    text-shadow:
-      0 1px 4px rgba(40, 26, 18, 0.65),
-      0 2px 10px rgba(40, 26, 18, 0.35);
+    text-shadow: var(--effect-text-shadow-category-hover);
   }
 }
 
@@ -184,9 +165,9 @@
   }
 
   .content {
-    right: 16px;
-    left: 16px;
-    bottom: 18px;
+    right: 12px;
+    left: 12px;
+    bottom: 14px;
   }
 }
 

@@ -6,16 +6,16 @@ const variants = {
     border border-accent-gold/40
 
     bg-linear-to-l
-    from-accent-gold-hover
+    from-brand-primary
     via-brand-primary-hover
     to-brand-primary-active
 
     text-text-inverse
 
-    shadow-[0_8px_22px_rgba(104,69,34,0.20)]
+    shadow-memora-button
 
     hover:-translate-y-0.5
-    hover:shadow-[0_12px_26px_rgba(104,69,34,0.28)]
+    hover:shadow-memora-button-hover
 
     active:translate-y-0
   `,
@@ -50,7 +50,7 @@ export default function ShopButton({
 
         focus-visible:outline-2
         focus-visible:outline-offset-2
-        focus-visible:outline-accent-gold
+        focus-visible:outline-border-focus
 
         motion-reduce:transform-none
         motion-reduce:transition-none

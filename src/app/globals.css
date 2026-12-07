@@ -1,957 +1,267 @@
 @import "tailwindcss";
 
-
-/*
-==================================================
- DESIGN TOKENS
- سیستم رنگ پروژه MarketController
-==================================================
-
-Brand:
-- Indigo = هویت اصلی محصول
-- Gold = هویت بازار طلا و Accent
-
-Product:
-- Market
-- AI
-- Analysis
-- Alerts
-- Multi-market
-
-هدف:
-ساخت یک Design System حرفه‌ای، مدرن و قابل توسعه
-برای یک پلتفرم Market Intelligence و تحلیل بازار.
-
-==================================================
-*/
-
-
+/* ممورا | سیستم رنگ روشن؛ مرجع واحد رنگ‌ها و جلوه‌های بصری. */
 :root {
-
-
-/*
-==================================================
- BRAND
- رنگ‌های اصلی هویت برند
-==================================================
-
-استفاده:
-- Logo
-- Primary Button
-- Main CTA
-- Active Navigation
-- مهم‌ترین عناصر تعاملی
-
-Primary دیگر طلایی نیست.
-
-Indigo به عنوان رنگ اصلی برند انتخاب شده
-تا محصول از ظاهر سنتی پلتفرم‌های مالی
-و کپی‌های TradingView فاصله بگیرد.
-
-==================================================
-*/
-
-
---color-brand-primary: #986B37;
-/* رنگ اصلی برند */
-
---color-brand-primary-hover: #80572B;
-/* Hover برای عناصر Primary */
-
---color-brand-primary-active: #684522;
-/* Active / Pressed */
-
---color-brand-primary-soft: #F5EEE4;
-/* پس‌زمینه بسیار ملایم برند */
-
---color-brand-primary-subtle: #E8DED0;
-/* پس‌زمینه ملایم‌تر برای Badge و State */
-
-
-/*
-==================================================
- GOLD ACCENT
- رنگ اختصاصی بازار طلا
-==================================================
-
-استفاده:
-- Gold Market
-- Gold Price
-- Gold-related indicators
-- Accent
-- Iconهای مرتبط با طلا
-- بخش‌های اختصاصی Gold
-
-نکته:
-طلایی Accent است، نه Primary.
-
-==================================================
-*/
-
-
---color-accent-gold: #B9925E;
-/* طلایی اصلی */
-
---color-accent-gold-hover: #9E7949;
-/* Hover طلایی */
-
---color-accent-gold-soft: #F7F1E7;
-/* پس‌زمینه ملایم طلایی */
-
---color-accent-gold-muted: #E8DED0;
-/* طلایی کم‌رنگ برای Border / Divider */
-
-
-
-/*
-==================================================
- MARKET
- رنگ‌های مخصوص اطلاعات بازار
-==================================================
-
-استفاده:
-- قیمت بالا رفت
-- قیمت پایین آمد
-- سود
-- ضرر
-- تغییرات بازار
-- نمودار
-- Market Cards
-
-این رنگ‌ها باید در کل محصول ثابت باشند.
-
-==================================================
-*/
-
-
---color-market-positive: #22C55E;
-/* افزایش قیمت، سود، رشد */
-
---color-market-positive-hover: #16A34A;
-/* Hover وضعیت مثبت */
-
---color-market-positive-bg: #DCFCE7;
-/* پس‌زمینه وضعیت مثبت */
-
---color-market-positive-text: #15803D;
-/* متن وضعیت مثبت روی Background روشن */
-
-
---color-market-negative: #EF4444;
-/* کاهش قیمت، ضرر، افت */
-
---color-market-negative-hover: #DC2626;
-/* Hover وضعیت منفی */
-
---color-market-negative-bg: #FEE2E2;
-/* پس‌زمینه وضعیت منفی */
-
---color-market-negative-text: #B91C1C;
-/* متن وضعیت منفی روی Background روشن */
-
-
---color-market-neutral: #64748B;
-/* وضعیت خنثی / بدون تغییر */
-
---color-market-neutral-bg: #F1F5F9;
-/* پس‌زمینه وضعیت خنثی */
-
-
-
-/*
-==================================================
- ALERT
- هشدارهای مربوط به بازار
-==================================================
-
-استفاده:
-- Price Alert
-- Target Reached
-- Notification
-- Warning
-- Threshold
-
-==================================================
-*/
-
-
---color-alert-warning: #F59E0B;
-/* هشدار */
-
---color-alert-warning-hover: #D97706;
-/* Hover هشدار */
-
---color-alert-warning-bg: #FEF3C7;
-/* پس‌زمینه هشدار */
-
---color-alert-warning-text: #B45309;
-/* متن هشدار */
-
-
-
-/*
-==================================================
- AI
- رنگ‌های اختصاصی قابلیت‌های هوش مصنوعی
-==================================================
-
-استفاده:
-- AI Insights
-- AI Analysis
-- AI Signals
-- AI Recommendations
-- AI Badge
-
-AI از Primary جدا نگه داشته شده
-تا کاربر بتواند قابلیت‌های هوشمند را
-به‌صورت بصری تشخیص دهد.
-
-==================================================
-*/
-
-
---color-ai-primary: #8B5CF6;
-/* رنگ اصلی AI */
-
---color-ai-hover: #7C3AED;
-/* Hover AI */
-
---color-ai-soft: #F3E8FF;
-/* پس‌زمینه AI */
-
---color-ai-text: #6D28D9;
-/* متن AI */
-
-
-
-/*
-==================================================
- ANALYSIS
- رنگ‌های مخصوص تحلیل و داده
-==================================================
-
-استفاده:
-- Technical Analysis
-- Indicators
-- Signals
-- Analysis Cards
-- Data Visualization
-
-==================================================
-*/
-
-
---color-analysis-primary: #06B6D4;
-/* رنگ اصلی Analysis */
-
---color-analysis-hover: #0891B2;
-/* Hover Analysis */
-
---color-analysis-soft: #CFFAFE;
-/* پس‌زمینه Analysis */
-
---color-analysis-text: #0E7490;
-/* متن Analysis */
-
-
-
-/*
-==================================================
- MULTI-MARKET
- رنگ‌های مربوط به بازارهای مختلف
-==================================================
-
-استفاده:
-- Gold
-- Silver
-- Crypto
-- Forex
-- Other Markets
-
-برای جلوگیری از شلوغی بصری،
-این رنگ‌ها فقط برای دسته‌بندی بازارها
-استفاده شوند و جایگزین رنگ‌های
-Positive / Negative نشوند.
-
-==================================================
-*/
-
-
---color-market-gold: #B9925E;
-/* Gold */
-
---color-market-silver: #94A3B8;
-/* Silver */
-
---color-market-crypto: #F97316;
-/* Crypto */
-
---color-market-forex: #06B6D4;
-/* Forex */
-
-
-
-/*
-==================================================
- SURFACE
- رنگ سطوح رابط کاربری
-==================================================
-
-Surface یعنی هر چیزی که روی صفحه قرار می‌گیرد:
-
-- Page
-- Card
-- Panel
-- Modal
-- Dropdown
-- Table
-
-==================================================
-*/
-
-
---color-surface-page: #FDFCFA;
-/* پس‌زمینه اصلی سایت */
-
---color-surface-card: #FFFFFF11;
-/* کارت‌ها */
-
---color-surface-section: #F7F5F1;
-/* بخش‌های بزرگ صفحه */
-
---color-surface-elevated: #FFFFFF;
-/* عناصر شناور و Elevated */
-
---color-surface-hover: #F7F1E7;
-
---color-surface-active: #E8DED0;
-
---color-surface-overlay: rgba(43, 33, 28, 0.08);
-/* Overlay */
-
-
-
-/*
-==================================================
- TEXT
- رنگ نوشته‌ها
-==================================================
-
-Hierarchy:
-
-Primary
-Secondary
-Muted
-
-این ساختار باعث می‌شود UI
-بدون استفاده بیش از حد از رنگ
-خوانایی و Hierarchy خوبی داشته باشد.
-
-==================================================
-*/
-
-
---color-text-primary: #402821;
-/* تیترها و متن‌های اصلی */
-
---color-text-secondary: #5C4A3D;
-/* متن معمولی و توضیحات */
-
---color-text-muted: #8A7868;
-/* متن کم‌اهمیت */
-
---color-text-disabled: #B7A99A;
-/* متن Disabled */
-
---color-text-inverse: #FFFFFF;
-/* متن روی Background تیره یا Primary */
-
-
-
-/*
-==================================================
- BORDER
- خطوط و جداکننده‌ها
-==================================================
-
-استفاده:
-- Card Border
-- Input Border
-- Divider
-- Table Border
-
-Border نباید بیش از حد پررنگ باشد.
-
-==================================================
-*/
-
-
---color-border-default: #E8DED0;
-/* Border اصلی */
-
---color-border-subtle: #F3EDE4;
-/* Border بسیار ملایم */
-
---color-border-strong: #604841;
-/* Border پررنگ */
-
---color-border-focus: #986B37;
-/* Focus Ring / Input Focus */
-
-
-
-/*
-==================================================
- STATUS
- وضعیت‌های عمومی سیستم
-==================================================
-
-این رنگ‌ها مربوط به وضعیت سیستم هستند
-و با Market Positive / Negative تفاوت مفهومی دارند.
-
-==================================================
-*/
-
-
---color-status-success: #22C55E;
-/* موفقیت */
-
---color-status-success-bg: #DCFCE7;
-/* پس‌زمینه موفقیت */
-
-
---color-status-error: #EF4444;
-/* خطا */
-
---color-status-error-bg: #FEE2E2;
-/* پس‌زمینه خطا */
-
-
---color-status-info: #3B82F6;
-/* اطلاعات */
-
---color-status-info-bg: #DBEAFE;
-/* پس‌زمینه اطلاعات */
-
-
---color-status-warning: #F59E0B;
-/* هشدار */
-
---color-status-warning-bg: #FEF3C7;
-/* پس‌زمینه هشدار */
-
-
-
-/*
-==================================================
- DARK MODE VALUES
- مقادیر مخصوص Dark Theme
-==================================================
-*/
-
-
---dark-surface-page: #17120F;
-/* پس‌زمینه اصلی Dark */
-
---dark-surface-card: #211A15;
-/* کارت Dark */
-
---dark-surface-section: #2B211C;
-/* Section Dark */
-
---dark-surface-elevated: #34271E;
-/* عناصر Elevated در Dark */
-
-
---dark-text-primary: #FBF8F2;
-/* متن اصلی Dark */
-
---dark-text-secondary: #E8DED0;
-/* متن ثانویه Dark */
-
---dark-text-muted: #B7A99A;
-/* متن کم‌اهمیت Dark */
-
---dark-text-disabled: #796A5C;
-/* متن Disabled Dark */
-
-
---dark-border-default: #49382A;
-/* Border اصلی Dark */
-
---dark-border-subtle: #34271E;
-/* Border ملایم Dark */
-
---dark-border-strong: #604B38;
-/* Border پررنگ Dark */
-
-
-
-/*
-==================================================
- DARK MARKET VALUES
- رنگ‌های Market در Dark Mode
-==================================================
-*/
-
-
---dark-market-positive-bg: #052E16;
-/* پس‌زمینه مثبت */
-
---dark-market-negative-bg: #450A0A;
-/* پس‌زمینه منفی */
-
---dark-alert-warning-bg: #451A03;
-/* پس‌زمینه هشدار */
-
---dark-ai-soft: #2E1065;
-/* پس‌زمینه AI */
-
---dark-analysis-soft: #083344;
-/* پس‌زمینه Analysis */
-
---dark-gold-soft: #3D2C1B;
-/* پس‌زمینه Gold */
-
-
-
+	/* هویت برند و رنگ‌های تأکیدی */
+	--brand-primary: #986b37;
+	--brand-primary-hover: #80572b;
+	--brand-primary-active: #684522;
+	--brand-primary-soft: #f1ece7;
+	--brand-primary-subtle: #e8ded6;
+	--brand-secondary: #875d42;
+	--brand-ink: var(--brand-primary-hover);
+	--accent-gold: #c99b62;
+	--accent-gold-strong: #94652f;
+	--accent-gold-muted: var(--brand-primary-subtle);
+	--accent-gold-soft: var(--brand-primary-soft);
+	--accent-on-dark: #d6b78c;
+--surface-gift: var(--palette-white);
+	/* سطوح روشن، فوتر و حالت‌های تعاملی */
+--surface-page: #fdfcfa;
+--surface-section: #f8f4ee;
+--palette-white: #ffffff;
+--surface-card: var(--palette-white);
+--surface-elevated: var(--surface-card);
+--surface-footer: #ffffff;
+--surface-hover: var(--brand-primary-soft);
+--surface-active: var(--brand-primary-subtle);
+--surface-glass: #ffffff11;
+--surface-overlay: var(--text-primary);
+
+	/* متن و خوانایی */
+	--text-primary: #30251e;
+	--text-secondary: #70645a;
+	--text-muted: #75695f;
+	--text-disabled: #b7a99a;
+	--text-inverse: var(--palette-white);
+
+	/* مرزها؛ border-strong برای کنترل‌های تعاملی */
+	--border-default: var(--brand-primary-subtle);
+	--border-subtle: #f1eae1;
+	--border-strong: #9b8265;
+	--border-focus: var(--brand-primary);
+
+	/* پایه مشترک قرمز؛ نقش‌های خطا، تخفیف و علاقه‌مندی مستقل‌اند. */
+	--palette-red: #b42318;
+	--palette-red-soft: #fdedec;
+
+	/* وضعیت‌های سیستم؛ رنگ اصلی برای متن و نشان، soft برای زمینه */
+	--status-success: #287a4b;
+	--status-success-soft: #eaf5ee;
+	--status-success-border: #b9dec5;
+	--status-error: var(--palette-red);
+	--status-error-soft: var(--palette-red-soft);
+	--status-error-border: #f4c7c3;
+	--status-warning: #8a5a00;
+	--status-warning-soft: #fff6e5;
+	--status-warning-border: #f0d9a8;
+	--status-info: #245b8f;
+	--status-info-soft: #edf4fb;
+	--status-info-border: #c6d9ee;
+	--status-neutral: #6b625a;
+	--status-neutral-soft: #f1eae1;
+	--status-neutral-border: #ddd2c5;
+
+	/* فروشگاه؛ نقش‌های مستقل از وضعیت‌های سیستم */
+	--product-promotion: var(--palette-red);
+	--product-promotion-soft: var(--palette-red-soft);
+	--product-favorite: var(--palette-red);
+	--product-rating: #b7791f;
+	--product-in-stock: var(--status-success);
+	--product-low-stock: var(--status-warning);
+	--product-out-of-stock: var(--status-neutral);
+	--product-new: var(--brand-secondary);
+	--product-bestseller: var(--brand-primary);
+
+	/* سطوح تیره بنرها */
+	--surface-finder: #4c2a13;
+	--surface-benefits: #64412b;
+
+	/* جلوه‌های تصویری؛ رنگ‌های محلی تصویر و ماسک، نه رنگ متن عمومی. */
+	--effect-category-overlay: #281a12;
+	--effect-category-hover: #1e1916;
+	--effect-mask: #000000;
+	--effect-glow-base: #c69957;
+	--effect-glow-outer: #ffaa45;
+	--effect-glow-mid: #ffd36e;
+	--effect-glow-mid-halo: #ffb347;
+	--effect-glow-head: #fffbea;
+	--effect-glow-head-halo: #ffe9a5;
+	--effect-glow-head-outer: #ffbf55;
+
+	/* گرادیان بنرها؛ حفظ جهت و نقاط توقف طرح فعلی. */
+	--gradient-finder: linear-gradient(
+		90deg,
+		#402410 0%,
+		var(--surface-finder) 25%,
+		#58351b 50%,
+		#634024 75%,
+		#6b4a2d 100%
+	);
+	--gradient-benefits: linear-gradient(
+		90deg,
+		#492e1e 0%,
+		#543522 25%,
+		var(--surface-benefits) 50%,
+		#714a30 75%,
+		#7a5436 100%
+	);
+	--gradient-finder-mask: linear-gradient(
+		to bottom,
+		var(--effect-mask) 48%,
+		color-mix(in srgb, var(--effect-mask) 96%, transparent) 55%,
+		color-mix(in srgb, var(--effect-mask) 85%, transparent) 62%,
+		color-mix(in srgb, var(--effect-mask) 65%, transparent) 70%,
+		color-mix(in srgb, var(--effect-mask) 40%, transparent) 78%,
+		color-mix(in srgb, var(--effect-mask) 18%, transparent) 86%,
+		color-mix(in srgb, var(--effect-mask) 5%, transparent) 94%,
+		transparent 100%
+	);
+	--gradient-category: linear-gradient(
+		to bottom,
+		transparent 32%,
+		color-mix(in srgb, var(--effect-category-overlay) 8%, transparent) 45%,
+		color-mix(in srgb, var(--effect-category-overlay) 20%, transparent) 58%,
+		color-mix(in srgb, var(--effect-category-overlay) 48%, transparent) 78%,
+		color-mix(in srgb, var(--effect-category-overlay) 78%, transparent) 100%
+	);
+	--gradient-category-hover: linear-gradient(
+		to bottom,
+		transparent 10%,
+		color-mix(in srgb, var(--effect-category-hover) 8%, transparent) 35%,
+		color-mix(in srgb, var(--effect-category-hover) 25%, transparent) 65%,
+		color-mix(in srgb, var(--effect-category-hover) 35%, transparent) 100%
+	);
+
+	/* سایه‌ها؛ ابعاد و شفافیت جلوه‌ها ثابت، رنگ از پالت مرکزی. */
+	--effect-shadow-sm:
+		0 1px 3px color-mix(in srgb, var(--text-primary) 10%, transparent),
+		0 1px 2px -1px color-mix(in srgb, var(--text-primary) 10%, transparent);
+	--effect-shadow-md:
+		0 4px 6px -1px color-mix(in srgb, var(--text-primary) 10%, transparent),
+		0 2px 4px -2px color-mix(in srgb, var(--text-primary) 10%, transparent);
+	--effect-shadow-xl:
+		0 20px 25px -5px color-mix(in srgb, var(--text-primary) 10%, transparent),
+		0 8px 10px -6px color-mix(in srgb, var(--text-primary) 10%, transparent);
+	--effect-shadow-button: 0 8px 22px
+		color-mix(in srgb, var(--brand-primary-active) 20%, transparent);
+	--effect-shadow-button-hover: 0 12px 26px
+		color-mix(in srgb, var(--brand-primary-active) 28%, transparent);
+	--effect-shadow-search: 0 4px 16px
+		color-mix(in srgb, var(--brand-primary-active) 8%, transparent);
+	--effect-shadow-auth: 0 20px 65px
+		color-mix(in srgb, var(--brand-primary-active) 18%, transparent);
+	--effect-shadow-social: 0 4px 12px
+		color-mix(in srgb, var(--brand-primary-active) 8%, transparent);
+	--effect-shadow-nav: 0 2px 4px
+		color-mix(in srgb, var(--accent-gold) 35%, transparent);
+	--effect-shadow-category: 0 12px 32px
+		color-mix(in srgb, var(--text-primary) 12%, transparent);
+	--effect-text-shadow-category:
+		0 1px 3px
+			color-mix(in srgb, var(--effect-category-overlay) 45%, transparent),
+		0 2px 8px
+			color-mix(in srgb, var(--effect-category-overlay) 25%, transparent);
+	--effect-text-shadow-category-hover:
+		0 1px 4px
+			color-mix(in srgb, var(--effect-category-overlay) 65%, transparent),
+		0 2px 10px
+			color-mix(in srgb, var(--effect-category-overlay) 35%, transparent);
 }
 
-
-
-/*
-==================================================
- TAILWIND v4 CONNECTION
- تبدیل Variableها به کلاس‌های Tailwind
-==================================================
-*/
-
-
+/* اتصال توکن‌ها به کلاس‌های Tailwind v4؛ مانند bg-brand-primary. */
 @theme inline {
-
-
-/*
-==================================================
- BRAND
-==================================================
-*/
-
-
---color-brand-primary: var(--color-brand-primary);
-
---color-brand-primary-hover:
-var(--color-brand-primary-hover);
-
---color-brand-primary-active:
-var(--color-brand-primary-active);
-
---color-brand-primary-soft:
-var(--color-brand-primary-soft);
-
---color-brand-primary-subtle:
-var(--color-brand-primary-subtle);
-
-
-
-/*
-==================================================
- GOLD
-==================================================
-*/
-
-
---color-accent-gold:
-var(--color-accent-gold);
-
---color-accent-gold-hover:
-var(--color-accent-gold-hover);
-
---color-accent-gold-soft:
-var(--color-accent-gold-soft);
-
---color-accent-gold-muted:
-var(--color-accent-gold-muted);
-
-
-
-/*
-==================================================
- MARKET
-==================================================
-*/
-
-
---color-market-positive:
-var(--color-market-positive);
-
---color-market-positive-hover:
-var(--color-market-positive-hover);
-
---color-market-positive-bg:
-var(--color-market-positive-bg);
-
---color-market-positive-text:
-var(--color-market-positive-text);
-
-
---color-market-negative:
-var(--color-market-negative);
-
---color-market-negative-hover:
-var(--color-market-negative-hover);
-
---color-market-negative-bg:
-var(--color-market-negative-bg);
-
---color-market-negative-text:
-var(--color-market-negative-text);
-
-
---color-market-neutral:
-var(--color-market-neutral);
-
---color-market-neutral-bg:
-var(--color-market-neutral-bg);
-
-
-
-/*
-==================================================
- ALERT
-==================================================
-*/
-
-
---color-alert-warning:
-var(--color-alert-warning);
-
---color-alert-warning-hover:
-var(--color-alert-warning-hover);
-
---color-alert-warning-bg:
-var(--color-alert-warning-bg);
-
---color-alert-warning-text:
-var(--color-alert-warning-text);
-
-
-
-/*
-==================================================
- AI
-==================================================
-*/
-
-
---color-ai-primary:
-var(--color-ai-primary);
-
---color-ai-hover:
-var(--color-ai-hover);
-
---color-ai-soft:
-var(--color-ai-soft);
-
---color-ai-text:
-var(--color-ai-text);
-
-
-
-/*
-==================================================
- ANALYSIS
-==================================================
-*/
-
-
---color-analysis-primary:
-var(--color-analysis-primary);
-
---color-analysis-hover:
-var(--color-analysis-hover);
-
---color-analysis-soft:
-var(--color-analysis-soft);
-
---color-analysis-text:
-var(--color-analysis-text);
-
-
-
-/*
-==================================================
- MULTI-MARKET
-==================================================
-*/
-
-
---color-market-gold:
-var(--color-market-gold);
-
---color-market-silver:
-var(--color-market-silver);
-
---color-market-crypto:
-var(--color-market-crypto);
-
---color-market-forex:
-var(--color-market-forex);
-
-
-
-/*
-==================================================
- SURFACE
-==================================================
-*/
-
-
---color-surface-page:
-var(--color-surface-page);
-
---color-surface-card:
-var(--color-surface-card);
-
---color-surface-section:
-var(--color-surface-section);
-
---color-surface-elevated:
-var(--color-surface-elevated);
-
---color-surface-hover:
-var(--color-surface-hover);
-
---color-surface-active:
-var(--color-surface-active);
-
---color-surface-overlay:
-var(--color-surface-overlay);
-
-
-
-/*
-==================================================
- TEXT
-==================================================
-*/
-
-
---color-text-primary:
-var(--color-text-primary);
-
---color-text-secondary:
-var(--color-text-secondary);
-
---color-text-muted:
-var(--color-text-muted);
-
---color-text-disabled:
-var(--color-text-disabled);
-
---color-text-inverse:
-var(--color-text-inverse);
-
-
-
-/*
-==================================================
- BORDER
-==================================================
-*/
-
-
---color-border-default:
-var(--color-border-default);
-
---color-border-subtle:
-var(--color-border-subtle);
-
---color-border-strong:
-var(--color-border-strong);
-
---color-border-focus:
-var(--color-border-focus);
-
-
-
-/*
-==================================================
- STATUS
-==================================================
-*/
-
-
---color-status-success:
-var(--color-status-success);
-
---color-status-success-bg:
-var(--color-status-success-bg);
-
---color-status-error:
-var(--color-status-error);
-
---color-status-error-bg:
-var(--color-status-error-bg);
-
---color-status-info:
-var(--color-status-info);
-
---color-status-info-bg:
-var(--color-status-info-bg);
-
---color-status-warning:
-var(--color-status-warning);
-
---color-status-warning-bg:
-var(--color-status-warning-bg);
-
-
+	--color-brand-primary: var(--brand-primary);
+	--color-brand-primary-hover: var(--brand-primary-hover);
+	--color-brand-primary-active: var(--brand-primary-active);
+	--color-brand-primary-soft: var(--brand-primary-soft);
+	--color-brand-primary-subtle: var(--brand-primary-subtle);
+	--color-brand-secondary: var(--brand-secondary);
+	--color-brand-ink: var(--brand-ink);
+	--color-accent-gold: var(--accent-gold);
+	--color-accent-gold-strong: var(--accent-gold-strong);
+	--color-accent-gold-muted: var(--accent-gold-muted);
+	--color-accent-gold-soft: var(--accent-gold-soft);
+	--color-accent-on-dark: var(--accent-on-dark);
+
+	--color-surface-page: var(--surface-page);
+	--color-surface-section: var(--surface-section);
+	--color-surface-card: var(--surface-card);
+	--color-surface-elevated: var(--surface-elevated);
+	--color-surface-footer: var(--surface-footer);
+	--color-surface-hover: var(--surface-hover);
+	--color-surface-active: var(--surface-active);
+	--color-surface-glass: var(--surface-glass);
+	--color-surface-overlay: var(--surface-overlay);
+
+	--color-text-primary: var(--text-primary);
+	--color-text-secondary: var(--text-secondary);
+	--color-text-muted: var(--text-muted);
+	--color-text-disabled: var(--text-disabled);
+	--color-text-inverse: var(--text-inverse);
+
+	--color-border-default: var(--border-default);
+	--color-border-subtle: var(--border-subtle);
+	--color-border-strong: var(--border-strong);
+	--color-border-focus: var(--border-focus);
+
+	--color-status-success: var(--status-success);
+	--color-status-success-soft: var(--status-success-soft);
+	--color-status-success-border: var(--status-success-border);
+	--color-status-error: var(--status-error);
+	--color-status-error-soft: var(--status-error-soft);
+	--color-status-error-border: var(--status-error-border);
+	--color-status-warning: var(--status-warning);
+	--color-status-warning-soft: var(--status-warning-soft);
+	--color-status-warning-border: var(--status-warning-border);
+	--color-status-info: var(--status-info);
+	--color-status-info-soft: var(--status-info-soft);
+	--color-status-info-border: var(--status-info-border);
+	--color-status-neutral: var(--status-neutral);
+	--color-status-neutral-soft: var(--status-neutral-soft);
+	--color-status-neutral-border: var(--status-neutral-border);
+
+	--color-product-promotion: var(--product-promotion);
+	--color-product-promotion-soft: var(--product-promotion-soft);
+	--color-product-favorite: var(--product-favorite);
+	--color-product-rating: var(--product-rating);
+	--color-product-in-stock: var(--product-in-stock);
+	--color-product-low-stock: var(--product-low-stock);
+	--color-product-out-of-stock: var(--product-out-of-stock);
+	--color-product-new: var(--product-new);
+	--color-product-bestseller: var(--product-bestseller);
+
+	--color-surface-finder: var(--surface-finder);
+	--color-surface-benefits: var(--surface-benefits);
+
+	--shadow-memora-sm: var(--effect-shadow-sm);
+	--shadow-memora-md: var(--effect-shadow-md);
+	--shadow-memora-xl: var(--effect-shadow-xl);
+	--shadow-memora-button: var(--effect-shadow-button);
+	--shadow-memora-button-hover: var(--effect-shadow-button-hover);
+	--shadow-memora-search: var(--effect-shadow-search);
+	--shadow-memora-auth: var(--effect-shadow-auth);
+	--shadow-memora-social: var(--effect-shadow-social);
+--color-surface-gift: var(--surface-gift);
+  --drop-shadow-memora-nav: var(--effect-shadow-nav);
 }
 
-
-
-/*
-==================================================
- DARK MODE
- فعال شدن با class="dark"
-
-استفاده:
-
-<html class="dark">
-
-یا
-
-<div class="dark">
-
-==================================================
-*/
-
-
-.dark {
-
-
-/*
-==================================================
- SURFACE
-==================================================
-*/
-
-
---color-surface-page:
-var(--dark-surface-page);
-
---color-surface-card:
-var(--dark-surface-card);
-
---color-surface-section:
-var(--dark-surface-section);
-
---color-surface-elevated:
-var(--dark-surface-elevated);
-
-
-
-/*
-==================================================
- TEXT
-==================================================
-*/
-
-
---color-text-primary:
-var(--dark-text-primary);
-
---color-text-secondary:
-var(--dark-text-secondary);
-
---color-text-muted:
-var(--dark-text-muted);
-
---color-text-disabled:
-var(--dark-text-disabled);
-
---color-text-inverse:
-#2B211C;
-
-
-
-/*
-==================================================
- BORDER
-==================================================
-*/
-
-
---color-border-default:
-var(--dark-border-default);
-
---color-border-subtle:
-var(--dark-border-subtle);
-
---color-border-strong:
-var(--dark-border-strong);
-
-
-
-/*
-==================================================
- MARKET / AI / ANALYSIS
- Dark Backgrounds
-==================================================
-*/
-
-
---color-market-positive-bg:
-var(--dark-market-positive-bg);
-
---color-market-negative-bg:
-var(--dark-market-negative-bg);
-
---color-alert-warning-bg:
-var(--dark-alert-warning-bg);
-
---color-ai-soft:
-var(--dark-ai-soft);
-
---color-analysis-soft:
-var(--dark-analysis-soft);
-
---color-accent-gold-soft:
-var(--dark-gold-soft);
-
-
-}
-
-
-
-/*
-==================================================
- GLOBAL
- تنظیمات پایه پروژه
-==================================================
-*/
-
-
+/* فونت فارسی و تنظیمات پایه؛ چیدمان در کامپوننت‌ها باقی می‌ماند. */
 @font-face {
-  font-family: "Vazirmatn";
-  src: url("/fonts/vazirMatn/Vazirmatn[wght].woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
+	font-family: "Vazirmatn";
+	src: url("/fonts/vazirMatn/Vazirmatn[wght].woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
 }
-
-
 
 body {
+	background: var(--surface-page);
+	color: var(--text-secondary);
+	font-family: "Vazirmatn", sans-serif;
+}
 
-background:
-var(--color-surface-page);
-
-color:
-var(--color-text-secondary);
-
-
-font-family:
-"Vazirmatn", sans-serif;
-
+::selection {
+	background: var(--brand-primary-subtle);
+	color: var(--text-primary);
 }

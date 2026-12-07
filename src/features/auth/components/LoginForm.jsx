@@ -44,7 +44,7 @@ export default function LoginForm({ onLogin }) {
             pointer-events-none
             absolute right-4 top-1/2 z-10
             -translate-y-1/2
-            text-brand-primary
+            text-brand-ink
           "
         />
 
@@ -68,7 +68,7 @@ export default function LoginForm({ onLogin }) {
             pointer-events-none
             absolute right-4 top-1/2 z-10
             -translate-y-1/2
-            text-brand-primary
+            text-brand-ink
           "
         />
 
@@ -93,7 +93,7 @@ export default function LoginForm({ onLogin }) {
             -translate-y-1/2
             cursor-pointer
             text-text-secondary
-            hover:text-brand-primary
+            hover:text-brand-ink
           "
         >
           {showPassword ? (
@@ -122,7 +122,7 @@ export default function LoginForm({ onLogin }) {
         <Link
           href="/forgot-password"
           className="
-            font-medium text-brand-primary
+            font-medium text-brand-ink
             hover:text-brand-primary-active
           "
         >

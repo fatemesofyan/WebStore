@@ -32,6 +32,10 @@ const variants = {
     border border-brand-primary bg-transparent text-brand-ink
     hover:bg-surface-hover active:bg-surface-active
   `,
+  subtle: `
+    border border-border-default bg-surface-card text-text-primary
+    hover:bg-surface-hover active:bg-surface-active
+  `,
   finder: `
     border border-accent-gold/75 bg-accent-gold-muted
     text-brand-primary-active hover:bg-brand-primary-soft

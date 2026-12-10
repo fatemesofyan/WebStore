@@ -13,7 +13,7 @@ export default function ProductImage({
         relative aspect-square
         overflow-hidden
         rounded-xl
-        bg-surface-product-image
+        bg-surface-section
       "
     >
       {/* Product Image */}

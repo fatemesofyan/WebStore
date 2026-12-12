@@ -1,37 +1,50 @@
 import { notFound } from "next/navigation";
 import ProductDetail from "@/features/products/components/ProductDetail/ProductDetail";
-import { mockProducts } from "@/features/products/mocks/products";
-import { getProductDetailContent } from "@/features/products/mocks/productDetails";
+import {
+  getProductDetailBySlug,
+  getProductDetailStaticParams,
+} from "@/features/products/services/productDetailService";
+import { ROUTES } from "@/config/routes";
 
-export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return mockProducts.map((product) => ({ slug: product.slug }));
+  return getProductDetailStaticParams();
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const product = mockProducts.find((item) => item.slug === slug);
+  const productDetail = await getProductDetailBySlug(slug);
 
-  if (!product) {
+  if (!productDetail) {
     return { title: "محصول پیدا نشد" };
   }
 
-  const content = getProductDetailContent(product);
+  const { product, content } = productDetail;
+  const description = content.description || content.tagline || product.shortDescription;
+  const primaryImage = Array.isArray(product.images)
+    ? product.images.find((image) => image.isPrimary) ?? product.images[0]
+    : null;
 
   return {
     title: content.displayName,
-    description: content.tagline ?? product.shortDescription,
+    description,
+    alternates: {
+      canonical: ROUTES.PRODUCT_DETAIL(product.slug),
+    },
+    openGraph: {
+      title: content.displayName,
+      description,
+      ...(primaryImage?.url ? { images: [primaryImage.url] } : {}),
+      type: "website",
+    },
   };
 }
 
 export default async function ProductDetailPage({ params }) {
   const { slug } = await params;
-  const product = mockProducts.find((item) => item.slug === slug);
+  const productDetail = await getProductDetailBySlug(slug);
 
-  if (!product) notFound();
+  if (!productDetail) notFound();
 
-  const content = getProductDetailContent(product);
-
-  return <ProductDetail product={product} content={content} />;
+  return <ProductDetail {...productDetail} />;
 }

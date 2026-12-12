@@ -1,11 +1,9 @@
 import ProductCard from "../ProductCard/ProductCard";
-import { mockProducts } from "../../mocks/products";
 import getProductPricing from "../../utils/getProductPricing";
+import { getRelatedProductsForProduct } from "../../services/productDetailService";
 
 export default function RelatedProducts({ currentProduct }) {
-  const relatedProducts = mockProducts
-    .filter((product) => product.id !== currentProduct.id)
-    .slice(0, 4);
+  const relatedProducts = getRelatedProductsForProduct(currentProduct);
 
   if (relatedProducts.length === 0) return null;
 

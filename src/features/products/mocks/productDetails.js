@@ -1,82 +1,97 @@
 /**
- * Presentation-only product details used while the catalog is still mocked.
- * Replace these values with the product API response when the backend is ready.
+ * Mock product-detail content. The UI consumes a normalized product shape;
+ * replace this data source with the product-detail API without changing UI.
  */
 const detailBySlug = {
   "dior-sauvage": {
     displayName: "ساواج ادو پرفیوم",
     subtitle: "Sauvage Eau de Parfum",
-    tagline: "رایحه‌ای چوبی، آروماتیک و عمیق",
+    tagline: "رایحه‌ای مرکباتی، ادویه‌ای و وانیلی",
     description:
-      "ساواج ادو پرفیوم با ترکیبی از طراوت مرکبات و آکوردهای چوبی، رایحه‌ای قدرتمند و ماندگار را به تصویر می‌کشد. ساختار متعادل آن برای افرادی مناسب است که رایحه‌های مدرن، شاخص و پرشخصیت را می‌پسندند.",
-    selectedVolume: "50",
-    volumeOptions: [
-      { value: "30", label: "۳۰ میل" },
-      { value: "50", label: "۵۰ میل" },
-      { value: "100", label: "۱۰۰ میل" },
-    ],
+      "ساواج ادو پرفیوم با طراوت ترنج کالابریایی آغاز می‌شود و در ادامه با آکوردهای ادویه‌ای و آروماتیک به قلبی گرم می‌رسد. وانیل پاپوآ گینه نو و آمبروکسان در پایان، امضایی عمیق و متمایز به رایحه می‌دهند.",
     notes: [
       {
+        id: "top",
         title: "نت‌های آغازین",
-        description: "ترنج و فلفل",
-        tone: "bg-accent-gold-soft",
+        description: "شروعی درخشان، مرکباتی و کمی تند",
+        ingredients: ["ترنج کالابریایی"],
       },
       {
+        id: "middle",
         title: "نت‌های میانی",
-        description: "اسطوخودوس و ادویه‌های معطر",
-        tone: "bg-brand-primary-subtle",
+        description: "قلبی ادویه‌ای و آروماتیک",
+        ingredients: ["فلفل سیچوان", "اسطوخودوس", "انیسون ستاره‌ای"],
       },
       {
+        id: "base",
         title: "نت‌های پایه",
-        description: "آمبروکسان و چوب‌های گرم",
-        tone: "bg-brand-secondary/70",
+        description: "پایانی گرم، دودی و عمیق",
+        ingredients: ["وانیل پاپوآ گینه نو", "آمبروکسان"],
       },
     ],
     specifications: [
       { label: "برند", value: "Dior" },
-      { label: "نوع رایحه", value: "ادو پرفیوم" },
-      { label: "گروه بویایی", value: "چوبی و آروماتیک" },
+      { label: "غلظت", value: "ادو پرفیوم" },
+      { label: "گروه بویایی", value: "مرکباتی و وانیلی" },
       { label: "مناسب برای", value: "آقایان" },
-      { label: "حجم‌های نمایشی", value: "۳۰، ۵۰ و ۱۰۰ میل" },
+      { label: "حجم‌های قابل انتخاب", value: "۳۰، ۵۰ و ۱۰۰ میل" },
+    ],
+  },
+  "coco-mademoiselle": {
+    displayName: "کوکو مادمازل",
+    subtitle: "Coco Mademoiselle Eau de Parfum",
+    tagline: "رایحه‌ای کهربایی، گلی و چوبی با طراوت مرکبات",
+    description:
+      "کوکو مادمازل عطری کهربایی و چوبی با شخصیتی مستقل و طراوتی غیرمنتظره است. پرتقال در آغاز، یاس و رز در قلب رایحه و نعناع هندی و خس‌خس در پایان، ترکیبی متعادل و متمایز می‌سازند.",
+    notes: [
+      {
+        id: "top",
+        title: "نت‌های آغازین",
+        description: "شروعی شاداب و درخشان",
+        ingredients: ["پرتقال"],
+      },
+      {
+        id: "middle",
+        title: "نت‌های میانی",
+        description: "قلبی لطیف و گلی",
+        ingredients: ["یاس", "رز ماه مه"],
+      },
+      {
+        id: "base",
+        title: "نت‌های پایه",
+        description: "پایانی کهربایی و چوبی",
+        ingredients: ["نعناع هندی", "خس‌خس"],
+      },
+    ],
+    specifications: [
+      { label: "برند", value: "Chanel" },
+      { label: "غلظت", value: "ادو پرفیوم" },
+      { label: "گروه بویایی", value: "کهربایی و چوبی" },
+      { label: "مناسب برای", value: "بانوان" },
+      { label: "حجم‌های قابل انتخاب", value: "۳۰، ۵۰ و ۱۰۰ میل" },
     ],
   },
 };
 
 export function getProductDetailContent(product) {
+  const categoryLabels = {
+    perfume: "عطر و ادکلن",
+    "gift-set": "ست هدیه",
+    sample: "سمپل",
+  };
+
   return (
     detailBySlug[product.slug] ?? {
       displayName: product.name,
       subtitle: product.name,
       tagline: product.shortDescription,
       description:
-        "توضیحات تکمیلی این محصول پس از اتصال اطلاعات کاتالوگ نمایش داده می‌شود.",
-      selectedVolume: "50",
-      volumeOptions: [
-        { value: "30", label: "۳۰ میل" },
-        { value: "50", label: "۵۰ میل" },
-        { value: "100", label: "۱۰۰ میل" },
-      ],
-      notes: [
-        {
-          title: "نت‌های آغازین",
-          description: "اطلاعات پس از تکمیل کاتالوگ",
-          tone: "bg-accent-gold-soft",
-        },
-        {
-          title: "نت‌های میانی",
-          description: "اطلاعات پس از تکمیل کاتالوگ",
-          tone: "bg-brand-primary-subtle",
-        },
-        {
-          title: "نت‌های پایه",
-          description: "اطلاعات پس از تکمیل کاتالوگ",
-          tone: "bg-brand-secondary/70",
-        },
-      ],
+        "اطلاعات تکمیلی این محصول پس از تکمیل محتوای کاتالوگ نمایش داده می‌شود.",
+      notes: [],
       specifications: [
         { label: "برند", value: product.brand },
         { label: "نام محصول", value: product.name },
-        { label: "دسته‌بندی", value: "عطر و ادکلن" },
+        { label: "دسته‌بندی", value: categoryLabels[product.category] ?? "سایر محصولات" },
       ],
     }
   );

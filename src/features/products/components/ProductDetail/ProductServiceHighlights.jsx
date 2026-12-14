@@ -20,20 +20,20 @@ const services = [
 
 export default function ProductServiceHighlights() {
   return (
-    <ul className="grid grid-cols-1 gap-2 rounded-2xl border border-border-subtle bg-surface-section p-3 sm:grid-cols-3 sm:gap-3 sm:p-4">
+    <ul className="grid grid-cols-1 gap-2 rounded-2xl border border-border-default bg-surface-card p-3 sm:grid-cols-3 sm:gap-2 sm:p-3">
       {services.map(({ title, description, Icon }) => (
         <li
           key={title}
-          className="flex min-w-0 items-center gap-3 rounded-xl px-2 py-2 sm:flex-col sm:justify-center sm:gap-2 sm:px-1 sm:text-center"
+          className="flex min-w-0 items-center gap-3 px-2 py-2 sm:flex-col sm:justify-center sm:gap-2 sm:px-2 sm:text-center sm:border-s sm:border-border-subtle sm:first:border-s-0"
         >
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-card text-brand-primary shadow-memora-sm">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-border-subtle bg-surface-card text-brand-primary">
             <Icon aria-hidden="true" size={19} />
           </span>
           <span className="min-w-0">
-            <span className="block text-xs font-semibold text-text-primary sm:text-sm">
+            <span className="block text-sm font-semibold text-text-primary">
               {title}
             </span>
-            <span className="mt-1 block text-[11px] leading-5 text-text-secondary">
+            <span className="mt-1 block text-sm leading-6 text-text-secondary">
               {description}
             </span>
           </span>

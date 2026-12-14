@@ -34,7 +34,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: content.displayName,
       description,
-      ...(primaryImage?.url ? { images: [primaryImage.url] } : {}),
+      ...(primaryImage?.url && !primaryImage.isIllustration ? { images: [primaryImage.url] } : {}),
       type: "website",
     },
   };
@@ -46,5 +46,9 @@ export default async function ProductDetailPage({ params }) {
 
   if (!productDetail) notFound();
 
-  return <ProductDetail {...productDetail} />;
+  return (
+    <div className="w-full bg-surface-card">
+      <ProductDetail {...productDetail} />
+    </div>
+  );
 }

@@ -1,5 +1,6 @@
-import { mockProducts } from "../mocks/products";
-import { getProductDetailContent } from "../mocks/productDetails";
+import { mockProducts } from "../mocks/products.js";
+import { adaptProductDetail, normalizeImages } from "../adapters/productDetailAdapter.js";
+import { getProductDetailContent } from "../mocks/productDetails.js";
 
 /**
  * Data-access boundary for the product-detail route.
@@ -12,8 +13,8 @@ export async function getProductDetailBySlug(slug) {
   if (!product) return null;
 
   return {
-    product,
-    content: getProductDetailContent(product),
+    ...adaptProductDetail(product, getProductDetailContent(product)),
+    relatedProducts: getRelatedProductsForProduct(product),
   };
 }
 
@@ -22,35 +23,35 @@ export function getProductDetailStaticParams() {
 }
 
 export function getRelatedProductsForProduct(currentProduct, limit = 4) {
-  if (Array.isArray(currentProduct.relatedProductIds) && currentProduct.relatedProductIds.length > 0) {
-    const relatedIds = new Set(currentProduct.relatedProductIds);
-
-    return mockProducts
-      .filter(
-        (product) =>
-          product.id !== currentProduct.id &&
-          relatedIds.has(product.id) &&
-          Array.isArray(product.images) &&
-          product.images.length > 0,
-      )
-      .slice(0, limit);
+  const candidates = mockProducts
+    .filter((product) => String(product.id) !== String(currentProduct.id))
+    .map((product) => {
+      const images = normalizeImages(product);
+      const primary = images.find((image) => image.isPrimary) ?? images[0];
+      return { ...product, images, image: primary?.url ?? null };
+    });
+  const relatedIds = currentProduct.relatedProductIds;
+  if (Array.isArray(relatedIds) && relatedIds.length > 0) {
+    // Preserve the order supplied by the catalog, without substituting unverified images.
+    const byId = new Map(candidates.map((product) => [String(product.id), product]));
+    return [...new Set(relatedIds.map(String))].map((id) => byId.get(id)).filter(Boolean).slice(0, limit);
   }
 
-  return mockProducts
-    .filter(
-      (product) =>
-        product.id !== currentProduct.id &&
-        Array.isArray(product.images) &&
-        product.images.length > 0,
-    )
-    .map((product) => ({
-      product,
-      score:
-        (product.brand === currentProduct.brand ? 2 : 0) +
-        (product.category === currentProduct.category ? 1 : 0),
-    }))
-    .filter(({ score }) => score > 0)
-    .sort((first, second) => second.score - first.score)
+  const currentContent = adaptProductDetail(currentProduct, getProductDetailContent(currentProduct)).content;
+  const currentAccords = new Set(currentContent.accords.map(({ id }) => id));
+  return candidates
+    .filter((product) => product.category === currentProduct.category)
+    .map((product) => {
+      const content = adaptProductDetail(product, getProductDetailContent(product)).content;
+      const sharedAccords = content.accords.filter(({ id }) => currentAccords.has(id)).length;
+      const sameFamily = Boolean(currentContent.fragranceFamily &&
+        content.fragranceFamily === currentContent.fragranceFamily);
+      const sameBrand = product.brand === currentProduct.brand;
+      return { product, score: (sameFamily ? 4 : 0) + (sameBrand ? 2 : 0) + sharedAccords,
+        isRelated: sameFamily || sameBrand || sharedAccords >= 2 };
+    })
+    .filter(({ isRelated }) => isRelated)
+    .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map(({ product }) => product);
 }

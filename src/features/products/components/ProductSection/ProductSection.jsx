@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { FiArrowLeft } from "react-icons/fi";
 import Button from "@/components/ui/Button/Button";
 import { ROUTES } from "@/config/routes";
 
@@ -9,7 +10,8 @@ import ProductCard from "../ProductCard/ProductCard";
 import { mockProducts } from "../../mocks/products";
 import getProductPricing from "../../utils/getProductPricing";
 
-export default function ProductSection({ showCatalogLink = false }) {
+export default function ProductSection({ showCatalogLink = false, limit }) {
+  const products = limit == null ? mockProducts : mockProducts.slice(0, limit);
   // Temporary local state until favorites are moved to the planned Redux store.
   const [favorites, setFavorites] = useState({});
 
@@ -29,52 +31,40 @@ export default function ProductSection({ showCatalogLink = false }) {
         pb-12 pt-2 sm:pb-14 sm:pt-4
       "
     >
-      <div className="mb-7 text-center sm:mb-9">
-        <h2
-          id="products-section-title"
-          className="
-            text-2xl sm:text-3xl
-            font-bold leading-tight
-            text-text-primary
-          "
-        >
-          محصولات ممورا
-        </h2>
-        <p className="mt-2 text-sm leading-7 text-text-secondary sm:text-base">رایحه‌ای برای سلیقه و لحظه‌های شما</p>
+      <div className={`mb-7 sm:mb-9 ${showCatalogLink ? "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 text-start" : "text-center"}`}>
+        <div>
+          <h2 id="products-section-title" className="text-2xl font-bold leading-tight text-text-primary sm:text-3xl">
+            محصولات ممورا
+          </h2>
+          <p className="mt-2 text-sm leading-7 text-text-secondary sm:text-base">رایحه‌ای برای سلیقه و لحظه‌های شما</p>
+        </div>
+        {showCatalogLink && (
+          <Button
+            as={Link}
+            href={ROUTES.PRODUCTS}
+            variant="outline"
+            className="shrink-0 min-h-11 gap-1.5 px-2.5! text-xs font-semibold whitespace-nowrap sm:gap-2 sm:px-7! sm:text-sm"
+          >
+            مشاهده همه محصولات
+            <FiArrowLeft size={16} aria-hidden="true" className="shrink-0" />
+          </Button>
+        )}
       </div>
 
       <div
-        className="
-          grid
-          grid-cols-2
-          gap-3
-          sm:gap-5
-          lg:grid-cols-3
-          xl:grid-cols-4
-        "
+        className={`grid grid-cols-2 gap-3 sm:gap-5 ${showCatalogLink ? "lg:grid-cols-4" : "lg:grid-cols-3 xl:grid-cols-4"}`}
       >
-        {mockProducts.map((product) => (
+        {products.map((product) => (
           <ProductCard
             key={product.id}
             product={product}
+            eager
             pricing={getProductPricing(product)}
             isFavorite={favorites[product.id] ?? false}
             onToggleFavorite={() => toggleFavorite(product.id)}
           />
         ))}
       </div>
-      {showCatalogLink && (
-        <div className="mt-7 flex justify-center sm:mt-9">
-          <Button
-            as={Link}
-            href={ROUTES.PRODUCTS}
-            variant="outline"
-            className="min-h-12 px-7 text-sm font-semibold"
-          >
-            مشاهده همه محصولات
-          </Button>
-        </div>
-      )}
     </section>
   );
 }

@@ -13,7 +13,7 @@ export default function SubscribeForm() {
 
       <div className="flex w-full max-w-md flex-col">
         <h2 className="text-sm font-semibold text-text-secondary">
-          با ثبت ایمیل، از جدیدترین رویدادها باخبر شوید.
+          از عطرهای تازه و خبرهای ممورا باخبر شوید.
         </h2>
 
         <div className="relative mt-4 w-full">

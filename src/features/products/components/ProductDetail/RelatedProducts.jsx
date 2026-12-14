@@ -1,35 +1,34 @@
+import Link from "next/link";
+import { FiChevronLeft } from "react-icons/fi";
+import { ROUTES } from "@/config/routes";
 import ProductCard from "../ProductCard/ProductCard";
 import getProductPricing from "../../utils/getProductPricing";
-import { getRelatedProductsForProduct } from "../../services/productDetailService";
 
-export default function RelatedProducts({ currentProduct }) {
-  const relatedProducts = getRelatedProductsForProduct(currentProduct);
-
-  if (relatedProducts.length === 0) return null;
+export default function RelatedProducts({ relatedProducts = [] }) {
+  const hasRelated = relatedProducts.length > 0;
 
   return (
-    <section aria-labelledby="related-products-title" className="mt-12 sm:mt-16">
-      <div className="mb-5 flex items-end justify-between gap-4">
+    <section aria-labelledby="related-products-title" className="mt-8 sm:mt-10">
+      <div className={`flex flex-wrap items-center justify-between gap-4 ${hasRelated ? "mb-5" : "rounded-2xl border border-border-default bg-surface-card p-4 sm:p-6"}`}>
         <div>
-          <h2 id="related-products-title" className="text-xl font-bold text-text-primary sm:text-2xl">
-            محصولات مشابه
+          <h2 id="related-products-title" className="text-lg font-bold text-text-primary sm:text-xl">
+            {hasRelated ? "محصولات مرتبط" : "رایحه‌های بیشتر در ممورا"}
           </h2>
-          <p className="mt-1 text-xs leading-6 text-text-secondary sm:text-sm">
-            رایحه‌های دیگری که ممکن است بپسندید
+          <p className="mt-1 text-sm leading-6 text-text-secondary">
+            {hasRelated ? "گزینه‌هایی از خانواده بویایی، آکوردها یا برند این محصول" : "برای کشف عطرهای دیگر، مجموعه محصولات ممورا را ببینید."}
           </p>
         </div>
-        <span className="hidden text-xs text-text-muted sm:block">پیشنهاد ممورا</span>
+        <Link href={ROUTES.PRODUCTS} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-brand-primary px-4 text-sm font-semibold text-brand-primary hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-border-focus">
+          مشاهده همه محصولات <FiChevronLeft aria-hidden="true" size={16} />
+        </Link>
       </div>
-
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        {relatedProducts.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            pricing={getProductPricing(product)}
-          />
-        ))}
-      </div>
+      {hasRelated && (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          {relatedProducts.map((product) => (
+            <ProductCard key={product.id} product={product} pricing={getProductPricing(product)} eager />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

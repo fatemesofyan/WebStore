@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ROUTES } from "@/config/routes";
 
 export default function AboutUs() {
   const linkClass =
@@ -33,12 +35,12 @@ export default function AboutUs() {
 
       
         <a href="#" className={linkClass}>
-          ویژگی ها
+          داستان ممورا
         </a>
 
-        <a href="#" className={linkClass}>
-منابع داده   
-        </a>
+        <Link href={ROUTES.PRODUCTS} className={linkClass}>
+          مشاهده محصولات
+        </Link>
       </nav>
     </div>
   );  

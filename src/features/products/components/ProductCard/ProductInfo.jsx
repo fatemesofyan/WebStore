@@ -7,7 +7,7 @@ export default function ProductInfo({
   href,
 }) {
   return (
-    <div className="w-full min-w-0 space-y-1.5 text-center">
+    <div className="w-full min-w-0 space-y-0.5 text-center">
 
       {/* Brand */}
       <div className="flex min-w-0 items-center justify-center gap-2 sm:gap-3">
@@ -51,10 +51,10 @@ export default function ProductInfo({
       <h3
         dir="auto"
         className="
-          line-clamp-2 min-h-10 sm:min-h-12
-          text-sm sm:text-base
+          line-clamp-2
+          text-xs sm:text-sm
           font-semibold
-          leading-5 sm:leading-6
+          leading-5
           text-text-primary
           transition-colors duration-300
           group-hover:text-brand-ink
@@ -78,7 +78,7 @@ export default function ProductInfo({
         <p
           className="
             line-clamp-1
-            text-xs leading-5 sm:text-sm sm:leading-6
+            text-xs leading-5 sm:text-sm
             text-text-secondary
           "
         >

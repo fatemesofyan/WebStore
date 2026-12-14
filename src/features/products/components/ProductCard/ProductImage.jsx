@@ -1,72 +1,58 @@
+import { useState } from "react";
 import Image from "next/image";
-import { FiHeart } from "react-icons/fi";
+import { FiHeart, FiImage } from "react-icons/fi";
 
 export default function ProductImage({
   product,
   isFavorite = false,
   onToggleFavorite,
   children,
+  eager = false,
 }) {
+  const [failedSource, setFailedSource] = useState(null);
+  // An explicit empty gallery means that no product image has been verified.
+  const gallery = Array.isArray(product.images) ? product.images : null;
+  const primary = gallery?.find((image) => image?.isPrimary && image.url)
+    ?? gallery?.find((image) => image?.url);
+  const source = gallery ? primary?.url : product.image;
+  const hasImage = typeof source === "string" &&
+    /^(\/(?!\/)|https:\/\/)/.test(source) &&
+    !source.includes("\\") && source !== failedSource;
+
   return (
-    <div
-      className="
-        relative aspect-square
-        overflow-hidden
-        rounded-xl
-        bg-surface-section
-      "
-    >
-      {/* Product Image */}
-      <Image
-        src={product.image}
-        alt={product.name}
-        fill
-        sizes="
-          (max-width: 1023px) 50vw,
-          (max-width: 1279px) 33vw,
-          25vw
-        "
-        className="
-          object-cover
-          transition-transform duration-500
-          motion-safe:group-hover:scale-[1.025]
-          motion-reduce:transform-none
-        "
-      />
-
-      {/* Favorite Button */}
-      <button
-        type="button"
-        aria-label={
-          isFavorite
-            ? "حذف از علاقه‌مندی‌ها"
-            : "افزودن به علاقه‌مندی‌ها"
-        }
-        aria-pressed={isFavorite}
-        onClick={onToggleFavorite}
-        className="
-          absolute right-2 top-2 z-20 sm:right-3 sm:top-3
-          flex size-11
-          items-center justify-center
-          text-brand-ink
-          cursor-pointer
-          transition-colors duration-300
-          hover:text-product-favorite
-          focus-visible:outline-2
-          focus-visible:outline-border-focus
-        "
-      >
-        <FiHeart
-          size={18}
-          className={
-            isFavorite
-              ? "fill-product-favorite text-product-favorite"
-              : ""
-          }
+    <div data-product-media="true" className="relative h-[clamp(108px,30vw,150px)] sm:h-[145px] lg:h-[150px] overflow-hidden rounded-lg bg-surface-card">
+      {hasImage ? (
+        <Image
+          src={source}
+          alt={primary?.alt || product.name}
+          fill
+          loading={eager ? "eager" : "lazy"}
+          sizes="(max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+          onError={() => setFailedSource(source)}
+          className="object-contain p-1 transition-transform duration-300 motion-safe:group-hover:scale-[1.025] motion-reduce:transform-none"
         />
-      </button>
+      ) : (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-surface-card px-2 text-center text-text-secondary">
+          <FiImage aria-hidden="true" size={22} className="text-brand-primary" />
+          <span className="text-xs leading-5">تصویر محصول ثبت نشده</span>
+        </div>
+      )}
 
-      {/* Product Badges */}
+      {typeof onToggleFavorite === "function" && (
+        <button
+          type="button"
+          aria-label={isFavorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
+          aria-pressed={isFavorite}
+          onClick={onToggleFavorite}
+          className="absolute right-1 top-1 z-20 grid size-11 cursor-pointer place-items-center rounded-full bg-surface-card/90 text-brand-ink transition-colors hover:text-product-favorite focus-visible:outline-2 focus-visible:outline-border-focus sm:right-2 sm:top-2"
+        >
+          <FiHeart aria-hidden="true" size={18} className={isFavorite ? "fill-product-favorite text-product-favorite" : ""} />
+        </button>
+      )}
+
+      {hasImage && primary?.isIllustration && (
+        <span className="pointer-events-none absolute bottom-1 start-1 z-10 rounded bg-surface-card/95 px-1.5 py-0.5 text-[10px] font-medium leading-4 text-text-secondary">تصویر نمونه</span>
+      )}
       {children}
     </div>
   );

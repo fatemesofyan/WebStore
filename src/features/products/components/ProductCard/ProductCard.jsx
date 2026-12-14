@@ -1,7 +1,7 @@
 "use client";
 
 import { ROUTES } from "@/config/routes";
-
+import getProductPricing from "../../utils/getProductPricing";
 import ProductImage from "./ProductImage";
 import ProductInfo from "./ProductInfo";
 import ProductPrice from "./ProductPrice";
@@ -10,65 +10,39 @@ import ProductRating from "./ProductRating";
 
 export default function ProductCard({
   product,
-  pricing,
+  pricing = getProductPricing(product),
   isFavorite = false,
   onToggleFavorite,
+  eager = false,
 }) {
   return (
     <article
-      className="
-        group relative isolate
-        flex h-full w-full flex-col
-        overflow-hidden
-        rounded-2xl
-        border border-border-default
-        bg-surface-card
-        p-2
-        shadow-none
-        transition-[border-color,box-shadow]
-        duration-300
-        hover:border-accent-gold/80
-        hover:shadow-memora-sm
-        focus-within:ring-2
-        focus-within:ring-border-focus
-      "
+      data-product-card={product.slug}
+      className="group relative isolate flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-border-default bg-surface-card p-1.5 sm:p-2 transition-colors duration-300 hover:border-accent-gold/80 focus-within:border-brand-primary focus-within:after:pointer-events-none focus-within:after:absolute focus-within:after:inset-0 focus-within:after:z-30 focus-within:after:rounded-[inherit] focus-within:after:border focus-within:after:border-brand-primary/60 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-border-focus"
     >
       <ProductImage
         product={product}
         isFavorite={isFavorite}
         onToggleFavorite={onToggleFavorite}
+        eager={eager}
       >
         <ProductBadges
           badges={product.badges}
-          discountPercent={pricing.discountPercent}
+          discountRate={pricing.discountRate}
           stock={product.stock}
         />
       </ProductImage>
 
-      <div
-        className="
-          flex flex-1 flex-col
-          items-center
-          gap-2 sm:gap-2.5
-          px-1 sm:px-3
-          pb-3 pt-3 sm:pb-4 sm:pt-4
-        "
-      >
+      <div className="flex flex-1 flex-col items-center gap-0.5 px-1 pb-1 pt-1 sm:px-1.5 sm:pb-1.5 sm:pt-1.5">
         <ProductInfo
           name={product.name}
           brand={product.brand}
           description={product.shortDescription}
           href={ROUTES.PRODUCT_DETAIL(product.slug)}
         />
+        <ProductRating rating={product.rating} reviewCount={product.reviewCount} />
 
-        <div className="flex min-h-5 items-center justify-center">
-          <ProductRating
-            rating={product.rating}
-            reviewCount={product.reviewCount}
-          />
-        </div>
-
-        <div className="mt-auto w-full">
+        <div className="mt-auto w-full pt-1">
           <ProductPrice
             price={pricing.price}
             originalPrice={pricing.originalPrice}

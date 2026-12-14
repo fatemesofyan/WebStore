@@ -32,7 +32,7 @@ export default function Legal() {
         </a>
 
         <a href="#" className={linkClass}>
-           امنیت و داده‌ها
+           شرایط بازگشت کالا
         </a>
        
       </nav>

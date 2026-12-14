@@ -24,14 +24,14 @@ export default function CustomerSupport() {
         </a>
 
         <a href="#" className={linkClass}>
-          آموزش‌ها
+          راهنمای خرید
         </a>
 
         <a href="#" className={linkClass}>
           پشتیبانی
         </a>
           <a href="#" className={linkClass}>
-          تعرفه‌ها و اشتراک‌ها
+          ارسال و بازگشت کالا
         </a>
       </nav>
     </div>

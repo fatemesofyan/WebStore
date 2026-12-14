@@ -1,56 +1,70 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ROUTES } from "@/config/routes";
-import NavIcon from "../NavIcon";
-import SearchBox from "@/components/ui/SearchBox/SearchBox";
+import { mobileTabs } from "../../navigationConfig";
+import MobileBottomNav from "./MobileBottomNav";
 import MobileCategoriesModal from "./MobileCategoriesModal";
+import Link from "next/link";
+import { ROUTES } from "@/config/routes";
+import SearchBox from "@/components/ui/SearchBox/SearchBox";
 
-const categories = [
-  { label: "عطر زنانه", href: "/category/women" },
-  { label: "عطر مردانه", href: "/category/men" },
-  { label: "عطر یونیسکس", href: "/category/unisex" },
-  { label: "برندها", href: "/brands" },
-  { label: "ست هدیه", href: "/category/gift-sets" },
-];
+function MobileTopBar() {
+  return (
+    <div
+      className="border-b border-accent-gold-muted/35 bg-surface-elevated lg:hidden"
+    >
+      <div
+        className="mx-auto w-[calc(100%-32px)] max-w-180 pb-3"
+      >
+        <Link
+          href={ROUTES.HOME}
+          aria-label="ممورا، صفحه اصلی"
+          dir="ltr"
+          className="group flex flex-col items-center gap-2 py-3 mt-4"
+        >
 
-const tabs = [
-  { label: "خانه", icon: "home", href: "/" },
-  { label: "دسته‌بندی", icon: "grid", action: "categories" },
-  { label: "سبد خرید", icon: "bag", href: "/cart" },
-  { label: "حساب من", icon: "user", href: "/account" },
-];
+          <div className="flex items-center gap-4">
 
-export default function MobileNavbar({ cartCount = 0 }) {
+            <span
+              aria-hidden="true"
+              className="h-px w-4 xl:w-8 2xl:w-24 bg-linear-to-r from-transparent to-text-primary/80"
+            />
+
+            <span
+              className="font-serif whitespace-nowrap text-xl xl:text-[32px] leading-none tracking-[0.18em] text-text-primary/98"
+            >
+              MEMORA
+            </span>
+
+            <span
+              aria-hidden="true"
+              className="h-px w-4 xl:w-8 2xl:w-24 bg-linear-to-l from-transparent to-text-primary"
+            />
+
+          </div>
+
+          <div className="flex items-center gap-2">
+
+          </div>
+        </Link>
+
+        <SearchBox
+          action={ROUTES.SEARCH}
+          placeholder="جست‌وجو ..."
+          label="جست‌وجو"
+          required
+          className="mx-auto max-w-130"
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function MobileNavbar({ cartCount = 0, categories = [] }) {
   const pathname = usePathname();
 
   const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const dialogRef = useRef(null);
-
-  // باز و بسته کردن dialog و مدیریت اسکرول صفحه
-  useEffect(() => {
-    const dialog = dialogRef.current;
-
-    if (!dialog) return;
-
-    if (!categoriesOpen) {
-      if (dialog.open) dialog.close();
-      return;
-    }
-
-    if (!dialog.open) dialog.showModal();
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [categoriesOpen]);
-
-  // در ورود به اندازه لپ‌تاپ، پنل بسته می‌شود.
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
 
@@ -66,13 +80,13 @@ export default function MobileNavbar({ cartCount = 0 }) {
     };
   }, []);
 
-  
   function isActive(tab) {
     if (tab.action === "categories") {
       return (
         categoriesOpen ||
         pathname === "/brands" ||
-        pathname.startsWith("/category")
+        pathname === "/category" ||
+        pathname.startsWith("/category/")
       );
     }
 
@@ -88,196 +102,9 @@ export default function MobileNavbar({ cartCount = 0 }) {
 
   return (
     <>
-      {/* هدر بالای موبایل و تبلت */}
-      <div
-        className="
-          border-b border-accent-gold-muted/35
-          bg-surface-elevated lg:hidden
-        "
-      >
-        <div
-          className="
-            mx-auto w-[calc(100%-32px)]
-            max-w-180 pb-3
-          "
-        >
-         <Link
-  href={ROUTES.HOME}
-  aria-label="ممورا، صفحه اصلی"
-  dir="ltr"
-  className="group flex flex-col items-center gap-2 py-3 mt-4"
->
-  {/* MAIN LOGO */}
-
-  <div className="flex items-center gap-4">
-
-    {/* LEFT LINE */}
-     <span
-      aria-hidden="true"
-      className="
-        h-px w-4 xl:w-8 2xl:w-24
-        bg-linear-to-r
-        from-transparent
-        to-text-primary/80
-      "
-    /> 
-
-    <span
-      className="
-      font-serif
-        whitespace-nowrap
-        text-xl xl:text-[32px]
-        leading-none
-        tracking-[0.18em]
-        text-text-primary/98
-      "
-    >
-      MEMORA
-    </span>
-
-    {/* RIGHT LINE */}
-    <span
-      aria-hidden="true"
-      className="
-        h-px w-4 xl:w-8 2xl:w-24
-        bg-linear-to-l
-        from-transparent
-        to-text-primary
-      "
-    /> 
-
-  </div>
-
-  {/* SUBTITLE */}
-
-  <div className="flex items-center gap-2">
-
-  
-
-    {/* <span
-      className="
-        whitespace-nowrap
-        font-[Georgia,serif]
-        text-[4px]
-        tracking-[0.22em]
-        text-text-primary
-      "
-    >
-      THE PERFORMANCE HOUSE
-    </span> */}
-
-  
-
-  </div>
-</Link>
-
-          <SearchBox
-            action="/search"
-            placeholder="جست‌وجو ..."
-            label="جست‌وجو"
-            required
-            className="mx-auto max-w-130"
-          />
-        </div>
-      </div>
-
-      {/* نوار ثابت پایین */}
-      <nav
-        dir="rtl"
-        aria-label="ناوبری موبایل و تبلت"
-        className="
-          fixed inset-x-0 bottom-0 z-40
-          border-t border-accent-gold-muted/35
-          bg-surface-elevated
-          pb-[env(safe-area-inset-bottom)]
-          lg:hidden
-        "
-      >
-        <div className="mx-auto grid h-16 max-w-180 grid-cols-4">
-          {tabs.map((tab) => {
-            const active = isActive(tab);
-
-            const className = `
-              flex min-w-0 flex-col items-center
-              justify-center gap-1 text-[11px]
-              transition-colors
-              focus-visible:outline-2
-              focus-visible:-outline-offset-4
-              focus-visible:outline-border-focus
-              ${
-                active
-                  ? "font-semibold text-brand-ink"
-                  : "text-text-secondary hover:text-brand-ink"
-              }
-            `;
-
-            const content = (
-              <>
-                <span className="relative">
-                  <NavIcon name={tab.icon} className="size-6" />
-
-                  {tab.icon === "bag" && cartCount > 0 && (
-                    <span
-                      className="
-                        absolute -right-2 -top-1
-                        grid min-w-4 place-items-center
-                        rounded-full bg-brand-primary px-1
-                        text-[9px] leading-4 text-text-inverse
-                      "
-                    >
-                      {cartCount > 99
-                        ? "۹۹+"
-                        : cartCount.toLocaleString("fa-IR")}
-                    </span>
-                  )}
-                </span>
-
-                <span>{tab.label}</span>
-              </>
-            );
-
-            if (tab.action === "categories") {
-              return (
-                <button
-                  key={tab.action}
-                  type="button"
-                  aria-haspopup="dialog"
-                  aria-expanded={categoriesOpen}
-                  aria-controls="mobile-categories"
-                  onClick={() => setCategoriesOpen(true)}
-                  className={className}
-                >
-                  {content}
-                </button>
-              );
-            }
-
-            return (
-              <Link
-                key={tab.href}
-                href={tab.href}
-                aria-current={active ? "page" : undefined}
-                aria-label={
-                  tab.icon === "bag"
-                    ? `سبد خرید، ${cartCount} کالا`
-                    : undefined
-                }
-                className={className}
-              >
-                {content}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* پنل دسته‌بندی */}
-<MobileCategoriesModal
-  open={categoriesOpen}
-  onClose={() => setCategoriesOpen(false)}
-  tabs={tabs}
-  cartCount={cartCount}
-/>
+      <MobileTopBar />
+      <MobileBottomNav tabs={mobileTabs} cartCount={cartCount} categoriesOpen={categoriesOpen} isActive={isActive} onOpen={() => setCategoriesOpen(true)} />
+      <MobileCategoriesModal open={categoriesOpen} onClose={() => setCategoriesOpen(false)} tabs={mobileTabs} categories={categories} cartCount={cartCount} />
     </>
   );
 }

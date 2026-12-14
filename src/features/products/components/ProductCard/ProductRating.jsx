@@ -6,11 +6,12 @@ export default function ProductRating({
 }) {
   if (
     !Number.isFinite(rating) ||
-    rating < 0 ||
+    rating <= 0 ||
     rating > 5 ||
+    !Number.isSafeInteger(reviewCount) ||
     reviewCount <= 0
   ) {
-    return null;
+    return <p className="text-xs text-text-secondary">امتیاز ثبت نشده</p>;
   }
 
   return (
@@ -29,7 +30,7 @@ export default function ProductRating({
       />
 
       <span className="font-semibold text-text-primary">
-        {rating.toLocaleString("fa-IR")}
+        {rating.toLocaleString("fa-IR", { maximumFractionDigits: 1 })}
       </span>
 
       <span className="text-xs leading-5 text-text-secondary">

@@ -3,6 +3,15 @@ const images = {
   coco: "/images/products/coco.jpg",
 };
 
+// These illustrations are bundled for the mock catalog only. Replace with actual SKU photos before launch.
+function previewImage(slug, name) {
+  const url = `/images/products/preview/${slug}.webp`;
+  return {
+    image: url,
+    images: [{ id: `${slug}-preview`, url, alt: `تصویر نمونه ${name}`, label: "تصویر نمونه", position: 0, isPrimary: true, isIllustration: true }],
+  };
+}
+
 export const mockProducts = [
   {
     id: 1,
@@ -27,13 +36,6 @@ export const mockProducts = [
         alt: "نمای نزدیک بطری Dior Sauvage Eau de Parfum در دست",
         label: "نمای نزدیک",
         position: 1,
-      },
-      {
-        id: "dior-sauvage-extrait-reference",
-        url: "/images/products/dior3.jpeg",
-        alt: "Dior Sauvage Extrait؛ تصویر مرجع از نسخه‌ای با غلظت متفاوت",
-        label: "نسخه Extrait",
-        position: 2,
       },
     ],
     variants: [
@@ -94,14 +96,6 @@ export const mockProducts = [
         isPrimary: true,
       },
       {
-        id: "coco-mademoiselle-detail",
-        url: "/images/products/coco2.jpeg",
-        alt: "نمای نزدیک بطری Coco Mademoiselle روی سطح روشن",
-        label: "نمای نزدیک",
-        position: 1,
-        rotationDegrees: 180,
-      },
-      {
         id: "coco-mademoiselle-lifestyle",
         url: "/images/products/coco3.jpeg",
         alt: "بطری Coco Mademoiselle در دست و روی پارچه روشن",
@@ -155,8 +149,7 @@ export const mockProducts = [
     brand: "Dior",
     slug: "miss-dior-blooming-bouquet",
     category: "perfume",
-    image: images.dior,
-    images: [],
+    ...previewImage("miss-dior-blooming-bouquet", "miss dior blooming bouquet"),
     shortDescription: "گلی و خنک",
     rating: 4.7,
     reviewCount: 45,
@@ -173,8 +166,7 @@ export const mockProducts = [
     brand: "Chanel",
     slug: "coco-mademoiselle-intense",
     category: "perfume",
-    image: images.coco,
-    images: [],
+    ...previewImage("coco-mademoiselle-intense", "coco mademoiselle intense"),
     shortDescription: "گرم و شرقی",
     rating: 4.9,
     reviewCount: 94,
@@ -191,8 +183,7 @@ export const mockProducts = [
     brand: "Dior",
     slug: "miss-dior-gift-set",
     category: "gift-set",
-    image: images.dior,
-    images: [],
+    ...previewImage("miss-dior-gift-set", "miss dior gift set"),
     shortDescription: "ست هدیه سه‌تکه",
     rating: 4.8,
     reviewCount: 23,
@@ -209,8 +200,7 @@ export const mockProducts = [
     brand: "Chanel",
     slug: "coco-mademoiselle-gift-set",
     category: "gift-set",
-    image: images.coco,
-    images: [],
+    ...previewImage("coco-mademoiselle-gift-set", "coco mademoiselle gift set"),
     shortDescription: "ست هدیه لوکس",
     rating: 4.9,
     reviewCount: 32,
@@ -227,8 +217,7 @@ export const mockProducts = [
     brand: "Dior",
     slug: "miss-dior-sample",
     category: "sample",
-    image: images.dior,
-    images: [],
+    ...previewImage("miss-dior-sample", "miss dior sample"),
     shortDescription: "سمپل اورجینال",
     rating: 4.6,
     reviewCount: 18,
@@ -245,8 +234,7 @@ export const mockProducts = [
     brand: "Chanel",
     slug: "coco-mademoiselle-sample",
     category: "sample",
-    image: images.coco,
-    images: [],
+    ...previewImage("coco-mademoiselle-sample", "coco mademoiselle sample"),
     shortDescription: "سمپل اورجینال",
     rating: null,
     reviewCount: 0,

@@ -37,10 +37,10 @@ export default function CategoriesSection({
   return (
   <section
   aria-labelledby="categories-title"
-  className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8"
+  className="mx-auto w-full max-w-7xl px-4 py-7 sm:px-6 sm:py-12 lg:px-8"
 >
   {/* Section Header */}
-  <div className="mx-auto mb-7 flex max-w-2xl flex-col items-center text-center lg:mb-9">
+  <div className="mx-auto mb-4 sm:mb-7 flex max-w-2xl flex-col items-center text-center lg:mb-9">
 
 
 
@@ -57,7 +57,7 @@ export default function CategoriesSection({
     />
       <h2
         id="categories-title"
-        className="text-2xl font-bold leading-tight text-text-primary sm:text-3xl"
+        className="text-xl font-bold leading-tight text-text-primary sm:text-3xl"
       >
         دسته‌بندی محصولات
       </h2>
@@ -74,7 +74,7 @@ export default function CategoriesSection({
     </div>
 
     {/* Section Subtitle */}
-    <p className="mt-2 text-sm leading-7 text-text-secondary sm:text-base">
+    <p className="mt-1 sm:mt-2 text-sm leading-7 text-text-secondary sm:text-base">
       دنیای ممورا را کشف کنید
     </p>
 
@@ -82,7 +82,7 @@ export default function CategoriesSection({
   </div>
 
   {/* Category Cards */}
-  <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:gap-5">
+  <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-4 lg:gap-5">
     {categories.map((category) => (
       <CategoryCard
         key={category.id}

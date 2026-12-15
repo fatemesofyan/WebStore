@@ -8,8 +8,8 @@ import {
 export default function SocialLinks() {
   const iconClass = `
     flex
-    h-10
-    w-10
+    h-11 sm:h-10
+    w-11 sm:w-10
     items-center
     justify-center
     rounded-xl
@@ -35,7 +35,7 @@ export default function SocialLinks() {
   `;
 
   return (
-    <div className="flex flex-col pb-4">
+    <div className="flex flex-col pb-1 sm:pb-4 max-sm:items-center">
       <h3
         className="
           relative
@@ -56,7 +56,7 @@ export default function SocialLinks() {
         ما در شبکه‌های اجتماعی
       </h3>
 
-      <div className="mt-5 flex flex-row gap-3">
+      <div className="mt-3 sm:mt-5 flex flex-row gap-3">
         <a
           href="#"
           className={iconClass}

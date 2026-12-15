@@ -29,14 +29,14 @@ function ProductRatingSummary({ rating, reviewCount }) {
 
 export default function ProductHeading({ product, content }) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-2 sm:space-y-3">
       <p className="font-serif text-sm font-semibold tracking-[0.16em] text-brand-primary sm:text-base">
         {(product.brand || "MEMORA").toUpperCase()}
       </p>
       <div className="space-y-1.5">
         <h1
           id="product-title"
-          className="text-3xl font-bold leading-snug text-text-primary sm:text-4xl"
+          className="text-2xl font-bold leading-snug text-text-primary sm:text-4xl"
         >
           {content.displayName}
         </h1>
@@ -45,7 +45,7 @@ export default function ProductHeading({ product, content }) {
         </p>
       </div>
       <ProductRatingSummary rating={product.rating} reviewCount={product.reviewCount} />
-      <p className="max-w-2xl text-base leading-8 text-text-secondary">{content.tagline}</p>
+      <p className="max-w-2xl text-sm sm:text-base leading-7 sm:leading-8 text-text-secondary">{content.tagline}</p>
     </div>
   );
 }

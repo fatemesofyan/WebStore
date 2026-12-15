@@ -32,7 +32,7 @@ function BenefitItem({ title, description, icon: Icon }) {
     <article
       className="
         flex flex-col items-center justify-center
-        gap-2 px-2 py-3 text-center
+        gap-1.5 px-2 py-2 sm:gap-2 text-center
         lg:flex-row lg:gap-4 lg:px-4 lg:text-start
 
         sm:min-h-24 sm:py-2 lg:min-h-20
@@ -43,7 +43,7 @@ function BenefitItem({ title, description, icon: Icon }) {
       {/* Benefit Icon */}
       <span
         className="
-          grid size-11 shrink-0 place-items-center
+          grid size-10 shrink-0 place-items-center
           rounded-full
           border border-border-default
           bg-surface-card
@@ -99,7 +99,7 @@ export default function PurchaseBenefits() {
           className="
             relative z-10
             mx-auto grid max-w-7xl grid-cols-2 items-stretch
-            gap-y-3
+            gap-y-2
 
             sm:grid-cols-4 sm:gap-y-0
           "

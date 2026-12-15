@@ -23,10 +23,10 @@ export default function ProductPrice({
 
       <div className="flex flex-wrap items-baseline justify-center gap-x-1 gap-y-0.5">
         {priceFrom && <span className="text-xs text-text-secondary">از</span>}
-        <span className={`text-sm font-bold tabular-nums sm:text-base lg:text-lg ${hasDiscount ? "text-product-promotion" : "text-text-primary"}`}>
+        <span className={`text-[15px] font-bold tabular-nums sm:text-base lg:text-lg ${hasDiscount ? "text-product-promotion" : "text-text-primary"}`}>
           {formatPrice(price)}
         </span>
-        <span className="text-[11px] font-medium text-text-secondary sm:text-xs">تومان</span>
+        <span className="text-xs font-medium text-text-secondary sm:text-xs">تومان</span>
       </div>
     </div>
   );

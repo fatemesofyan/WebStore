@@ -23,7 +23,7 @@ export default function PerfumeFinderBanner() {
         {/* Background image */}
         <div
           className="
-            relative h-[clamp(9rem,46vw,14rem)] w-full
+            relative h-[clamp(7rem,37vw,10rem)] sm:h-[clamp(9rem,46vw,14rem)] w-full
             [mask-image:var(--gradient-finder-mask)]
 
             lg:absolute lg:inset-0 lg:-z-10 lg:h-full
@@ -43,7 +43,7 @@ export default function PerfumeFinderBanner() {
         <div
           className="
             relative z-10 -mt-2 flex w-full flex-col items-center
-            gap-2.5 px-5 pb-6 text-center
+            gap-2 px-4 pb-5 sm:gap-2.5 sm:px-5 sm:pb-6 text-center
 
             lg:mt-0 lg:w-[46%] lg:justify-center
             lg:gap-4 lg:px-2 lg:py-6
@@ -80,7 +80,7 @@ export default function PerfumeFinderBanner() {
           <h2
             id="perfume-finder-title"
             className="
-              text-balance text-2xl font-bold leading-relaxed
+              text-balance text-xl font-bold leading-relaxed
               text-text-inverse
               sm:text-3xl
             "
@@ -91,7 +91,7 @@ export default function PerfumeFinderBanner() {
           {/* Description */}
           <p
             className="
-              max-w-sm text-pretty text-sm font-medium leading-7
+              max-w-sm text-pretty text-sm font-medium leading-6 sm:leading-7
               text-text-inverse
               lg:max-w-none lg:leading-8 xl:text-base
             "

@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function TrustBadges() {
   const badgeClass = `
     flex
-    size-20
+    size-16
     sm:size-24
     items-center
     justify-center
@@ -30,13 +30,13 @@ export default function TrustBadges() {
       items-center
       justify-center
       gap-3
-      pt-14
-      pb-8
+      pt-7 sm:pt-14
+      pb-4 sm:pb-8
       sm:mx-8 sm:gap-4
       lg:mx-20
 
       before:absolute
-      before:top-5
+      before:top-2 sm:before:top-5
       before:left-0
       before:right-0
       before:border-t

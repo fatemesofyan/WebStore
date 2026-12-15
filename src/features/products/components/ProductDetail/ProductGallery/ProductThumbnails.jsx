@@ -5,7 +5,7 @@ export default function ProductThumbnails({ images, selectedImageId, onSelect, f
     <div
       role="group"
       aria-label="انتخاب تصویر محصول"
-      className="mt-3 flex gap-2 overflow-x-auto px-1 pb-1"
+      className="mt-2 sm:mt-3 flex gap-2 overflow-x-auto px-1 pb-1"
     >
       {images.map((image, index) => {
         const isSelected = image.id === selectedImageId;
@@ -17,7 +17,7 @@ export default function ProductThumbnails({ images, selectedImageId, onSelect, f
             aria-label={`نمایش تصویر ${index + 1}: ${image.label || image.alt}`}
             aria-pressed={isSelected}
             onClick={() => onSelect(image.id)}
-            className={`relative size-[68px] shrink-0 overflow-hidden rounded-xl bg-surface-card transition-colors sm:size-20 ${isSelected
+            className={`relative size-[60px] shrink-0 overflow-hidden rounded-xl bg-surface-card transition-colors sm:size-20 ${isSelected
                 ? "border border-brand-primary after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:border after:border-brand-primary/60"
                 : "border border-border-default hover:border-brand-primary"
               } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus`}

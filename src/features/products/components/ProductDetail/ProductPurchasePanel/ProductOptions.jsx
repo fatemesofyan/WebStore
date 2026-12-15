@@ -8,9 +8,9 @@ function ProductVolumeOptions({ options, selectedKey, onSelect, disabled }) {
   }
 
   return (
-    <fieldset className="space-y-3" disabled={disabled}>
+    <fieldset className="space-y-2 sm:space-y-3" disabled={disabled}>
       <legend className="text-sm font-semibold text-text-primary">انتخاب حجم</legend>
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+      <div className="grid grid-cols-2 min-[360px]:grid-cols-3 gap-2 sm:gap-3">
         {options.map((option) => {
           const selected = option.key === selectedKey;
 
@@ -21,12 +21,12 @@ function ProductVolumeOptions({ options, selectedKey, onSelect, disabled }) {
               variant={selected ? "outline" : "subtle"}
               aria-pressed={selected}
               onClick={() => onSelect(option.key)}
-              className={`min-h-14! flex-col gap-1 rounded-lg! px-2! py-2 text-sm sm:text-base ${selected ? "bg-surface-card font-bold inset-ring-1 inset-ring-brand-primary/60" : "font-medium"
+              className={`min-h-14! flex-col gap-1 rounded-lg! px-2! py-2 text-xs! sm:text-base! ${selected ? "bg-surface-card font-bold inset-ring-1 inset-ring-brand-primary/60" : "font-medium"
                 }`}
             >
               <span>{option.label}</span>
-              {option.price == null && <span className="text-sm leading-5 text-text-secondary">قیمت نامشخص</span>}
-              {option.price != null && option.stock === 0 && <span className="text-sm leading-5 text-text-secondary">ناموجود</span>}
+              {option.price == null && <span className="text-xs leading-5 text-text-secondary sm:text-sm">قیمت نامشخص</span>}
+              {option.price != null && option.stock === 0 && <span className="text-xs leading-5 text-text-secondary sm:text-sm">ناموجود</span>}
             </Button>
           );
         })}
@@ -66,11 +66,11 @@ function ProductQuantityControl({ quantity, stock, onDecrease, onIncrease, disab
           aria-label="کاهش تعداد"
           disabled={!canChange || quantity <= 1}
           onClick={onDecrease}
-          className="size-10 shrink-0 min-h-10! rounded-none! border-0! px-0!"
+          className="size-11 sm:size-10 shrink-0 min-h-11! sm:min-h-10! rounded-none! border-0! px-0!"
         >
           <FiMinus aria-hidden="true" size={15} className="shrink-0" />
         </Button>
-        <output aria-live="polite" className="grid h-10 min-w-12 place-items-center border-x border-border-subtle text-sm font-semibold tabular-nums text-text-primary">
+        <output aria-live="polite" className="grid h-11 sm:h-10 min-w-10 sm:min-w-12 place-items-center border-x border-border-subtle text-sm font-semibold tabular-nums text-text-primary">
           {quantity.toLocaleString("fa-IR")}
         </output>
         <Button
@@ -79,7 +79,7 @@ function ProductQuantityControl({ quantity, stock, onDecrease, onIncrease, disab
           aria-label="افزایش تعداد"
           disabled={!canChange || quantity >= stock}
           onClick={onIncrease}
-          className="size-10 shrink-0 min-h-10! rounded-none! border-0! px-0!"
+          className="size-11 sm:size-10 shrink-0 min-h-11! sm:min-h-10! rounded-none! border-0! px-0!"
         >
           <FiPlus aria-hidden="true" size={15} className="shrink-0" />
         </Button>

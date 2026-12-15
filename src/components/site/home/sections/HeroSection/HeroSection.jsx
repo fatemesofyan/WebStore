@@ -15,24 +15,26 @@ export default function HeroSection() {
     <section
       dir="rtl"
       aria-labelledby="hero-title"
-      className="relative isolate w-full overflow-hidden bg-surface-hero min-h-[clamp(27.5rem,55svh,30rem)] md:min-h-[clamp(35rem,82svh,50rem)]"
+      className="relative isolate w-full overflow-hidden bg-brand-primary-soft sm:bg-surface-hero sm:min-h-[clamp(27.5rem,55svh,30rem)] md:min-h-[clamp(35rem,82svh,50rem)]"
     >
-      <Image
-        src="/images/Hero.png"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[65%_center] sm:object-[60%_center] md:object-center"
-      />
+      <div className="relative h-[clamp(10rem,52vw,14rem)] w-full sm:absolute sm:inset-0 sm:h-auto">
+        <Image
+          src="/images/Hero.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[left_65%] sm:object-[60%_center] md:object-center"
+        />
+      </div>
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-linear-to-l from-surface-hero/90 via-surface-hero/45 to-transparent sm:from-surface-hero/75 sm:via-surface-hero/30 md:from-surface-hero/50 md:via-transparent lg:bg-none"
+        className="pointer-events-none absolute inset-0 z-0 hidden sm:block bg-linear-to-l from-surface-hero/90 via-surface-hero/45 to-transparent sm:from-surface-hero/75 sm:via-surface-hero/30 md:from-surface-hero/50 md:via-transparent lg:bg-none"
       />
 
       <div
-        className="relative z-10 mx-auto flex min-h-[clamp(27.5rem,55svh,30rem)] md:min-h-[clamp(35rem,82svh,50rem)] w-full max-w-[1800px] items-center px-5 pt-24 pb-12 sm:px-8 md:px-12 lg:px-16 lg:pt-28 lg:pb-16 xl:px-20 2xl:px-24"
+        className="relative z-10 mx-auto flex sm:min-h-[clamp(27.5rem,55svh,30rem)] md:min-h-[clamp(35rem,82svh,50rem)] w-full max-w-[1800px] items-center px-4 pt-5 pb-6 sm:px-8 sm:pt-24 sm:pb-12 md:px-12 lg:px-16 lg:pt-28 lg:pb-16 xl:px-20 2xl:px-24"
       >
         <div
           className="flex w-full max-w-160 flex-col items-center text-center lg:w-[45%] lg:-translate-y-5"
@@ -40,7 +42,7 @@ export default function HeroSection() {
 
           <h1
             id="hero-title"
-            className="w-full text-[clamp(2.25rem,8vw,3rem)] md:text-[clamp(3rem,4.5vw,5.5rem)] font-semibold leading-tight tracking-normal text-text-primary"
+            className="w-full text-[clamp(1.75rem,7.5vw,2.25rem)] sm:text-[clamp(2.25rem,8vw,3rem)] md:text-[clamp(3rem,4.5vw,5.5rem)] font-semibold leading-tight tracking-normal text-text-primary"
           >
 
             <span
@@ -64,7 +66,7 @@ export default function HeroSection() {
             className={`
               ${styles.description}
 
-              mt-6 lg:mt-7
+              mt-3 sm:mt-6 lg:mt-7
 
               flex w-full items-center
               justify-center
@@ -95,11 +97,11 @@ export default function HeroSection() {
             />
           </p>
 
-          <div className={`${styles.actions} mt-7 lg:mt-8 2xl:mt-10 flex w-full justify-center`}>
-            <div className="grid w-full max-w-72 grid-cols-1 gap-3 sm:max-w-110 sm:grid-cols-2">
+          <div className={`${styles.actions} mt-4 sm:mt-7 lg:mt-8 2xl:mt-10 flex w-full justify-center`}>
+            <div className="grid w-full max-w-72 grid-cols-1 gap-2 sm:gap-3 sm:max-w-110 sm:grid-cols-2">
               {actions.map(({ variant, label, Icon }) => (
                 <Button key={variant} as={Link} variant={variant} href={ROUTES.PRODUCTS}
-                  className="h-12 w-full gap-2.5 px-4 text-sm leading-none sm:h-14 sm:w-auto sm:flex-1 sm:gap-3 sm:px-5 sm:text-base">
+                  className="h-11 w-full gap-2.5 px-4 text-sm leading-none sm:h-14 sm:w-auto sm:flex-1 sm:gap-3 sm:px-5 sm:text-base">
                   <Icon size={20} aria-hidden="true" className="shrink-0" />
                   <span className="whitespace-nowrap">{label}</span>
                   <FiChevronLeft size={18} aria-hidden="true" className="shrink-0" />

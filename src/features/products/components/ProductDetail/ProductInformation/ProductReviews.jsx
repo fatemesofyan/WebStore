@@ -21,10 +21,10 @@ export default function ProductReviews({ rating, reviewCount, reviews = [], rati
 
   return (
     <section id="reviews" dir="rtl" aria-labelledby="reviews-title"
-      className="scroll-mt-[calc(var(--product-header-height)+var(--product-nav-height)+12px)] rounded-2xl border border-border-default bg-surface-card p-4 sm:p-6">
+      className="scroll-mt-[calc(var(--product-header-height)+var(--product-nav-height)+12px)] rounded-2xl border border-border-default bg-surface-card p-3 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="reviews-title" className="text-xl font-bold text-text-primary sm:text-2xl">نظرات مشتریان</h2>
+          <h2 id="reviews-title" className="text-lg font-bold text-text-primary sm:text-2xl">نظرات مشتریان</h2>
           <p className="mt-1 text-base text-text-secondary">تجربه خریداران این محصول</p>
         </div>
         {typeof onWriteReview === "function" && <Button variant="outline" onClick={onWriteReview}>ثبت نظر</Button>}

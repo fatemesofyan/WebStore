@@ -20,7 +20,7 @@ export default function ProductImage({
     !source.includes("\\") && source !== failedSource;
 
   return (
-    <div data-product-media="true" className="relative h-[clamp(108px,30vw,150px)] sm:h-[145px] lg:h-[150px] overflow-hidden rounded-lg bg-surface-card">
+    <div data-product-media="true" className="relative h-[clamp(120px,34vw,160px)] sm:h-[145px] lg:h-[150px] overflow-hidden rounded-lg bg-surface-card">
       {hasImage ? (
         <Image
           src={source}

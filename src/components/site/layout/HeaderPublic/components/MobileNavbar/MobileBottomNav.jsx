@@ -37,7 +37,7 @@ export function ModalBottomNav({ tabs, cartCount, onClose }) {
                 type="button"
                 aria-label="بستن دسته‌بندی"
                 onClick={onClose}
-                className="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-brand-ink"
+                className="flex flex-col items-center justify-center gap-1 text-xs font-semibold text-brand-ink"
               >
                 <NavIcon
                   name={tab.icon}
@@ -54,7 +54,7 @@ export function ModalBottomNav({ tabs, cartCount, onClose }) {
               key={tab.href}
               href={tab.href}
               onClick={onClose}
-              className="flex flex-col items-center justify-center gap-1 text-[11px] text-text-secondary"
+              className="flex flex-col items-center justify-center gap-1 text-xs text-text-secondary"
             >
               <MobileNavItemContent tab={tab} cartCount={cartCount} />
             </Link>
@@ -70,7 +70,7 @@ export default function MobileBottomNav({ tabs, cartCount, categoriesOpen, isAct
     <nav
       dir="rtl"
       aria-label="ناوبری موبایل و تبلت"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-accent-gold-muted/35 bg-surface-elevated pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-accent-gold-muted/35 bg-surface-elevated shadow-memora-sm pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <div className="mx-auto grid h-16 max-w-180 grid-cols-4">
         {tabs.map((tab) => {
@@ -78,13 +78,13 @@ export default function MobileBottomNav({ tabs, cartCount, categoriesOpen, isAct
 
           const className = `
             flex min-w-0 flex-col items-center
-            justify-center gap-1 text-[11px]
+            justify-center gap-1 text-xs
             transition-colors
             focus-visible:outline-2
             focus-visible:-outline-offset-4
             focus-visible:outline-border-focus
             ${active
-              ? "font-semibold text-brand-ink"
+              ? "font-semibold text-brand-ink bg-brand-primary-soft/65"
               : "text-text-secondary hover:text-brand-ink"
             }
           `;

@@ -3,10 +3,10 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
 const informationTabs = [
-  { id: "description", label: "توضیحات محصول" },
-  { id: "fragrance-notes", label: "شخصیت رایحه" },
-  { id: "specifications", label: "مشخصات عطر" },
-  { id: "reviews", label: "نظرات مشتریان" },
+  { id: "description", label: "توضیحات محصول", shortLabel: "توضیحات" },
+  { id: "fragrance-notes", label: "شخصیت رایحه", shortLabel: "رایحه" },
+  { id: "specifications", label: "مشخصات عطر", shortLabel: "مشخصات" },
+  { id: "reviews", label: "نظرات مشتریان", shortLabel: "نظرات" },
 ];
 
 function subscribe(listener) {
@@ -47,7 +47,7 @@ export default function ProductInformationNavigation() {
       aria-label="بخش‌های اطلاعات محصول"
       className="sticky top-[var(--product-header-height)] z-30 mb-4 w-full border-b border-border-default bg-surface-card"
     >
-      <ul className="mx-auto flex w-full max-w-[1280px] gap-3 overflow-x-auto whitespace-nowrap px-4 sm:grid sm:grid-cols-4 sm:gap-4 sm:px-6 lg:px-8">
+      <ul className="mx-auto grid w-full max-w-[1280px] grid-cols-4 gap-0 px-1 sm:gap-4 sm:px-6 lg:px-8">
         {informationTabs.map((tab) => {
           const isActive = activeTab === tab.id;
 
@@ -55,13 +55,15 @@ export default function ProductInformationNavigation() {
             <li key={tab.id}>
               <a
                 href={`#${tab.id}`}
+                aria-label={tab.label}
                 aria-current={isActive ? "location" : undefined}
-                className={`inline-flex min-h-16 w-full items-center justify-center border-b-2 px-3 text-sm font-semibold transition-colors sm:min-h-[72px] sm:text-base ${isActive
+                className={`inline-flex min-h-16 w-full items-center justify-center border-b-2 px-1 text-xs sm:px-3 font-semibold transition-colors sm:min-h-[72px] sm:text-base ${isActive
                     ? "border-brand-primary text-brand-primary"
                     : "border-transparent text-text-secondary hover:border-border-strong hover:text-text-primary"
                   }`}
               >
-                {tab.label}
+                <span className="sm:hidden">{tab.shortLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
               </a>
             </li>
           );

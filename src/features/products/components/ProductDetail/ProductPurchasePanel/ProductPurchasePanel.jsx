@@ -22,7 +22,7 @@ function ProductPrice({ variant, quantity }) {
   const format = (amount) => amount.toLocaleString("fa-IR");
 
   return (
-    <div aria-live="polite" className="space-y-3 rounded-2xl border border-border-default bg-surface-card p-4 sm:p-5">
+    <div aria-live="polite" className="space-y-3 rounded-2xl border border-border-default bg-surface-card p-3 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-medium text-text-secondary">قیمت هر عدد · {variant.label}</span>
         {hasDiscount && (
@@ -84,7 +84,7 @@ export default function ProductPurchasePanel({ product, content, onAddToCart }) 
   const purchase = useProductPurchase({ product, onAddToCart });
   const { selectedVariant, isSubmitting } = purchase;
   return (
-    <section dir="rtl" aria-labelledby="product-title" className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-24 lg:gap-5">
+    <section dir="rtl" aria-labelledby="product-title" className="flex min-w-0 flex-col gap-3 sm:gap-4 lg:sticky lg:top-24 lg:gap-5">
       <ProductHeading product={product} content={content} />
       <ProductPrice variant={selectedVariant} quantity={purchase.quantity} />
       <ProductOptions

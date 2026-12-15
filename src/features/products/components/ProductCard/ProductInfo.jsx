@@ -52,7 +52,7 @@ export default function ProductInfo({
         dir="auto"
         className="
           line-clamp-2
-          text-xs sm:text-sm
+          text-[13px] sm:text-sm
           font-semibold
           leading-5
           text-text-primary
@@ -77,7 +77,7 @@ export default function ProductInfo({
       {description && (
         <p
           className="
-            line-clamp-1
+            line-clamp-2 sm:line-clamp-1
             text-xs leading-5 sm:text-sm
             text-text-secondary
           "

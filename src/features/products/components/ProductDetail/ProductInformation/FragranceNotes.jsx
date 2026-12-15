@@ -19,10 +19,10 @@ function AccordList({ accords, isDemo }) {
               ? "شدت‌ها آزمایشی‌اند و بیانگر اندازه‌گیری واقعی نیستند."
               : "هرچه نوار بلندتر باشد، آن ویژگی بویایی برجسته‌تر است."}
           </p>
-          <ul className="space-y-4 lg:space-y-6" aria-label={isDemo ? "شدت آزمایشی آکوردها" : "شدت نسبی آکوردهای بویایی"}>
+          <ul className="space-y-3 sm:space-y-4 lg:space-y-6" aria-label={isDemo ? "شدت آزمایشی آکوردها" : "شدت نسبی آکوردهای بویایی"}>
             {measured.map(({ id, name, intensity }) => (
-              <li key={id} className="grid grid-cols-[minmax(5.5rem,0.9fr)_minmax(0,2fr)] items-center gap-3 sm:gap-4">
-                <span className="break-words text-base font-medium text-text-primary">{name}</span>
+              <li key={id} className="grid grid-cols-[minmax(4.5rem,0.9fr)_minmax(0,2fr)] items-center gap-3 sm:grid-cols-[minmax(5.5rem,0.9fr)_minmax(0,2fr)] sm:gap-4">
+                <span className="break-words text-sm sm:text-base font-medium text-text-primary">{name}</span>
                 <div
                   role="meter"
                   aria-label={`${name}${isDemo ? " (آزمایشی)" : ""}`}
@@ -54,15 +54,15 @@ function AccordList({ accords, isDemo }) {
 
 function NoteRow({ note }) {
   return (
-    <article className="grid min-w-0 gap-3 py-3 first:pt-1 last:pb-0 sm:grid-cols-[minmax(8rem,0.85fr)_minmax(0,1.15fr)] sm:items-center sm:gap-4">
+    <article className="grid min-w-0 gap-2 py-2.5 sm:gap-3 sm:py-3 first:pt-1 last:pb-0 min-[375px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:grid-cols-[minmax(8rem,0.85fr)_minmax(0,1.15fr)] sm:items-center sm:gap-4">
       <div>
         <h4 className="text-base font-semibold text-brand-primary-hover">{note.title}</h4>
         {note.description && <p className="mt-1 text-sm leading-7 text-text-secondary">{note.description}</p>}
       </div>
       {note.ingredients.length > 0 && (
-        <ul className="flex flex-wrap items-start gap-x-3 gap-y-3">
+        <ul className="flex flex-wrap items-start gap-x-2 gap-y-2 sm:gap-x-3 sm:gap-y-3">
           {note.ingredients.map(({ id, name, imageUrl }) => (
-            <li key={id} className={imageUrl ? "flex w-[76px] min-w-0 flex-col items-center gap-1.5 text-center sm:w-[88px]" : "min-w-0 self-center rounded-full border border-border-subtle px-3 py-1.5 text-center"}>
+            <li key={id} className={imageUrl ? "flex w-[64px] min-w-0 flex-col items-center gap-1.5 text-center sm:w-[88px]" : "min-w-0 self-center rounded-full border border-border-subtle px-3 py-1.5 text-center"}>
               {imageUrl ? (
                 <Image
                   src={imageUrl}
@@ -70,7 +70,7 @@ function NoteRow({ note }) {
                   loading="eager"
                   width={80}
                   height={80}
-                  className="size-[76px] rounded-lg border border-border-subtle bg-surface-card object-contain sm:size-[80px]"
+                  className="size-[64px] rounded-lg border border-border-subtle bg-surface-card object-contain sm:size-[80px]"
                 />
               ) : null}
               <span className="w-full break-words text-sm font-medium leading-6 text-text-primary">{name}</span>
@@ -90,11 +90,11 @@ export default function FragranceNotes({ content }) {
       id="fragrance-notes"
       dir="rtl"
       aria-labelledby="fragrance-notes-title"
-      className="scroll-mt-[calc(var(--product-header-height)+var(--product-nav-height)+12px)] rounded-2xl border border-border-default bg-surface-card p-4 sm:p-6"
+      className="scroll-mt-[calc(var(--product-header-height)+var(--product-nav-height)+12px)] rounded-2xl border border-border-default bg-surface-card p-3 sm:p-6"
     >
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
         <div className="min-w-0">
-          <h2 id="fragrance-notes-title" className="text-xl font-bold text-text-primary sm:text-2xl">شخصیت رایحه</h2>
+          <h2 id="fragrance-notes-title" className="text-lg font-bold text-text-primary sm:text-2xl">شخصیت رایحه</h2>
           {content.tagline && <p className="mt-2 text-sm leading-7 text-text-secondary">{content.tagline}</p>}
           {content.fragranceReference && <p className="mt-2 text-sm leading-7 text-text-secondary">نمایه آزمایشی رایحه مرجع: {content.fragranceReference}؛ تطابق با بسته یا سمپل واقعی هنوز تأیید نشده است.</p>}
         </div>
@@ -106,7 +106,7 @@ export default function FragranceNotes({ content }) {
         )}
       </header>
 
-      <div className="mt-5 grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
+      <div className="mt-4 sm:mt-5 grid items-stretch gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
         <div className="min-w-0 bg-surface-card">
           <h3 className="mb-3 text-lg font-bold text-text-primary">نت‌های رایحه</h3>
           {notes.length > 0 ? (

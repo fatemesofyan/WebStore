@@ -15,13 +15,13 @@ function MobileTopBar() {
       className="border-b border-accent-gold-muted/35 bg-surface-elevated lg:hidden"
     >
       <div
-        className="mx-auto w-[calc(100%-32px)] max-w-180 pb-3"
+        className="mx-auto w-[calc(100%-32px)] max-w-180 pb-2"
       >
         <Link
           href={ROUTES.HOME}
           aria-label="ممورا، صفحه اصلی"
           dir="ltr"
-          className="group flex flex-col items-center gap-2 py-3 mt-4"
+          className="group flex flex-col items-center gap-2 py-2.5"
         >
 
           <div className="flex items-center gap-4">
@@ -44,9 +44,6 @@ function MobileTopBar() {
 
           </div>
 
-          <div className="flex items-center gap-2">
-
-          </div>
         </Link>
 
         <SearchBox
@@ -55,6 +52,7 @@ function MobileTopBar() {
           label="جست‌وجو"
           required
           className="mx-auto max-w-130"
+          inputClassName="placeholder:text-text-secondary!"
         />
       </div>
     </div>
@@ -85,6 +83,8 @@ export default function MobileNavbar({ cartCount = 0, categories = [] }) {
       return (
         categoriesOpen ||
         pathname === "/brands" ||
+        pathname === ROUTES.PRODUCTS ||
+        pathname.startsWith(`${ROUTES.PRODUCTS}/`) ||
         pathname === "/category" ||
         pathname.startsWith("/category/")
       );

@@ -17,7 +17,7 @@ export default function FooterPublic() {
         border-t
         border-border-subtle
         bg-surface-footer
-        pt-12
+        pt-7 sm:pt-12
       "
     >
       {/* TOP LIGHT */}
@@ -45,9 +45,9 @@ export default function FooterPublic() {
             max-w-360
             grid-cols-1
             items-start
-            gap-y-10
+            gap-y-5 sm:gap-y-10
             px-5
-            pb-10
+            pb-5 sm:pb-10
 
             sm:px-8
             lg:px-8
@@ -80,7 +80,7 @@ export default function FooterPublic() {
               w-full
               min-w-0
               flex-col
-              gap-6
+              gap-3 sm:gap-6
 
               xl:order-3
             "
@@ -100,7 +100,7 @@ export default function FooterPublic() {
               grid-cols-1
               items-start
               gap-x-6
-              gap-y-8
+              gap-y-0 sm:gap-y-8
 
               sm:grid-cols-2
 

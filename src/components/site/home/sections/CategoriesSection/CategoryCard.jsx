@@ -35,7 +35,7 @@ export default function CategoryCard({
 
       {/* Card Content */}
       <div className={styles.content}>
-        <h3 className="text-sm font-bold leading-6 text-text-inverse sm:text-base lg:text-lg">
+        <h3 className="text-sm font-bold leading-5 sm:leading-6 text-text-inverse sm:text-base lg:text-lg">
           {title}
         </h3>
 
@@ -58,11 +58,13 @@ export default function CategoryCard({
           </div>
         )}
 
+        <FiArrowLeft size={17} aria-hidden="true" className="mt-1 text-text-inverse sm:hidden" />
+
         {/* Category Button */}
         <Button
           as="span"
           variant="category"
-          className="mt-3 min-h-11 px-3! text-sm! sm:mt-4 sm:px-5!"
+          className="max-sm:hidden mt-3 min-h-11 px-3! text-sm! sm:mt-4 sm:px-5!"
         >
           {buttonText}
           <FiArrowLeft

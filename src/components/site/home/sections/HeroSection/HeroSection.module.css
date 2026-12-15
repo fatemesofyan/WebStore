@@ -63,6 +63,14 @@
   }
 }
 
+/* Shorter entrance on narrow screens; keep the desktop animation. */
+@media (max-width: 639px) {
+  .titleFirst, .titleSecond, .description, .actions {
+    animation-duration: 450ms;
+    animation-delay: 0ms;
+  }
+}
+
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {

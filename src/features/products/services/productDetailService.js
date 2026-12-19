@@ -24,7 +24,7 @@ export function getProductDetailStaticParams() {
 
 export function getRelatedProductsForProduct(currentProduct, limit = 4) {
   const candidates = mockProducts
-    .filter((product) => String(product.id) !== String(currentProduct.id))
+    .filter((product) => !product.isPreviewOnly && String(product.id) !== String(currentProduct.id))
     .map((product) => {
       const images = normalizeImages(product);
       const primary = images.find((image) => image.isPrimary) ?? images[0];

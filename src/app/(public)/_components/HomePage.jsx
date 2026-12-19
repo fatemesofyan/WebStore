@@ -10,7 +10,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <CategoriesSection />
-      <ProductSection showCatalogLink limit={4} />
+      <ProductSection layout="carousel" headingAs="h1" showCatalogLink limit={16} />
       <PerfumeFinderBanner />
       <PurchaseBenefits />
       <GiftSection />

@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 const base = process.env.MEMORA_BASE_URL || 'http://localhost:3000';
 const widths = [1440, 1311, 1024, 768, 390, 320];
 
-test('home has four cards, a right-aligned title and a catalog link on the left', { timeout: 120_000 }, async () => {
+test('home has sixteen cards, a right-aligned title and a catalog link on the left', { timeout: 120_000 }, async () => {
   const browser = await chromium.launch();
   try {
     for (const width of widths) {
@@ -19,7 +19,7 @@ test('home has four cards, a right-aligned title and a catalog link on the left'
         const heading = section.getByRole('heading', { name: 'محصولات ممورا' });
         const catalog = section.getByRole('link', { name: 'مشاهده همه محصولات' });
         await cards.first().waitFor();
-        assert.equal(await cards.count(), 4);
+        assert.equal(await cards.count(), 16);
         assert.equal(await catalog.count(), 1);
         assert.equal(await catalog.locator('svg[aria-hidden="true"]').count(), 1);
         const [h, b, first] = await Promise.all([heading.boundingBox(), catalog.boundingBox(), cards.first().boundingBox()]);
@@ -29,7 +29,7 @@ test('home has four cards, a right-aligned title and a catalog link on the left'
         await catalog.click();
         await page.waitForURL(url => url.pathname === '/products');
         await page.locator('[data-product-card]').first().waitFor();
-        assert.equal(await page.locator('[data-product-card]').count(), 8);
+        assert.equal(await page.locator('[data-product-card]').count(), 16);
       } finally { await page.close(); }
     }
   } finally { await browser.close(); }

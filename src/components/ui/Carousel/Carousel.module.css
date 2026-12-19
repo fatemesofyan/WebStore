@@ -1,0 +1,42 @@
+/* Shared controls only. Feature modules can override the --carousel-* inputs. */
+.carousel {
+  --swiper-theme-color: var(--carousel-accent, var(--brand-primary));
+  --swiper-navigation-size: var(--carousel-navigation-size, 16px);
+  --swiper-navigation-color: var(--carousel-navigation-color, var(--swiper-theme-color));
+  --swiper-pagination-color: var(--carousel-pagination-color, var(--swiper-theme-color));
+  --swiper-pagination-bullet-inactive-color: var(--carousel-pagination-inactive-color, var(--swiper-theme-color));
+  --swiper-pagination-bullet-inactive-opacity: var(--carousel-pagination-inactive-opacity, 0.3);
+  --swiper-scrollbar-bg-color: var(--carousel-scrollbar-bg, var(--border-default));
+  --swiper-scrollbar-drag-bg-color: var(--carousel-scrollbar-drag-bg, var(--swiper-theme-color));
+  min-width: 0;
+  width: 100%;
+}
+
+.carousel :global(.swiper-button-prev),
+.carousel :global(.swiper-button-next) {
+  width: var(--carousel-control-size, 44px);
+  height: var(--carousel-control-size, 44px);
+  margin-top: 0;
+  border: 1px solid var(--carousel-control-border, var(--border-default));
+  border-radius: var(--carousel-control-radius, 50%);
+  background: var(--carousel-control-bg, var(--surface-card));
+  box-shadow: var(--carousel-control-shadow, var(--effect-shadow-sm));
+}
+
+.carousel :global(.swiper-button-prev:focus-visible),
+.carousel :global(.swiper-button-next:focus-visible),
+.carousel :global(.swiper-pagination-bullet:focus-visible),
+.carousel :global(.swiper-scrollbar:focus-visible) {
+  outline: 2px solid var(--carousel-focus-color, var(--border-focus));
+  outline-offset: 2px;
+}
+
+.carousel :global(.swiper-button-disabled) {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel :global(.swiper-wrapper) {
+    transition-duration: 0ms !important;
+  }
+}

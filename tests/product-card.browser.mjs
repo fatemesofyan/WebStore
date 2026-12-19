@@ -42,7 +42,7 @@ test('catalog cards fit the viewport and all links open the correct product', { 
         for (const product of mockProducts) {
           const detail = await getProductDetailBySlug(product.slug);
           const card = page.locator(`[data-product-card="${product.slug}"]`);
-          assert.ok(product.images.length > 0, `${product.slug}: missing image`);
+          if (!product.isPreviewOnly) assert.ok(product.images.length > 0, `${product.slug}: missing image`);
           if (product.images.length) {
             const image = card.locator('[data-product-media] img');
             await image.scrollIntoViewIfNeeded();

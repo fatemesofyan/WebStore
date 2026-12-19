@@ -6,10 +6,10 @@ import { getProductDetailBySlug, getProductDetailStaticParams } from '../src/fea
 import { ROUTES } from '../src/config/routes.js';
 import getProductPricing from '../src/features/products/utils/getProductPricing.js';
 
-test('all eight cards resolve to their own detail model and exact image gallery', async () => {
+test('all sixteen cards resolve to their own detail model and exact image gallery', async () => {
   const params = getProductDetailStaticParams();
-  assert.equal(params.length, 8);
-  assert.equal(new Set(params.map(({ slug }) => slug)).size, 8);
+  assert.equal(params.length, 16);
+  assert.equal(new Set(params.map(({ slug }) => slug)).size, 16);
   for (const product of mockProducts) {
     const detail = await getProductDetailBySlug(product.slug);
     assert.equal(detail.product.id, product.id);
@@ -25,7 +25,7 @@ test('all eight cards resolve to their own detail model and exact image gallery'
 });
 
 test('all four perfumes have distinct fragrance profiles without made-up intensity for new profiles', async () => {
-  const products = mockProducts.filter(p => p.category === 'perfume');
+  const products = mockProducts.filter(p => p.category === 'perfume' && !p.isPreviewOnly);
   const details = await Promise.all(products.map(p => getProductDetailBySlug(p.slug)));
   assert.equal(new Set(details.map(d => d.content.description)).size, 4);
   for (const detail of details) {
@@ -41,7 +41,7 @@ test('all four perfumes have distinct fragrance profiles without made-up intensi
 test('all eight products have distinct bundled primary images and matching detail profiles', async () => {
   const primaryUrls = new Set();
   const names = new Set();
-  for (const product of mockProducts) {
+  for (const product of mockProducts.filter(p => !p.isPreviewOnly)) {
     const detail = await getProductDetailBySlug(product.slug);
     const primary = detail.product.images.find(image => image.isPrimary);
     assert.ok(primary, `${product.slug}: missing primary image`);
@@ -68,4 +68,19 @@ test('all eight products have distinct bundled primary images and matching detai
     }
   }
   assert.equal(primaryUrls.size, 8);
+});
+
+test('eight additional preview records have no invented photos, offers or ratings', async () => {
+  const previews = mockProducts.filter(p => p.isPreviewOnly);
+  assert.equal(previews.length, 8);
+  for (const product of previews) {
+    const detail = await getProductDetailBySlug(product.slug);
+    assert.equal(detail.product.isPreviewOnly, true);
+    assert.deepEqual(detail.product.images, []);
+    assert.equal(detail.product.price, null);
+    assert.equal(detail.product.stock, null);
+    assert.equal(detail.product.rating, null);
+    assert.ok(detail.product.variants.every(v => v.id === null && v.price === null && v.stock === null));
+    assert.ok(detail.relatedProducts.every(p => !p.isPreviewOnly));
+  }
 });

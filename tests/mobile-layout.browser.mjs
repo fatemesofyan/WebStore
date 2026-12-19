@@ -6,13 +6,13 @@ import { chromium } from 'playwright';
 const base = process.env.MEMORA_BASE_URL || 'http://localhost:3000';
 const viewports = [320, 360, 390, 430];
 
-test('mobile home and catalog keep two columns, legible cards and compact footer', { timeout: 120_000 }, async () => {
+test('mobile home uses RTL carousel and catalog uses horizontal cards with compact footer', { timeout: 120_000 }, async () => {
   const browser = await chromium.launch();
   try {
     for (const width of viewports) {
       const page = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
       try {
-        for (const [path, count] of [['/', 4], ['/products', 8]]) {
+        for (const [path, count] of [['/', 16], ['/products', 16]]) {
           const response = await page.goto(`${base}${path}`);
           assert.ok(response?.ok());
           await page.evaluate(() => document.fonts.ready);
@@ -20,18 +20,44 @@ test('mobile home and catalog keep two columns, legible cards and compact footer
           await cards.first().waitFor();
           assert.equal(await cards.count(), count);
           const [a, b, c] = await Promise.all([0, 1, 2].map(i => cards.nth(i).boundingBox()));
-          assert.ok(Math.abs(a.y - b.y) <= 1 && Math.abs(a.x - b.x) > 50 && c.y > a.y + 1, `${width}: two columns`);
+          const layout = page.locator('[data-product-layout]');
+          if (path === '/') {
+            // The same Swiper row is used at every viewport, with RTL movement.
+            const bounds = await layout.boundingBox();
+            assert.ok(Math.abs(a.y - b.y) <= 1 && Math.abs(a.y - c.y) <= 1);
+            assert.ok(a.x > b.x && a.width < bounds.width);
+            await layout.locator('.swiper-button-next').click();
+            await page.waitForFunction(() => document.querySelector('[data-product-layout="carousel"]').swiper.activeIndex > 0);
+            await layout.evaluate(el => el.swiper.slideTo(15, 0));
+            await page.waitForFunction(() => document.querySelector('[data-product-layout="carousel"]').swiper.isEnd);
+            const last = await cards.last().boundingBox();
+            assert.ok(last.x >= bounds.x - 2 && last.x + last.width <= bounds.x + bounds.width + 2);
+            await layout.evaluate(el => el.swiper.slideTo(0, 0));
+          } else {
+            // Regression: one card per row, with the image physically on the right in RTL.
+            assert.ok(b.y >= a.y + a.height - 1 && c.y >= b.y + b.height - 1 && Math.abs(a.x - b.x) <= 1);
+            assert.ok(await cards.evaluateAll(items => items.every(card => {
+              const media = card.querySelector('[data-product-media]').getBoundingClientRect();
+              const heading = card.querySelector('h3');
+              return heading.getBoundingClientRect().right <= media.left + 1 && getComputedStyle(heading).textAlign === 'right' && card.getBoundingClientRect().height <= 195;
+            })));
+          }
           assert.ok(await cards.evaluateAll(items => items.every(card => card.scrollWidth <= card.clientWidth + 1 && parseFloat(getComputedStyle(card.querySelector('h3')).fontSize) >= 13)));
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
           const bottom = page.getByRole('navigation', { name: 'ناوبری موبایل و تبلت' });
           const bounds = await bottom.boundingBox();
           assert.ok(Math.abs(bounds.y + bounds.height - 800) <= 1);
           if (path === '/') {
-            const heading = page.locator('#products-section-title');
+            const heading = page.locator('[data-products-section-title]');
             assert.ok(await heading.evaluate(el => el.getBoundingClientRect().height <= parseFloat(getComputedStyle(el).lineHeight) + 1));
-            const hero = page.locator('section[aria-labelledby="hero-title"]');
-            const [image, title] = await Promise.all([hero.locator('img').boundingBox(), hero.locator('h1').boundingBox()]);
-            assert.ok(image.y + image.height <= title.y + 1, 'Hero image and text must not overlap');
+            const hero = page.locator('[data-hero-carousel]');
+            assert.equal(await hero.locator('.swiper-slide').count(), 3);
+            const image = hero.locator('img').first();
+            await image.evaluate(img => img.decode());
+            assert.ok(await image.evaluate(img => {
+              return decodeURIComponent(img.currentSrc).includes('signature-mobile.webp') &&
+                Math.abs(img.clientWidth / img.clientHeight - 2) < .02;
+            }));
           }
           const groups = page.locator('footer details');
           assert.equal(await groups.count(), 3);
@@ -73,6 +99,61 @@ test('all four mobile detail tabs are visible and anchor content is not obscured
             return Math.abs(nav.top - header.bottom) <= 1 && section.top >= nav.bottom - 1;
           }, target);
         }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      } finally { await page.close(); }
+    }
+  } finally { await browser.close(); }
+});
+
+test('category cards keep the desktop content and outlined action on mobile without hover', { timeout: 120_000 }, async () => {
+  const browser = await chromium.launch();
+  try {
+    for (const width of [...viewports, 639, 640, 1440]) {
+      const page = await browser.newPage({
+        viewport: { width, height: 900 },
+        hasTouch: width < 640,
+        reducedMotion: 'reduce',
+      });
+      try {
+        await page.goto(base);
+        await page.evaluate(() => document.fonts.ready);
+        const section = page.getByRole('region', { name: 'دسته‌بندی محصولات' });
+        const cards = section.getByRole('link');
+        assert.equal(await cards.count(), 4);
+        for (const card of await cards.all()) {
+          await card.scrollIntoViewIfNeeded();
+          if (width >= 640) await card.hover();
+          const action = card.getByText('مشاهده', { exact: true });
+          assert.ok(await action.isVisible());
+          const bounds = await card.evaluate(link => {
+            const rect = link.getBoundingClientRect();
+            const description = link.querySelector('p');
+            const descRect = description.getBoundingClientRect();
+            const button = link.querySelector('span.rounded-md');
+            const buttonRect = button.getBoundingClientRect();
+            return {
+              width: rect.width,
+              height: rect.height,
+              descHeight: descRect.height,
+              descriptionOpacity: getComputedStyle(description.parentElement.parentElement).opacity,
+              descTop: descRect.top - rect.top,
+              descBottom: descRect.bottom - rect.top,
+              buttonTop: buttonRect.top - rect.top,
+              buttonBottom: buttonRect.bottom - rect.top,
+              buttonBorder: getComputedStyle(button).borderTopWidth,
+              hasOverflow: link.scrollWidth > link.clientWidth + 1,
+            };
+          });
+          assert.equal(bounds.descriptionOpacity, '1');
+          assert.ok(bounds.descHeight > 0 && bounds.descTop >= -1);
+          assert.ok(bounds.descBottom <= bounds.buttonTop + 1 && bounds.buttonBottom <= bounds.height + 1);
+          assert.equal(bounds.buttonBorder, '1px');
+          assert.equal(bounds.hasOverflow, false);
+          if (width < 640) assert.ok(Math.abs(bounds.width / bounds.height - 0.75) < 0.02);
+        }
+        const [first, second, third] = await Promise.all([0, 1, 2].map(i => cards.nth(i).boundingBox()));
+        assert.ok(Math.abs(first.y - second.y) <= 1);
+        assert.ok(width < 768 ? third.y > first.y : Math.abs(first.y - third.y) <= 1);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       } finally { await page.close(); }
     }

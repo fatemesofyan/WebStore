@@ -3,6 +3,7 @@ import { FaStar } from "react-icons/fa";
 export default function ProductRating({
   rating,
   reviewCount = 0,
+  mobileList = false,
 }) {
   if (
     !Number.isFinite(rating) ||
@@ -17,11 +18,12 @@ export default function ProductRating({
   return (
     <div
       aria-label={`امتیاز ${rating} از ۵، ${reviewCount} نظر`}
-      className="
+      className={`
         flex items-center justify-center
         flex-wrap gap-1
         text-xs sm:gap-1.5 sm:text-sm
-      "
+        ${mobileList ? "max-sm:justify-start" : ""}
+      `}
     >
       <FaStar
         aria-hidden="true"

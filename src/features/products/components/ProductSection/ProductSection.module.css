@@ -1,0 +1,121 @@
+/* Product-only layout. CSS sizes slides before Swiper initializes. */
+.products:global(.swiper) {
+  --carousel-control-size: 40px;
+  --carousel-control-bg: var(--surface-card);
+  --carousel-control-border: var(--border-default);
+  --carousel-navigation-color: var(--brand-ink);
+  padding: 3px 2px;
+}
+
+.products :global(.swiper-wrapper) {
+  align-items: stretch;
+}
+
+.products :global(.swiper-slide) {
+  width: 60%;
+  height: auto;
+}
+
+.products:global(.swiper) :global(.swiper-button-prev),
+.products:global(.swiper) :global(.swiper-button-next) {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+/* Use a lightweight chevron rather than Swiper's default icon font. */
+.products:global(.swiper) :global(.swiper-button-prev)::after,
+.products:global(.swiper) :global(.swiper-button-next)::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.products:global(.swiper) :global(.swiper-button-prev)::after,
+.products:global(.swiper-rtl) :global(.swiper-button-next)::after {
+  transform: rotate(-135deg);
+}
+
+.products:global(.swiper-rtl) :global(.swiper-button-prev)::after {
+  transform: rotate(45deg);
+}
+
+/* Swiper updates these classes on drag, navigation, resize and data changes. */
+.products:global(.swiper) :global(.swiper-button-disabled),
+.products:global(.swiper) :global(.swiper-button-lock) {
+  display: none;
+}
+
+@media (hover: hover) {
+  .products:global(.swiper) :global(.swiper-button-prev:hover),
+  .products:global(.swiper) :global(.swiper-button-next:hover) {
+    background: var(--surface-hover);
+  }
+}
+
+/* Keep these widths aligned with the spaceBetween breakpoints in ProductSection.jsx. */
+@media (min-width: 375px) {
+  .products :global(.swiper-slide) {
+    width: calc((100% - 12px) / 2.1);
+  }
+}
+
+@media (min-width: 640px) {
+  .products :global(.swiper-slide) {
+    width: calc((100% - 32px) / 3.1);
+  }
+}
+
+@media (min-width: 1024px) {
+  .products :global(.swiper-slide) {
+    width: calc((100% - 60px) / 4.1);
+  }
+}
+
+@media (min-width: 1280px) {
+  .products :global(.swiper-slide) {
+    width: calc((100% - 80px) / 5.1);
+  }
+}
+
+/* MEMORA 22.1 HOTFIX */
+
+.products:global(.swiper) :global(.swiper-button-prev),
+.products:global(.swiper) :global(.swiper-button-next) {
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  bottom: auto;
+  margin-top: 0;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--surface-card);
+  color: var(--brand-primary);
+}
+
+.products:global(.swiper) :global(.swiper-button-prev)::after,
+.products:global(.swiper) :global(.swiper-button-next)::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+}
+
+.products:global(.swiper-rtl) :global(.swiper-button-prev)::after {
+  transform: rotate(45deg);
+}
+
+.products:global(.swiper-rtl) :global(.swiper-button-next)::after {
+  transform: rotate(-135deg);
+}
+
+.products:global(.swiper) :global(.swiper-button-disabled),
+.products:global(.swiper) :global(.swiper-button-lock) {
+  display: none;
+  visibility: hidden;
+  pointer-events: none;
+}

@@ -28,6 +28,7 @@ export async function generateMetadata({ params }) {
   return {
     title: content.displayName,
     description,
+    ...(product.isPreviewOnly ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: ROUTES.PRODUCT_DETAIL(product.slug),
     },

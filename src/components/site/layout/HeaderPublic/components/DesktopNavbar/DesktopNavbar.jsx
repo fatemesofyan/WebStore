@@ -1,6 +1,5 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "@/config/routes";
 import DesktopNavigation from "./DesktopNavigation";
@@ -56,46 +55,11 @@ function DesktopLogo() {
   );
 }
 
-function subscribeToScroll(listener) {
-  window.addEventListener("scroll", listener, { passive: true });
-  return () => window.removeEventListener("scroll", listener);
-}
-
-function getScrollSnapshot() {
-  return window.scrollY > 24;
-}
-
 export default function DesktopNavbar({ cartCount = 0 }) {
   const pathname = usePathname();
 
-  const isScrolled = useSyncExternalStore(subscribeToScroll, getScrollSnapshot, () => false);
-  const isHomePage = pathname === ROUTES.HOME;
-
-  const isTransparent = isHomePage && !isScrolled;
-
   return (
-    <div
-      className={`
-  z-50 isolate hidden w-full lg:block
-
-  ${isHomePage ? "fixed inset-x-0 top-0" : "sticky top-0"}
-
-  transition-all duration-300 ease-in-out
-
-  ${isTransparent
-          ? `
-        border-b border-transparent
-      `
-          : `
-        border-b border-border-default
-        bg-surface-elevated/95
-        shadow-memora-sm
-        backdrop-blur-md
-        backdrop-saturate-150
-      `
-        }
-`}
-    >
+    <div className="hidden w-full border-b border-border-default bg-surface-elevated shadow-memora-sm lg:block">
       <div
         className="mx-auto grid min-h-20 w-[calc(100%-48px)] max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4"
       >

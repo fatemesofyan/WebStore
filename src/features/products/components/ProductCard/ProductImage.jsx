@@ -8,7 +8,10 @@ export default function ProductImage({
   onToggleFavorite,
   children,
   eager = false,
+  mobileLayout = "grid",
 }) {
+  const isMobileList = mobileLayout === "list";
+  const isCarousel = mobileLayout === "carousel";
   const [failedSource, setFailedSource] = useState(null);
   // An explicit empty gallery means that no product image has been verified.
   const gallery = Array.isArray(product.images) ? product.images : null;
@@ -20,16 +23,19 @@ export default function ProductImage({
     !source.includes("\\") && source !== failedSource;
 
   return (
-    <div data-product-media="true" className="relative h-[clamp(120px,34vw,160px)] sm:h-[145px] lg:h-[150px] overflow-hidden rounded-lg bg-surface-card">
+    <div data-product-media="true" className={`relative h-[clamp(120px,34vw,160px)] sm:h-[145px] lg:h-[150px] overflow-hidden rounded-lg bg-surface-card ${isMobileList ? "max-sm:h-auto max-sm:min-h-[136px] max-sm:w-[40%] max-sm:shrink-0" : isCarousel ? "max-sm:h-[clamp(120px,34vw,150px)]" : ""}`}>
       {hasImage ? (
         <Image
           src={source}
           alt={primary?.alt || product.name}
           fill
+          draggable={false}
           loading={eager ? "eager" : "lazy"}
-          sizes="(max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+          sizes={isCarousel
+            ? "(max-width: 374px) 60vw, (max-width: 639px) 48vw, (max-width: 1023px) 32vw, (max-width: 1279px) 25vw, 20vw"
+            : `${isMobileList ? "(max-width: 639px) 40vw, " : ""}(max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw`}
           onError={() => setFailedSource(source)}
-          className="object-contain p-1 transition-transform duration-300 motion-safe:group-hover:scale-[1.025] motion-reduce:transform-none"
+          className={`object-contain p-1 transition-transform duration-300 motion-safe:group-hover:scale-[1.025] motion-reduce:transform-none ${isMobileList ? "max-sm:pt-5 max-sm:pb-4" : ""}`}
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-surface-card px-2 text-center text-text-secondary">
@@ -44,7 +50,7 @@ export default function ProductImage({
           aria-label={isFavorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
           aria-pressed={isFavorite}
           onClick={onToggleFavorite}
-          className="absolute right-1 top-1 z-20 grid size-11 cursor-pointer place-items-center rounded-full bg-surface-card/90 text-brand-ink transition-colors hover:text-product-favorite focus-visible:outline-2 focus-visible:outline-border-focus sm:right-2 sm:top-2"
+          className={`absolute right-1 top-1 z-20 grid size-11 cursor-pointer place-items-center rounded-full bg-surface-card/90 text-brand-ink transition-colors hover:text-product-favorite focus-visible:outline-2 focus-visible:outline-border-focus sm:right-2 sm:top-2 ${isMobileList ? "max-sm:top-0 max-sm:right-0" : ""}`}
         >
           <FiHeart aria-hidden="true" size={18} className={isFavorite ? "fill-product-favorite text-product-favorite" : ""} />
         </button>

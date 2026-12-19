@@ -5,12 +5,13 @@ export default function ProductInfo({
   brand,
   description,
   href,
+  mobileList = false,
 }) {
   return (
-    <div className="w-full min-w-0 space-y-0.5 text-center">
+    <div className={`w-full min-w-0 space-y-0.5 text-center ${mobileList ? "max-sm:text-start" : ""}`}>
 
       {/* Brand */}
-      <div className="flex min-w-0 items-center justify-center gap-2 sm:gap-3">
+      <div className={`flex min-w-0 items-center justify-center gap-2 sm:gap-3 ${mobileList ? "max-sm:justify-start max-sm:[&>span[aria-hidden]]:hidden" : ""}`}>
         <span
           aria-hidden="true"
           className="
@@ -50,7 +51,7 @@ export default function ProductInfo({
       {/* Product Name */}
       <h3
         dir="auto"
-        className="
+        className={`
           line-clamp-2
           text-[13px] sm:text-sm
           font-semibold
@@ -58,10 +59,12 @@ export default function ProductInfo({
           text-text-primary
           transition-colors duration-300
           group-hover:text-brand-ink
-        "
+          ${mobileList ? "max-sm:text-right" : ""}
+        `}
       >
         <Link
           href={href}
+          draggable={false}
           className="
             after:absolute
             after:inset-0

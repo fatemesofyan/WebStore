@@ -7,7 +7,7 @@ import { mockProducts } from '../src/features/products/mocks/products.js';
 import { getProductDetailContent } from '../src/features/products/mocks/productDetails.js';
 
 test('all mock product detail models have unique variant and image keys', () => {
-  assert.equal(mockProducts.length, 8);
+  assert.equal(mockProducts.length, 16);
   for (const product of mockProducts) {
     const detail = adaptProductDetail(product, getProductDetailContent(product));
     const { variants, images } = detail.product;

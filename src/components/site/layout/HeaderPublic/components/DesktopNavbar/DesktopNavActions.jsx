@@ -1,5 +1,7 @@
+import { useShopping } from "@/features/shopping/components/ShoppingProvider";
 import Link from "next/link";
 import NavIcon from "../NavIcon";
+import ProfileMenu from "../ProfileMenu/ProfileMenu";
 import SearchBox from "@/components/ui/SearchBox/SearchBox";
 import { ROUTES } from "@/config/routes";
 const iconClass = `
@@ -17,25 +19,22 @@ const iconClass = `
   focus-visible:outline-border-focus
 `;
 
-export default function DesktopNavActions({ cartCount }) {
+export default function DesktopNavActions() {
+  const { summary, favoriteCount } = useShopping();
+  const cartCount = summary.count;
   return (
     <div
       className="flex flex-row-reverse min-w-0 items-center justify-end gap-1 text-text-primary"
     >
-      <Link
-        href={ROUTES.ACCOUNT}
-        aria-label="حساب من"
-        className={iconClass}
-      >
-        <NavIcon name="user" />
-      </Link>
+      <ProfileMenu className={iconClass} />
 
       <Link
         href={ROUTES.FAVORITES}
-        aria-label="علاقه‌مندی‌ها"
+        aria-label={`علاقه‌مندی‌ها، ${favoriteCount} محصول`}
         className={iconClass}
       >
         <NavIcon name="heart" />
+        {favoriteCount > 0 && <span className="absolute right-0 top-0 grid min-w-4 place-items-center rounded-full bg-brand-primary px-1 text-[10px] leading-4 text-text-inverse">{favoriteCount > 99 ? "۹۹+" : favoriteCount.toLocaleString("fa-IR")}</span>}
       </Link>
 
       <Link

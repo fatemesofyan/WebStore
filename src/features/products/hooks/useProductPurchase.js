@@ -38,7 +38,10 @@ export default function useProductPurchase({ product, onAddToCart }) {
         productId: product.id, variantId: selectedVariant.id,
         sku: selectedVariant.sku, volumeMl: selectedVariant.volumeMl, quantity,
       });
-      if (!isCartSuccess(result)) throw new Error("Cart operation not confirmed");
+      if (!isCartSuccess(result)) {
+        setMessage({ type: "error", text: result?.message || "افزودن محصول به سبد خرید انجام نشد. دوباره تلاش کنید." });
+        return;
+      }
       setMessage({ type: "success", text: "محصول به سبد خرید اضافه شد." });
     } catch {
       setMessage({ type: "error", text: "افزودن محصول به سبد خرید انجام نشد. دوباره تلاش کنید." });

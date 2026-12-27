@@ -6,6 +6,7 @@ export default function ProductImage({
   product,
   isFavorite = false,
   onToggleFavorite,
+  favoriteDisabled = false,
   children,
   eager = false,
   mobileLayout = "grid",
@@ -49,8 +50,9 @@ export default function ProductImage({
           type="button"
           aria-label={isFavorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
           aria-pressed={isFavorite}
+          disabled={favoriteDisabled}
           onClick={onToggleFavorite}
-          className={`absolute right-1 top-1 z-20 grid size-11 cursor-pointer place-items-center rounded-full bg-surface-card/90 text-brand-ink transition-colors hover:text-product-favorite focus-visible:outline-2 focus-visible:outline-border-focus sm:right-2 sm:top-2 ${isMobileList ? "max-sm:top-0 max-sm:right-0" : ""}`}
+          className={`absolute right-1 top-1 z-20 grid size-11 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 place-items-center rounded-full bg-surface-card/90 text-brand-ink transition-colors hover:text-product-favorite focus-visible:outline-2 focus-visible:outline-border-focus sm:right-2 sm:top-2 ${isMobileList ? "max-sm:top-0 max-sm:right-0" : ""}`}
         >
           <FiHeart aria-hidden="true" size={18} className={isFavorite ? "fill-product-favorite text-product-favorite" : ""} />
         </button>

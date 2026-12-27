@@ -8,6 +8,7 @@ export const metadata = {
   },
 };
 
-export default function Page() {
-  return <LoginPage />;
+export default async function Page({ searchParams }) {
+  const params = await searchParams;
+  return <LoginPage returnTo={typeof params?.returnTo === "string" ? params.returnTo : undefined} />;
 }

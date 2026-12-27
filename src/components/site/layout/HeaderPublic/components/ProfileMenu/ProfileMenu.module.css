@@ -1,0 +1,33 @@
+.dropdown {
+  position: absolute;
+  inset-block-start: calc(100% + .5rem);
+  inset-inline-end: 0;
+  z-index: 60;
+  width: 17rem;
+  max-width: calc(100vw - 2rem);
+  max-height: min(80dvh, 32rem);
+  overflow: auto;
+  padding: .75rem;
+  border: 1px solid var(--border-default);
+  border-radius: .875rem;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--effect-shadow-xl);
+}
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 45rem;
+  max-height: 85dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--effect-shadow-xl);
+  overflow: auto;
+}
+.sheet::backdrop { background: color-mix(in srgb, var(--surface-overlay) 40%, transparent); }
+.sheetBody { padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); }

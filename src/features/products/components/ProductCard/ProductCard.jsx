@@ -1,5 +1,6 @@
 "use client";
 
+import { useShopping } from "@/features/shopping/components/ShoppingProvider";
 import { ROUTES } from "@/config/routes";
 import getProductPricing from "../../utils/getProductPricing";
 import ProductImage from "./ProductImage";
@@ -11,11 +12,11 @@ import ProductRating from "./ProductRating";
 export default function ProductCard({
   product,
   pricing = getProductPricing(product),
-  isFavorite = false,
-  onToggleFavorite,
   eager = false,
   mobileLayout = "grid",
 }) {
+  const { favorites, toggleFavorite, ready } = useShopping();
+  const isFavorite = favorites.includes(String(product.id));
   // Only the mobile catalog uses a horizontal layout (image right, details left in RTL).
   const isMobileList = mobileLayout === "list";
   const mobileClass = isMobileList
@@ -29,7 +30,8 @@ export default function ProductCard({
       <ProductImage
         product={product}
         isFavorite={isFavorite}
-        onToggleFavorite={onToggleFavorite}
+        onToggleFavorite={() => toggleFavorite(product.id)}
+        favoriteDisabled={!ready}
         eager={eager}
         mobileLayout={mobileLayout}
       >

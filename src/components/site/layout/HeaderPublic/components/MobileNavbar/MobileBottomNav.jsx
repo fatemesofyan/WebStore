@@ -1,5 +1,10 @@
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
+import { ROUTES } from "@/config/routes";
+import { authHref } from "@/features/auth/utils/returnTo";
 import NavIcon from "../NavIcon";
+import ProfileMenu from "../ProfileMenu/ProfileMenu";
 
 function MobileNavItemContent({ tab, cartCount }) {
   return (
@@ -18,6 +23,8 @@ function MobileNavItemContent({ tab, cartCount }) {
 }
 
 export function ModalBottomNav({ tabs, cartCount, onClose }) {
+  const { status } = useAuth();
+  const pathname = usePathname();
   return (
     <nav
       aria-label="مسیرهای اصلی"
@@ -49,10 +56,15 @@ export function ModalBottomNav({ tabs, cartCount, onClose }) {
             );
           }
 
+          // Do not open a second modal inside the categories dialog.
+          if (tab.icon === "user" && (status === "loading" || status === "unavailable")) {
+            return <span key={tab.href} className="flex flex-col items-center justify-center gap-1 text-xs text-text-muted" aria-disabled="true"><MobileNavItemContent tab={tab} cartCount={cartCount} /></span>;
+          }
+          const href = tab.icon === "user" && status === "guest" ? authHref(ROUTES.AUTH.LOGIN, pathname) : tab.href;
           return (
             <Link
               key={tab.href}
-              href={tab.href}
+              href={href}
               onClick={onClose}
               className="flex flex-col items-center justify-center gap-1 text-xs text-text-secondary"
             >
@@ -105,6 +117,10 @@ export default function MobileBottomNav({ tabs, cartCount, categoriesOpen, isAct
                 {content}
               </button>
             );
+          }
+
+          if (tab.icon === "user") {
+            return <ProfileMenu key={tab.href} mobile active={active} className={className}>{content}</ProfileMenu>;
           }
 
           return (

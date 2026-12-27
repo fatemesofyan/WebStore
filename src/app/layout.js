@@ -1,4 +1,7 @@
 import "./globals.css";
+import { ShoppingProvider } from "@/features/shopping/components/ShoppingProvider";
+import { AuthProvider } from "@/context/AuthContext";
+import { DemoAccountProvider } from "@/features/account/components/DemoAccountContext";
 
 export const metadata = {
   title: {
@@ -11,7 +14,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl">
-      <body >{children}</body>
+      <body>
+        <AuthProvider>
+          <ShoppingProvider>
+            <DemoAccountProvider>{children}</DemoAccountProvider>
+          </ShoppingProvider>
+        </AuthProvider>
+      </body>
     </html>
   );
 }

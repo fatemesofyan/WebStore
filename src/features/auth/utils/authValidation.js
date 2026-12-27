@@ -1,12 +1,14 @@
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const mobilePattern = /^09\d{9}$/;
 
-export function normalizeMobile(value) {
-  const digits = String(value ?? "")
+export function normalizeDigits(value) {
+  return String(value ?? "")
     .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
-    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
-    .replace(/[\s()-]/g, "");
-  return digits.replace(/^(?:\+98|0098)/, "0");
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+}
+
+export function normalizeMobile(value) {
+  return normalizeDigits(value).replace(/[\s()-]/g, "").replace(/^(?:\+98|0098)/, "0");
 }
 
 const read = (form, key) => String(form.get(key) ?? "");
@@ -21,6 +23,7 @@ export function validateLogin(form) {
     errors.identifier = "ایمیل یا شماره موبایل معتبر وارد کنید.";
   }
   if (!password) errors.password = "رمز عبور را وارد کنید.";
+  else if (password.length > 128) errors.password = "رمز عبور بیش از حد طولانی است.";
   return { errors, payload: { identifier, password, rememberMe: form.get("rememberMe") === "on" } };
 }
 

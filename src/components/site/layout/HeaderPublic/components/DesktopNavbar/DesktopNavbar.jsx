@@ -55,7 +55,7 @@ function DesktopLogo() {
   );
 }
 
-export default function DesktopNavbar({ cartCount = 0 }) {
+export default function DesktopNavbar() {
   const pathname = usePathname();
 
   return (
@@ -65,7 +65,7 @@ export default function DesktopNavbar({ cartCount = 0 }) {
       >
         <DesktopNavigation pathname={pathname} />
         <DesktopLogo />
-        <DesktopNavActions cartCount={cartCount} />
+        <DesktopNavActions />
       </div>
     </div>
   );

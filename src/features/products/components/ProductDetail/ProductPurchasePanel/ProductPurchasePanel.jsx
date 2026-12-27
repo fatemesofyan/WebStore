@@ -6,7 +6,10 @@ import ProductHeading from "./ProductHeading";
 import ProductOptions from "./ProductOptions";
 import getProductPricing from "../../../utils/getProductPricing";
 import { useId } from "react";
-import { FiShoppingBag } from "react-icons/fi";
+import Link from "next/link";
+import { ROUTES } from "@/config/routes";
+import { useShopping } from "@/features/shopping/components/ShoppingProvider";
+import { FiHeart, FiShoppingBag } from "react-icons/fi";
 import Button from "@/components/ui/Button/Button";
 
 function ProductPrice({ variant, quantity }) {
@@ -76,16 +79,24 @@ function AddToCartButton({ hint, message, isSubmitting, onAdd }) {
           {status}
         </p>
       )}
+      {message?.type === "success" && <Link href={ROUTES.CART} className="text-sm font-semibold text-brand-ink underline underline-offset-4">مشاهده سبد خرید</Link>}
     </>
   );
 }
 
-export default function ProductPurchasePanel({ product, content, onAddToCart }) {
-  const purchase = useProductPurchase({ product, onAddToCart });
+export default function ProductPurchasePanel({ product, content }) {
+  const { ready, addToCart, favorites, toggleFavorite } = useShopping();
+  const favorite = favorites.includes(String(product.id));
+  const purchase = useProductPurchase({ product, onAddToCart: ready && !product.isPreviewOnly ? addToCart : undefined });
   const { selectedVariant, isSubmitting } = purchase;
   return (
     <section dir="rtl" aria-labelledby="product-title" className="flex min-w-0 flex-col gap-3 sm:gap-4 lg:sticky lg:top-24 lg:gap-5">
-      <ProductHeading product={product} content={content} />
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1"><ProductHeading product={product} content={content} /></div>
+        <Button variant="subtle" disabled={!ready} aria-pressed={favorite} aria-label={favorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"} onClick={() => toggleFavorite(product.id)} className="size-11! shrink-0 rounded-full! p-0!">
+          <FiHeart aria-hidden="true" size={21} className={favorite ? "fill-product-favorite text-product-favorite" : ""} />
+        </Button>
+      </div>
       <ProductPrice variant={selectedVariant} quantity={purchase.quantity} />
       <ProductOptions
         variants={product.variants}
@@ -96,11 +107,12 @@ export default function ProductPurchasePanel({ product, content, onAddToCart }) 
         onQuantityChange={purchase.changeQuantity}
       />
       <AddToCartButton
-        hint={purchase.hint}
+        hint={!ready ? "در حال آماده‌سازی سبد خرید یا بررسی حساب کاربری..." : purchase.hint}
         message={purchase.message}
         isSubmitting={isSubmitting}
         onAdd={purchase.addToCart}
       />
+      <p className="text-xs leading-6 text-text-secondary">سبد خرید آزمایشی است؛ ثبت سفارش و پرداخت هنوز فعال نیست.</p>
       <ProductServiceHighlights />
     </section>
   );

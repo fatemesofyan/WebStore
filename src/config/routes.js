@@ -44,6 +44,9 @@ export const ROUTES = Object.freeze({
   // ========================
 
   ACCOUNT: "/account",
+  ACCOUNT_PROFILE: "/account/profile",
+  ACCOUNT_ORDERS: "/account/orders",
+  ACCOUNT_ADDRESSES: "/account/addresses",
 
   FAVORITES: "/favorites",
 

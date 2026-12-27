@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId } from "react";
 import Link from "next/link";
 import { FiArrowLeft } from "react-icons/fi";
 import { SwiperSlide } from "swiper/react";
@@ -37,18 +37,9 @@ export default function ProductSection({
 }) {
   const headingId = useId();
   const visibleProducts = limit == null ? products : products.slice(0, limit);
-  // Favorites remain local until a shared state solution is introduced.
-  const [favorites, setFavorites] = useState({});
   const isCarousel = layout === "carousel";
   const mobileLayout = isCarousel ? "carousel" : "list";
   const Heading = headingAs;
-
-  const toggleFavorite = (productId) => {
-    setFavorites((previous) => ({
-      ...previous,
-      [productId]: !previous[productId],
-    }));
-  };
 
   const renderCard = (product) => (
     <ProductCard
@@ -56,8 +47,6 @@ export default function ProductSection({
       product={product}
       mobileLayout={mobileLayout}
       pricing={getProductPricing(product)}
-      isFavorite={favorites[product.id] ?? false}
-      onToggleFavorite={() => toggleFavorite(product.id)}
     />
   );
 

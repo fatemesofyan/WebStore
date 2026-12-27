@@ -6,6 +6,7 @@ export function normalizeFavorites(input) {
     .filter(id => catalog.has(id));
 }
 export function toggleFavorite(favorites, productId) {
+  if (typeof productId !== "string" && !Number.isSafeInteger(productId)) return favorites;
   const id = String(productId);
   if (!catalog.has(id)) return favorites;
   return favorites.includes(id) ? favorites.filter(item => item !== id) : [...favorites, id];

@@ -41,7 +41,6 @@ export default function GiftSection() {
               src="/images/gift/gift-section.png"
               alt="باکس هدیه اختصاصی عطر ممورا"
               fill
-              unoptimized
               sizes="(max-width: 767px) 100vw, 50vw"
               className="object-cover object-center"
             />
@@ -96,7 +95,7 @@ export default function GiftSection() {
             <div className="mt-4 sm:mt-6 flex justify-center">
               <Button
                 as={Link}
-                href={ROUTES.PRODUCTS}
+                href={ROUTES.PRODUCT_COLLECTION("gift-sets")}
                 className="min-h-12 min-w-48 gap-3 px-8 py-3"
               >
                 مشاهده محصولات

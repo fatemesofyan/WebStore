@@ -1,0 +1,22 @@
+.page { max-width: 64rem; margin-inline: auto; padding: 1.25rem 1rem 2.5rem; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: .6rem; color: var(--text-muted); font-size: .85rem; margin-bottom: 1rem; }
+.breadcrumb a { color: var(--brand-ink); }
+.breadcrumb a:hover { text-decoration: underline; }
+.hero { background: var(--surface-section); border: 1px solid var(--border-default); border-radius: 1rem; padding: clamp(1.25rem, 3vw, 2rem); }
+.hero h1 { font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 750; color: var(--text-primary); line-height: 1.7; margin-bottom: .5rem; }
+.hero p, .card p { font-size: .9375rem; color: var(--text-secondary); line-height: 2; }
+.content { display: grid; gap: .85rem; margin-top: 1rem; }
+.card, .related { background: var(--surface-card); border: 1px solid var(--border-default); border-radius: .85rem; padding: 1.25rem; }
+.card h2, .related h2 { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: .65rem; }
+.notice { padding: .8rem 1rem; background: var(--brand-primary-soft); border-inline-start: 3px solid var(--brand-primary); border-radius: .5rem; color: var(--text-secondary); font-size: .875rem; line-height: 1.9; }
+.related { margin-top: 1rem; }
+.links { display: flex; flex-wrap: wrap; gap: .65rem; }
+.links a { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; padding: .5rem .85rem; border: 1px solid var(--border-default); border-radius: .4rem; color: var(--brand-ink); font-size: .875rem; }
+.contactGrid { display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); }
+.channel { display: flex; align-items: center; gap: .75rem; padding: 1rem; border: 1px solid var(--border-default); border-radius: .6rem; color: var(--brand-ink); min-width: 0; }
+.channel svg { flex-shrink: 0; }
+.channel span { min-width: 0; }
+.channel b { display: block; overflow-wrap: anywhere; font-size: .9rem; color: var(--text-primary); }
+.links a:hover, .channel:hover { background: var(--surface-hover); }
+.page a:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+@media (min-width: 640px) { .page { padding: 2rem 1.5rem 4rem; } .contactGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

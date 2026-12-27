@@ -20,6 +20,7 @@ export const mockProducts = [
     brand: "Dior",
     slug: "dior-sauvage",
     category: "perfume",
+    audience: "men",
     image: images.dior,
     images: [
       {
@@ -85,6 +86,7 @@ export const mockProducts = [
     brand: "Chanel",
     slug: "coco-mademoiselle",
     category: "perfume",
+    audience: "women",
     image: images.coco,
     images: [
       {
@@ -149,6 +151,7 @@ export const mockProducts = [
     brand: "Dior",
     slug: "miss-dior-blooming-bouquet",
     category: "perfume",
+    audience: "women",
     ...previewImage("miss-dior-blooming-bouquet", "miss dior blooming bouquet"),
     shortDescription: "گلی و خنک",
     rating: 4.7,
@@ -166,6 +169,7 @@ export const mockProducts = [
     brand: "Chanel",
     slug: "coco-mademoiselle-intense",
     category: "perfume",
+    audience: "women",
     ...previewImage("coco-mademoiselle-intense", "coco mademoiselle intense"),
     shortDescription: "گرم و شرقی",
     rating: 4.9,

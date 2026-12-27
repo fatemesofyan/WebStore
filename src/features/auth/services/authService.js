@@ -28,7 +28,7 @@ export function createAuthService({ loginUrl, registerUrl, sessionUrl, logoutUrl
         signal: controller.signal,
         body: JSON.stringify(payload),
       });
-      if (action === "logout" && response.status === 401) return { success: true };
+      if (action === "logout" && [204, 401].includes(response.status)) return { success: true };
       if (!response.ok) {
         const message = response.status === 429 ? messages.rateLimit
           : [400, 401, 403, 409, 422].includes(response.status) ? (messages[action] || messages.server) : messages.server;

@@ -1,5 +1,7 @@
 # Step 24 — Favorites and shopping cart
 
+Historical delivery notes; see `review-25.md` for current behavior changes.
+
 ## Behavior and boundaries
 
 - Guest shopping is available without login. Hearts are shared across home, catalog, related products, detail and favorites. Preview-only products can be saved but cannot be purchased. Mobile favorites link is beside the logo; cart count remains in bottom navigation.

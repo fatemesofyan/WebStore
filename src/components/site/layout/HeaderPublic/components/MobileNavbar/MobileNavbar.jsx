@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { mobileTabs } from "../../navigationConfig";
 import MobileBottomNav from "./MobileBottomNav";
@@ -8,10 +8,9 @@ import MobileCategoriesModal from "./MobileCategoriesModal";
 import Link from "next/link";
 import { ROUTES } from "@/config/routes";
 import { useShopping } from "@/features/shopping/components/ShoppingProvider";
-import NavIcon from "../NavIcon";
 import SearchBox from "@/components/ui/SearchBox/SearchBox";
 
-function MobileTopBar({ favoriteCount }) {
+const MobileTopBar = memo(function MobileTopBar() {
   return (
     <div
       className="border-b border-accent-gold-muted/35 bg-surface-elevated lg:hidden"
@@ -48,10 +47,6 @@ function MobileTopBar({ favoriteCount }) {
 
         </Link>
 
-        <Link href={ROUTES.FAVORITES} aria-label={`علاقه‌مندی‌ها، ${favoriteCount} محصول`} className="absolute end-0 top-0 grid size-11 place-items-center text-text-primary focus-visible:outline-2 focus-visible:outline-border-focus">
-          <NavIcon name="heart" className="size-6" />
-          {favoriteCount > 0 && <span className="absolute end-0 top-0 grid min-w-4 place-items-center rounded-full bg-brand-primary px-1 text-[10px] leading-4 text-text-inverse">{favoriteCount.toLocaleString("fa-IR")}</span>}
-        </Link>
         <SearchBox
           action={ROUTES.SEARCH}
           placeholder="جست‌وجو ..."
@@ -63,7 +58,7 @@ function MobileTopBar({ favoriteCount }) {
       </div>
     </div>
   );
-}
+});
 
 export default function MobileNavbar({ categories = [] }) {
   const { summary, favoriteCount } = useShopping();
@@ -110,9 +105,9 @@ export default function MobileNavbar({ categories = [] }) {
 
   return (
     <>
-      <MobileTopBar favoriteCount={favoriteCount} />
+      <MobileTopBar />
       <MobileBottomNav tabs={mobileTabs} cartCount={cartCount} categoriesOpen={categoriesOpen} isActive={isActive} onOpen={() => setCategoriesOpen(true)} />
-      <MobileCategoriesModal open={categoriesOpen} onClose={() => setCategoriesOpen(false)} tabs={mobileTabs} categories={categories} cartCount={cartCount} />
+      <MobileCategoriesModal open={categoriesOpen} onClose={() => setCategoriesOpen(false)} tabs={mobileTabs} categories={categories} cartCount={cartCount} favoriteCount={favoriteCount} />
     </>
   );
 }

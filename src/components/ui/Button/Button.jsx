@@ -68,7 +68,7 @@ export default function Button({
   return (
     <Component
       {...props}
-      {...(Component === "button" ? { type } : {})}
+      {...(Component === "button" ? { type, autoComplete: props.autoComplete ?? "off" } : {})}
       className={`
         ${preserveStyle ? legacyBaseClasses : baseClasses}
         ${variants[variant] ?? variants.primary}

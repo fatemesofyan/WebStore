@@ -1,8 +1,9 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import authService from "@/features/auth/services/authService";
 import { createDemoAuthService } from "@/features/auth/services/demoAuthService";
+import { createSessionRefreshCoordinator } from "@/features/auth/services/sessionRefreshCoordinator";
 
 const AuthContext = createContext(null);
 const demoMode = process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_MEMORA_AUTH_MODE === "demo";
@@ -12,7 +13,6 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(initialSession);
   const [busy, setBusy] = useState(false);
   const serviceRef = useRef(null);
-  const revision = useRef(0);
   const mutation = useRef(false);
   const getService = useCallback(() => {
     if (!serviceRef.current) {
@@ -23,14 +23,17 @@ export function AuthProvider({ children }) {
     return serviceRef.current;
   }, []);
 
-  const refresh = useCallback(async () => {
+  const [coordinator] = useState(() => createSessionRefreshCoordinator(() => getService().session()));
+  const refresh = useCallback(() => {
     if (mutation.current) return;
-    const request = ++revision.current;
-    const next = await getService().session();
-    if (request === revision.current) setSession(previous =>
-      demoMode && previous.status === "authenticated" && next.status === "authenticated" && previous.expiresAt === next.expiresAt
-        ? previous : next);
-  }, [getService]);
+    return coordinator.refresh(next => setSession(previous => {
+      if (previous.status === next.status && next.status !== "authenticated") return previous;
+      if (previous.status === "authenticated" && next.status === "authenticated" &&
+          previous.user.id === next.user.id && previous.expiresAt === next.expiresAt &&
+          (demoMode || Object.keys(next.user).every(key => previous.user[key] === next.user[key]))) return previous;
+      return next;
+    }));
+  }, [coordinator]);
 
   useEffect(() => {
     void refresh();
@@ -39,12 +42,12 @@ export function AuthProvider({ children }) {
     document.addEventListener("visibilitychange", onVisible);
     const interval = window.setInterval(onVisible, 60000);
     return () => {
-      revision.current++;
+      coordinator.invalidate();
       window.removeEventListener("focus", onVisible);
       document.removeEventListener("visibilitychange", onVisible);
       window.clearInterval(interval);
     };
-  }, [refresh]);
+  }, [refresh, coordinator]);
 
   useEffect(() => {
     if (!session.expiresAt) return;
@@ -52,10 +55,10 @@ export function AuthProvider({ children }) {
     return () => window.clearTimeout(timer);
   }, [session.expiresAt, refresh]);
 
-  async function mutate(action, payload) {
+  const mutate = useCallback(async (action, payload) => {
     if (mutation.current) return { success: false, message: "درخواست دیگری در حال انجام است." };
     mutation.current = true;
-    revision.current++;
+    coordinator.invalidate();
     setBusy(true);
     try {
       const result = await getService()[action](payload);
@@ -68,14 +71,15 @@ export function AuthProvider({ children }) {
       return result;
     } catch { return { success: false, message: "در انجام درخواست مشکلی پیش آمد." }; }
     finally { mutation.current = false; setBusy(false); }
-  }
+  }, [getService, coordinator]);
 
-  function updateDemoProfile(profile) {
+  const updateDemoProfile = useCallback((profile) => {
     if (demoMode) setSession(previous => previous.status === "authenticated" ? { ...previous, user: { ...previous.user, ...profile } } : previous);
-  }
+  }, []);
 
-  return <AuthContext.Provider value={{ ...session, demoMode, busy, refresh, updateDemoProfile,
-    login: payload => mutate("login", payload), register: payload => mutate("register", payload), logout: () => mutate("logout") }}>
+  const actions = useMemo(() => ({ login: payload => mutate("login", payload), register: payload => mutate("register", payload), logout: () => mutate("logout") }), [mutate]);
+  const value = useMemo(() => ({ ...session, demoMode, busy, refresh, updateDemoProfile, ...actions }), [session, busy, refresh, updateDemoProfile, actions]);
+  return <AuthContext.Provider value={value}>
     {children}
   </AuthContext.Provider>;
 }

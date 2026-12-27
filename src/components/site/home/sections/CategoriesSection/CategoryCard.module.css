@@ -90,7 +90,7 @@
 
 /* Desktop Hover */
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
 
   .card:hover {
     transform: translateY(-3px);
@@ -137,51 +137,22 @@
 }
 
 
-/* Touch Devices */
-
-@media (hover: none) {
-
-  .description {
+/* Touch: same reveal on press; a normal tap still follows the link. */
+@media (any-hover: none) {
+  .card:active .description {
     grid-template-rows: 1fr;
     opacity: 1;
+    transition-duration: 0ms;
   }
-
-  .overlay::after {
-    opacity: 0.7;
-  }
-
-  .content {
-    text-shadow: var(--effect-text-shadow-category-hover);
-  }
+  .card:active .image { transform: scale(1.06); }
+  .card:active .overlay::after { opacity: 1; }
+  .card:active .content { text-shadow: var(--effect-text-shadow-category-hover); }
 }
-
-
-/* Mobile: same content and image treatment as desktop, without hover. */
 
 @media (width < 640px) {
-
-  .card {
-    border-radius: 16px;
-    min-height: 0;
-  }
-
-  .description {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-
-  .overlay::after {
-    opacity: 0.7;
-  }
-
-  .content {
-    right: 10px;
-    left: 10px;
-    bottom: 12px;
-    text-shadow: var(--effect-text-shadow-category-hover);
-  }
+  .card { border-radius: 16px; min-height: 0; }
+  .content { right: 10px; left: 10px; bottom: 12px; }
 }
-
 
 /* Reduced Motion */
 
@@ -196,7 +167,8 @@
   }
 
   .card:hover,
-  .card:hover .image {
+  .card:hover .image,
+  .card:active .image {
     transform: none;
   }
 }

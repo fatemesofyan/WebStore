@@ -27,7 +27,8 @@ export function normalizeCart(input) {
   return [...lines.values()];
 }
 
-export function addCartItem(cart, { productId, variantId, quantity } = {}) {
+export function addCartItem(cart, input) {
+  const { productId, variantId, quantity } = input ?? {};
   const offer = resolveOffer(productId, variantId);
   if (!offer || !Number.isSafeInteger(quantity) || quantity <= 0) {
     return { success: false, message: "این گزینه در حال حاضر قابل خرید نیست." };
@@ -50,6 +51,7 @@ export function changeCartQuantity(cart, productId, variantId, quantity) {
 }
 
 export function removeCartItem(cart, productId, variantId) {
+  if (!isId(productId) || !isId(variantId)) return cart;
   return cart.filter(item => keyOf(item.productId, item.variantId) !== keyOf(productId, variantId));
 }
 

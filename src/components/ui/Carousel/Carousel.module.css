@@ -40,3 +40,68 @@
     transition-duration: 0ms !important;
   }
 }
+
+/* Shared manual shelf controls used by products and editorial cards. */
+.shelf:global(.swiper) {
+  --carousel-control-size: 40px;
+  --carousel-control-bg: var(--surface-card);
+  --carousel-control-border: var(--border-default);
+  --carousel-navigation-color: var(--brand-ink);
+  padding: 3px 2px;
+}
+
+.shelf :global(.swiper-wrapper) {
+  align-items: stretch;
+}
+
+.shelf :global(.swiper-slide) {
+  height: auto;
+}
+
+.shelf:global(.swiper) :global(.swiper-button-prev),
+.shelf:global(.swiper) :global(.swiper-button-next) {
+  width: var(--carousel-control-size);
+  height: var(--carousel-control-size);
+  top: 50%;
+  bottom: auto;
+  margin-top: 0;
+  border-radius: 50%;
+  background: var(--surface-card);
+  color: var(--brand-primary);
+  transform: translateY(-50%);
+}
+
+/* Use a lightweight chevron rather than Swiper's default icon font. */
+.shelf:global(.swiper) :global(.swiper-button-prev)::after,
+.shelf:global(.swiper) :global(.swiper-button-next)::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.shelf:global(.swiper) :global(.swiper-button-prev)::after,
+.shelf:global(.swiper-rtl) :global(.swiper-button-next)::after {
+  transform: rotate(-135deg);
+}
+
+.shelf:global(.swiper-rtl) :global(.swiper-button-prev)::after {
+  transform: rotate(45deg);
+}
+
+/* Swiper updates these classes on drag, navigation, resize and data changes. */
+.shelf:global(.swiper) :global(.swiper-button-disabled),
+.shelf:global(.swiper) :global(.swiper-button-lock) {
+  display: none;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .shelf:global(.swiper) :global(.swiper-button-prev:hover),
+  .shelf:global(.swiper) :global(.swiper-button-next:hover) {
+    background: var(--surface-hover);
+  }
+}

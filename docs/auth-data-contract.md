@@ -18,7 +18,7 @@ Demo is disabled in production builds even if the public environment variable is
 - Authenticated desktop: click disclosure, normal navigation links (not an ARIA application menu), close on outside click, Escape, focus leaving, breakpoint or route change.
 - Authenticated mobile: native modal bottom sheet with focus containment, close button, Escape, backdrop and scroll lock. When already inside the categories modal, the account shortcut closes that modal and navigates to account/login instead of nesting dialogs.
 - Account: `/account`, `/account/profile`, `/account/orders`, `/account/addresses` inherit noindex. The client guard waits for session state, redirects guests, hides protected UI on unavailable session and offers retry. Logout goes home. Session is checked on focus, visibility and at 60-second intervals; demo expiry also has a timer. The real server remains responsible for authorization.
-- Favorites link points to the existing public `/favorites` placeholder. Cart and favorites persistence/merge, real order status and support are not implemented in the supplied baseline. No fake support route is added. No cart/product logic is changed.
+- Favorites and cart are implemented as browser-local mock flows in Step 24; see `shopping-24.md` and `review-25.md`. Real order status and support are not implemented.
 
 ## Proposed real integration boundary (not confirmed against the Memora backend)
 
@@ -26,7 +26,7 @@ Configure same-origin **relative paths** through `NEXT_PUBLIC_MEMORA_LOGIN_URL`,
 
 - Login POST `{ identifier, password, rememberMe }`; registration POST `{ firstName, lastName, email, mobile?, password }`; confirmation is frontend-only. Registration password length 8–128 and optional Iranian mobile are provisional UI policies. Successful HTTP status and JSON `{ "success": true }` required. Login is not considered authenticated until the session endpoint confirms it.
 - Session GET: `401` or `{ "authenticated": false }` means guest. Successful `{ "authenticated": true, "user": { "id": "...", "firstName": "...", "lastName": "...", "email": "...", "mobile": "..." } }` means authenticated. Missing/malformed response or network/server failure means unavailable. Only allowlisted user fields enter client state. User ID is a string in this proposed contract.
-- Logout POST `{}` requires explicit success or 401 (already expired). On failure the UI reports an error instead of pretending the server session ended.
+- Logout POST `{}` requires explicit success, 204 (no content), or 401 (already expired). On failure the UI reports an error instead of pretending the server session ended.
 - Production must create and verify real sessions with appropriately configured Secure/HttpOnly/SameSite cookies, protect mutations against CSRF, enforce rate limits and authorization on every protected endpoint, and provide recovery, verification, renewal, account CRUD and order services. The client guard is **not** server-side route protection. No private customer data is included in static HTML. Do not configure endpoints that simply return unconditional success. Never put secrets/tokens in public env variables or logs.
 
 ## Verification

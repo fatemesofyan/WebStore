@@ -58,6 +58,9 @@ try {
   assert.equal(await page.evaluate(key => sessionStorage.getItem(key), DEMO_SESSION_KEY), null);
   await page.getByRole('link', { name: 'ورود و ثبت‌نام' }).click();
   await page.waitForURL('**/login?returnTo=*');
+  await page.goto(`${base}/account/profile`);
+  await page.waitForURL('**/login?returnTo=*');
+  assert.equal(new URL(page.url()).searchParams.get('returnTo'), '/account/profile');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
   console.log('Demo account browser test passed');
 } finally { await browser.close(); }

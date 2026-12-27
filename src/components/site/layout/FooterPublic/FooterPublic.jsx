@@ -1,8 +1,7 @@
 import Copyright from "./components/Copyright";
 import BrandInfo from "./components/BrandInfo";
-import CustomerSupport from "./components/CustomerSupport";
-import AboutUs from "./components/AboutUs";
-import Legal from "./components/Legal";
+import FooterNavigationGroup from "./components/FooterNavigationGroup";
+import { footerNavigation } from "./footerNavigation";
 import TrustBadges from "./components/TrustBadges";
 import SubscribeForm from "./components/SubscribeForm";
 import SocialLinks from "./components/SocialLinks";
@@ -112,9 +111,7 @@ export default function FooterPublic() {
               [&>*]:min-w-0
             "
           >
-            <AboutUs />
-            <CustomerSupport />
-            <Legal />
+            {footerNavigation.map(group => <FooterNavigationGroup key={group.title} {...group} />)}
           </div>
         </div>
 

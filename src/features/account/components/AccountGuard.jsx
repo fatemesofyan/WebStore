@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/config/routes";
@@ -12,8 +12,10 @@ export default function AccountGuard({ children }) {
   const { status, reason, refresh } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
+  const wasAuthenticated = useRef(false);
   useEffect(() => {
-    if (status === "guest") router.replace(reason === "logout" ? ROUTES.HOME : authHref(ROUTES.AUTH.LOGIN, pathname));
+    if (status === "authenticated") wasAuthenticated.current = true;
+    if (status === "guest") router.replace(reason === "logout" && wasAuthenticated.current ? ROUTES.HOME : authHref(ROUTES.AUTH.LOGIN, pathname));
   }, [status, reason, router, pathname]);
   if (status === "authenticated") return children;
   return <section className="mx-auto max-w-lg px-6 py-16 text-center">

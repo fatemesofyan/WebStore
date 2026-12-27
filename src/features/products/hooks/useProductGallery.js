@@ -1,23 +1,15 @@
 import { useState } from "react";
 
-export default function useProductGallery({ product, controlledFavorite, onToggleFavorite }) {
+export default function useProductGallery({ product }) {
   const images = product.images;
   const primaryImage = images.find((image) => image.isPrimary) ?? images[0];
   const [selectedId, setSelectedId] = useState(primaryImage?.id);
-  const [localFavorite, setLocalFavorite] = useState(false);
   const [shareMessage, setShareMessage] = useState("");
   const [failedIds, setFailedIds] = useState([]);
   const selectedImage = images.find((image) => image.id === selectedId) ?? primaryImage;
   const selectedIndex = images.findIndex((image) => image.id === selectedImage?.id);
-  const isFavorite = typeof controlledFavorite === "boolean" ? controlledFavorite : localFavorite;
-
   function markFailed(id) {
     setFailedIds((ids) => ids.includes(id) ? ids : [...ids, id]);
-  }
-
-  function toggleFavorite() {
-    if (onToggleFavorite) return onToggleFavorite(product.id);
-    if (typeof controlledFavorite !== "boolean") setLocalFavorite((current) => !current);
   }
 
   async function share() {
@@ -39,5 +31,5 @@ export default function useProductGallery({ product, controlledFavorite, onToggl
     }
   }
 
-  return { images, primaryImage, selectedImage, selectedIndex, setSelectedId, isFavorite, toggleFavorite, share, shareMessage, failedIds, markFailed };
+  return { images, primaryImage, selectedImage, selectedIndex, setSelectedId, share, shareMessage, failedIds, markFailed };
 }

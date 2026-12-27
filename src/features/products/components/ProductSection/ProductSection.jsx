@@ -3,23 +3,14 @@
 import { useId } from "react";
 import Link from "next/link";
 import { FiArrowLeft } from "react-icons/fi";
-import { SwiperSlide } from "swiper/react";
-import { Keyboard } from "swiper/modules";
-import Carousel from "@/components/ui/Carousel/Carousel";
+import ShelfCarousel from "@/components/ui/Carousel/ShelfCarousel";
 import Button from "@/components/ui/Button/Button";
 import { ROUTES } from "@/config/routes";
 
 import ProductCard from "../ProductCard/ProductCard";
 import { mockProducts } from "../../mocks/products";
-import getProductPricing from "../../utils/getProductPricing";
 import styles from "./ProductSection.module.css";
 
-const productModules = [Keyboard];
-const productBreakpoints = {
-  640: { spaceBetween: 16 },
-  1024: { spaceBetween: 20 },
-};
-const keyboard = { enabled: true, onlyInViewport: true };
 const accessibility = {
   prevSlideMessage: "محصولات قبلی",
   nextSlideMessage: "محصولات بعدی",
@@ -34,6 +25,8 @@ export default function ProductSection({
   showCatalogLink = false,
   limit,
   carouselClassName,
+  collectionKey,
+  catalogHref = ROUTES.PRODUCTS,
 }) {
   const headingId = useId();
   const visibleProducts = limit == null ? products : products.slice(0, limit);
@@ -46,13 +39,13 @@ export default function ProductSection({
       key={product.id}
       product={product}
       mobileLayout={mobileLayout}
-      pricing={getProductPricing(product)}
     />
   );
 
   return (
     <section
       aria-labelledby={headingId}
+      data-product-section={collectionKey}
       className="
         mx-auto w-full max-w-7xl
         px-4 sm:px-6 lg:px-8
@@ -83,7 +76,7 @@ export default function ProductSection({
         {showCatalogLink && (
           <Button
             as={Link}
-            href={ROUTES.PRODUCTS}
+            href={catalogHref}
             variant="outline"
             aria-label="مشاهده همه محصولات"
             className="shrink-0 min-h-11 gap-1.5 px-2.5! text-xs! sm:text-sm! font-semibold whitespace-nowrap sm:gap-2 sm:px-7!"
@@ -96,22 +89,13 @@ export default function ProductSection({
       </div>
 
       {isCarousel ? (
-        <Carousel
+        <ShelfCarousel
           data-product-layout="carousel"
           className={[styles.products, carouselClassName].filter(Boolean).join(" ")}
-          modules={productModules}
-          slidesPerView="auto"
-          spaceBetween={12}
-          breakpoints={productBreakpoints}
-          keyboard={keyboard}
           a11y={accessibility}
         >
-          {visibleProducts.map((product) => (
-            <SwiperSlide key={product.id}>
-              {renderCard(product)}
-            </SwiperSlide>
-          ))}
-        </Carousel>
+          {visibleProducts.map(renderCard)}
+        </ShelfCarousel>
       ) : (
         <div data-product-layout="list" className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {visibleProducts.map(renderCard)}

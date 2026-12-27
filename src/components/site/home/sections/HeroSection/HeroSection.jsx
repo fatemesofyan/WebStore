@@ -113,7 +113,6 @@ export default function HeroSection() {
         className={styles.autoplayControl}
         aria-label={isPlaying ? "توقف حرکت خودکار بنرها" : "شروع حرکت خودکار بنرها"}
         onClick={toggleAutoplay}
-
       >
         {isPlaying ? "توقف حرکت خودکار بنرها" : "شروع حرکت خودکار بنرها"}
       </button>

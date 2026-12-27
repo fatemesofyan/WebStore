@@ -8,8 +8,8 @@ import getProductPricing from "../../../utils/getProductPricing";
 import { useId } from "react";
 import Link from "next/link";
 import { ROUTES } from "@/config/routes";
-import { useShopping } from "@/features/shopping/components/ShoppingProvider";
-import { FiHeart, FiShoppingBag } from "react-icons/fi";
+import { useShoppingPurchase } from "@/features/shopping/components/ShoppingProvider";
+import { FiShoppingBag } from "react-icons/fi";
 import Button from "@/components/ui/Button/Button";
 
 function ProductPrice({ variant, quantity }) {
@@ -85,18 +85,12 @@ function AddToCartButton({ hint, message, isSubmitting, onAdd }) {
 }
 
 export default function ProductPurchasePanel({ product, content }) {
-  const { ready, addToCart, favorites, toggleFavorite } = useShopping();
-  const favorite = favorites.includes(String(product.id));
+  const { ready, addToCart } = useShoppingPurchase();
   const purchase = useProductPurchase({ product, onAddToCart: ready && !product.isPreviewOnly ? addToCart : undefined });
   const { selectedVariant, isSubmitting } = purchase;
   return (
     <section dir="rtl" aria-labelledby="product-title" className="flex min-w-0 flex-col gap-3 sm:gap-4 lg:sticky lg:top-24 lg:gap-5">
-      <div className="flex items-start gap-2">
-        <div className="min-w-0 flex-1"><ProductHeading product={product} content={content} /></div>
-        <Button variant="subtle" disabled={!ready} aria-pressed={favorite} aria-label={favorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"} onClick={() => toggleFavorite(product.id)} className="size-11! shrink-0 rounded-full! p-0!">
-          <FiHeart aria-hidden="true" size={21} className={favorite ? "fill-product-favorite text-product-favorite" : ""} />
-        </Button>
-      </div>
+      <ProductHeading product={product} content={content} />
       <ProductPrice variant={selectedVariant} quantity={purchase.quantity} />
       <ProductOptions
         variants={product.variants}

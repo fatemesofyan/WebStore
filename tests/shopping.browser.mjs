@@ -17,6 +17,7 @@ test('guest favorites, cart, quantity, reload and login transfer on desktop and 
         const card = page.locator(`[data-product-card="${slug}"]`);
         await card.getByRole('button', { name: 'افزودن به علاقه‌مندی‌ها' }).click();
         await card.getByRole('button', { name: 'حذف از علاقه‌مندی‌ها' }).waitFor();
+        if (width < 1024) await page.getByRole('button', { name: 'دسته‌بندی', exact: true }).click();
         await page.getByRole('link', { name: /^علاقه‌مندی‌ها، 1 محصول$/ }).click();
         await page.waitForURL('**/favorites');
         await page.locator(`[data-product-card="${slug}"]`).locator('h3 a').click();

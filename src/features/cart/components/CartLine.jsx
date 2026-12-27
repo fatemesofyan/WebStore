@@ -12,7 +12,7 @@ export default function CartLine({ line, onQuantity, onRemove }) {
   const href = ROUTES.PRODUCT_DETAIL(product.slug);
   return <li data-cart-line={line.key} className="grid grid-cols-[80px_minmax(0,1fr)] gap-3 rounded-xl border border-border-default bg-surface-card p-3 sm:grid-cols-[112px_minmax(0,1fr)] sm:gap-5 sm:p-5">
     <Link href={href} aria-label={`مشاهده ${product.name}`} className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-lg bg-surface-card text-brand-ink focus-visible:outline-2 focus-visible:outline-border-focus">
-      {image?.url ? <Image src={image.url} alt={image.alt || product.name} fill sizes="112px" className="object-contain p-1" /> : <FiImage size={26} aria-hidden="true" />}
+      {image?.url ? <Image src={image.url} alt={image.alt || product.name} fill sizes="(max-width: 639px) 80px, 112px" className="object-contain p-1" /> : <FiImage size={26} aria-hidden="true" />}
       {image?.isIllustration && <span className="absolute bottom-0 bg-surface-card/95 px-1 text-[10px] text-text-secondary">تصویر نمونه</span>}
     </Link>
     <div className="min-w-0 space-y-3">

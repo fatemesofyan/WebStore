@@ -1,0 +1,43 @@
+.article { max-width: 74rem; margin-inline: auto; padding: 1.25rem 1rem 2rem; }
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .8rem; line-height: 1.9; color: var(--text-muted); margin-bottom: 1rem; }
+.breadcrumb a { color: var(--brand-ink); }
+.breadcrumb svg { width: .85rem; height: .85rem; flex-shrink: 0; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 1px solid var(--border-default); border-radius: 1.25rem; background: var(--surface-section); }
+.heroCopy { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding: 1.5rem; }
+.category { color: var(--brand-ink); font-size: .85rem; font-weight: 600; }
+.hero h1 { font-size: clamp(1.65rem, 3vw, 2.7rem); font-weight: 800; line-height: 1.6; color: var(--text-primary); }
+.intro { color: var(--text-secondary); font-size: 1rem; line-height: 2; }
+.byline { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; color: var(--text-muted); font-size: .8rem; line-height: 1.8; }
+.byline span { display: inline-flex; align-items: center; gap: .35rem; }
+.dot { height: 4px; width: 4px; background: var(--brand-primary); border-radius: 50%; }
+.heroImage { position: relative; min-width: 0; aspect-ratio: 16 / 10; background: var(--brand-primary-soft); overflow: hidden; }
+.cover { object-fit: cover; }
+.readingLayout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+.contents { min-width: 0; padding: 1rem 1.25rem; border: 1px solid var(--border-default); border-radius: .9rem; background: var(--surface-card); }
+.contents h2 { display: flex; align-items: center; gap: .5rem; font-size: 1rem; color: var(--brand-ink); font-weight: 700; }
+.contents ol { margin-top: .65rem; list-style: decimal; padding-inline-start: 1.3rem; color: var(--text-secondary); }
+.contents li { line-height: 1.7; padding-block: .4rem; font-size: .9rem; }
+.contents li::marker { color: var(--brand-primary); }
+.contents a:hover, .breadcrumb a:hover { color: var(--brand-ink); text-decoration: underline; text-underline-offset: .25rem; }
+.contents a:focus-visible, .breadcrumb a:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; border-radius: 2px; }
+.body { min-width: 0; max-width: 47rem; }
+.bodySection { padding: .5rem 0 1.5rem; scroll-margin-top: 9rem; }
+.bodySection + .bodySection { border-top: 1px solid var(--border-subtle); padding-top: 1.5rem; }
+.bodySection h2 { color: var(--text-primary); font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 750; line-height: 1.8; margin-bottom: .65rem; }
+.bodySection p, .takeaway p { color: var(--text-secondary); font-size: 1rem; line-height: 2.15; overflow-wrap: anywhere; }
+.takeaway { background: var(--surface-section); border-inline-start: 3px solid var(--brand-primary); border-radius: .6rem; padding: 1.25rem; }
+.takeaway strong { display: block; color: var(--brand-ink); font-weight: 700; margin-bottom: .4rem; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding: 1.2rem; border: 1px solid var(--border-default); border-radius: .9rem; background: var(--surface-card); }
+.cta h2 { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+.cta p { font-size: .85rem; color: var(--text-secondary); line-height: 1.9; margin-top: .3rem; }
+@media (min-width: 768px) {
+  .article { padding: 2rem 1.5rem 3rem; }
+  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .heroCopy { padding: clamp(1.5rem, 4vw, 3.5rem); }
+  .heroImage { aspect-ratio: auto; min-height: 22rem; }
+  .readingLayout { grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); column-gap: clamp(2rem, 5vw, 5rem); margin: 3rem auto 0; align-items: start; max-width: 66rem; }
+  .contents { grid-column: 2; grid-row: 1; position: sticky; top: 9rem; }
+  .body { grid-column: 1; grid-row: 1; }
+  .bodySection p, .takeaway p { font-size: 1.075rem; }
+}
+@media (max-width: 480px) { .heroCopy { padding: 1.25rem; } .cta a { width: 100%; } .heroImage { grid-row: 2; } }

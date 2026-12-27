@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { ModalBottomNav } from "./MobileBottomNav";
 import NavIcon from "../NavIcon";
 import Link from "next/link";
+import { ROUTES } from "@/config/routes";
 
 function MobileCategoryList({ categories, onClose }) {
   return (
@@ -31,6 +32,7 @@ export default function MobileCategoriesModal({
   tabs,
   categories = [],
   cartCount = 0,
+  favoriteCount = 0,
 }) {
   const dialogRef = useRef(null);
 
@@ -106,6 +108,13 @@ export default function MobileCategoriesModal({
           </div>
 
           <MobileCategoryList categories={categories} onClose={onClose} />
+          <Link href={ROUTES.FAVORITES} onClick={onClose}
+            aria-label={`علاقه‌مندی‌ها، ${favoriteCount} محصول`}
+            className="flex min-h-12 items-center gap-3 border-t border-border-subtle px-2 text-sm text-brand-ink focus-visible:outline-2 focus-visible:outline-border-focus">
+            <NavIcon name="heart" className="size-5" />
+            علاقه‌مندی‌ها
+            <span className="ms-auto">{favoriteCount.toLocaleString("fa-IR")}</span>
+          </Link>
         </section>
 
         <ModalBottomNav tabs={tabs} cartCount={cartCount} onClose={onClose} />

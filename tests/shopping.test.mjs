@@ -111,3 +111,41 @@ test('guest cross-tab update and corrupt storage recovery', () => {
   assert.equal(store.getSnapshot().cart[0].quantity, 3);
   assert.deepEqual(store.getSnapshot().favorites, ['2']);
 });
+
+test('favorite snapshot remains unchanged for unrelated shopping operations and rejects stale sessions', async () => {
+  const { selectProductFavorite, initialShoppingSnapshot } = await import('../src/features/shopping/services/shoppingStore.js');
+  const io = adapters(); const store = createShoppingStore();
+  assert.equal(selectProductFavorite(initialShoppingSnapshot, 'guest', 1), 0);
+  store.activate('guest', io);
+  const select = id => selectProductFavorite(store.getSnapshot(), 'guest', id);
+  assert.equal(select(1), 1);
+  store.add('guest', item());
+  assert.equal(select(1), 1);
+  store.toggle('guest', 2);
+  assert.equal(select(1), 1);
+  assert.equal(select(2), 2);
+  store.toggle('guest', 1);
+  assert.equal(select(1), 2);
+  store.activate(account, io);
+  assert.equal(select(1), 0);
+  assert.equal(selectProductFavorite(store.getSnapshot(), account, '1'), 2);
+});
+
+test('invalid favorite identifiers do not mutate or publish the shopping snapshot', () => {
+  const store = createShoppingStore(); store.activate('guest', adapters());
+  const original = store.getSnapshot(); let notifications = 0;
+  const unsubscribe = store.subscribe(() => notifications++);
+  for (const id of [null, 999, {}, { toString: null }, Infinity]) {
+    assert.equal(store.toggle('guest', id).success, false);
+    assert.equal(store.getSnapshot(), original);
+  }
+  assert.equal(notifications, 0); unsubscribe();
+});
+
+test('malformed cart payloads and identifiers do not throw or alter valid lines', () => {
+  assert.equal(addCartItem([], null).success, false);
+  assert.equal(addCartItem([], undefined).success, false);
+  const lines = normalizeCart([item(2)]);
+  assert.equal(removeCartItem(lines, { toString: null }, 101), lines);
+  assert.equal(removeCartItem(lines, 1, { toString: null }), lines);
+});

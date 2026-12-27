@@ -7,6 +7,12 @@ const empty = () => ({ cart: [], favorites: [] });
 export const initialShoppingSnapshot = Object.freeze({ scope: null, cart: Object.freeze([]), favorites: Object.freeze([]), persistent: true });
 const unavailable = { success: false, message: "لطفاً تا آماده شدن سبد خرید صبر کنید." };
 
+// A stable primitive for useSyncExternalStore; 0 = unavailable, 1 = ready, 2 = saved.
+export function selectProductFavorite(snapshot, scope, productId) {
+  if (!scope || scope !== snapshot.scope) return 0;
+  return snapshot.favorites.includes(String(productId)) ? 2 : 1;
+}
+
 export function normalizeShopping(value) {
   return { cart: normalizeCart(value?.cart), favorites: normalizeFavorites(value?.favorites) };
 }
@@ -81,6 +87,7 @@ export function createShoppingStore() {
     const result = operation(snapshot);
     if (!result.success) return result;
     const data = { cart: result.cart ?? snapshot.cart, favorites: result.favorites ?? snapshot.favorites };
+    if (data.cart === snapshot.cart && data.favorites === snapshot.favorites) return { success: true };
     publish({ scope, ...data, persistent: persist(scope, data) && !transferPending });
     return { success: true };
   }
@@ -91,7 +98,12 @@ export function createShoppingStore() {
     add: (scope, item) => update(scope, state => addCartItem(state.cart, item)),
     quantity: (scope, productId, variantId, quantity) => update(scope, state => changeCartQuantity(state.cart, productId, variantId, quantity)),
     remove: (scope, productId, variantId) => update(scope, state => ({ success: true, cart: removeCartItem(state.cart, productId, variantId) })),
-    toggle: (scope, id) => update(scope, state => ({ success: true, favorites: toggleFavorite(state.favorites, id) })),
+    toggle: (scope, id) => update(scope, state => {
+      const favorites = toggleFavorite(state.favorites, id);
+      return favorites === state.favorites
+        ? { success: false, message: "این محصول در کاتالوگ موجود نیست." }
+        : { success: true, favorites };
+    }),
     syncGuest() {
       if (snapshot.scope !== "guest") return;
       const data = normalizeShopping(read(guestStorage, GUEST_KEY));

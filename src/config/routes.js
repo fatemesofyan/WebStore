@@ -9,6 +9,9 @@ export const ROUTES = Object.freeze({
 
   PRODUCTS: "/products",
 
+  PRODUCT_COLLECTION: (key) =>
+    `/products?collection=${encodeURIComponent(key)}`,
+
   PRODUCT_DETAIL: (slug) =>
     `/products/${encodeURIComponent(slug)}`,
 
@@ -33,6 +36,14 @@ export const ROUTES = Object.freeze({
   ABOUT: "/about",
 
   CONTACT: "/contact",
+
+  HELP: {
+    POLICY: "/help/policy",
+    RETURNS: "/help/returns",
+    SHIPPING: "/help/shipping",
+    AUTHENTICITY: "/help/authenticity",
+    PAYMENT: "/help/payment",
+  },
 
   BLOG: "/blog",
 

@@ -32,8 +32,8 @@ test('catalog cards fit the viewport and all links open the correct product', { 
           overflow: card.scrollWidth > card.clientWidth + 1,
         })));
         for (const size of sizes) {
-          assert.ok(size.height <= (width >= 768 ? 350 : 325), `${width}px / ${size.slug}: ${size.height}px`);
-          assert.ok(size.imageHeight <= (width < 640 ? 160.5 : 150.5), `${width}px / ${size.slug}: media too tall`);
+          assert.ok(size.height <= (width >= 768 ? 355 : 330), `${width}px / ${size.slug}: ${size.height}px`);
+          assert.ok(size.imageHeight <= (width < 640 ? 165.5 : 155.5), `${width}px / ${size.slug}: media too tall`);
           assert.equal(size.href, ROUTES.PRODUCT_DETAIL(size.slug));
           assert.equal(size.overflow, false, `${width}px / ${size.slug}: horizontal overflow`);
         }

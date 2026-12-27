@@ -12,7 +12,7 @@ test('hero art direction, navigation and product drag/last item work in RTL', { 
       try {
         await page.goto(base);
         const hero = page.locator('[data-hero-carousel]');
-        const products = page.locator('[data-product-layout="carousel"]');
+        const products = page.locator('[data-product-section="memora"] [data-product-layout="carousel"]');
         await page.waitForFunction(() => [...document.querySelectorAll('[data-hero-carousel], [data-product-layout="carousel"]')].every(el => el.swiper?.initialized));
         assert.equal(await hero.locator('.swiper-slide').count(), 3);
         assert.equal(await products.locator('[data-product-card]').count(), 16);
@@ -67,7 +67,7 @@ test('header and carousel controls remain scoped and responsive', { timeout: 120
       try {
         await page.goto(base);
         const hero = page.locator('[data-hero-carousel]');
-        const products = page.locator('[data-product-layout="carousel"]');
+        const products = page.locator('[data-product-section="memora"] [data-product-layout="carousel"]');
         await page.waitForFunction(() => document.querySelector('[data-hero-carousel]')?.swiper?.initialized && document.querySelector('[data-product-layout="carousel"]')?.swiper?.initialized);
         assert.equal(await hero.locator('.swiper-button-prev, .swiper-button-next').count(), 0);
         assert.equal(await products.locator('.swiper-scrollbar, .swiper-pagination').count(), 0);
@@ -120,12 +120,12 @@ test('hero autoplay advances after five seconds, permits manual navigation and c
       await page.mouse.move(1, 1);
       await page.waitForFunction(() => document.querySelector('[data-hero-carousel]').swiper.activeIndex === 0);
       await page.waitForFunction(() => document.querySelector('[data-hero-carousel]').swiper.activeIndex !== 0, undefined, { timeout: 8000 });
-      await page.getByRole('button', { name: 'توقف حرکت خودکار بنرها' }).click();
+      await page.getByRole('button', { name: 'توقف حرکت خودکار بنرها' }).press('Enter');
       await page.waitForFunction(() => !document.querySelector('[data-hero-carousel]').swiper.autoplay.running);
       const stoppedIndex = await hero.evaluate(el => el.swiper.activeIndex);
       await page.waitForTimeout(5500);
       assert.equal(await hero.evaluate(el => el.swiper.activeIndex), stoppedIndex);
-      await page.getByRole('button', { name: 'شروع حرکت خودکار بنرها' }).click();
+      await page.getByRole('button', { name: 'شروع حرکت خودکار بنرها' }).press('Enter');
       await page.waitForFunction(() => document.querySelector('[data-hero-carousel]').swiper.autoplay.running);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.waitForFunction(() => !document.querySelector('[data-hero-carousel]').swiper.autoplay.running);

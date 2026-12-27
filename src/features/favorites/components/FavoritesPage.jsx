@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { FiHeart } from "react-icons/fi";
 import { useShopping } from "@/features/shopping/components/ShoppingProvider";
 import { ShoppingPageState, StorageNotice } from "@/features/shopping/components/ShoppingPageState";
@@ -8,7 +9,7 @@ import { getFavoriteProducts } from "../utils/favorites";
 
 export default function FavoritesPage() {
   const { favorites, ready, unavailable, persistent } = useShopping();
-  const products = getFavoriteProducts(favorites);
+  const products = useMemo(() => getFavoriteProducts(favorites), [favorites]);
   return <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8" aria-labelledby="favorites-title">
     <header className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
       <div><h1 id="favorites-title" className="text-xl font-bold text-text-primary sm:text-3xl">علاقه‌مندی‌های من</h1><p className="mt-2 text-sm text-text-secondary">رایحه‌هایی که برای بعد نگه داشته‌اید.</p></div>

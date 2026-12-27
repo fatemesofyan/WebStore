@@ -1,12 +1,12 @@
+"use client";
+
 import { useState } from "react";
 import Image from "next/image";
-import { FiHeart, FiImage } from "react-icons/fi";
+import { FiImage } from "react-icons/fi";
+import ProductFavoriteButton from "@/features/favorites/components/ProductFavoriteButton";
 
 export default function ProductImage({
   product,
-  isFavorite = false,
-  onToggleFavorite,
-  favoriteDisabled = false,
   children,
   eager = false,
   mobileLayout = "grid",
@@ -24,7 +24,7 @@ export default function ProductImage({
     !source.includes("\\") && source !== failedSource;
 
   return (
-    <div data-product-media="true" className={`relative h-[clamp(120px,34vw,160px)] sm:h-[145px] lg:h-[150px] overflow-hidden rounded-lg bg-surface-card ${isMobileList ? "max-sm:h-auto max-sm:min-h-[136px] max-sm:w-[40%] max-sm:shrink-0" : isCarousel ? "max-sm:h-[clamp(120px,34vw,150px)]" : ""}`}>
+    <div data-product-media="true" className={`relative h-[clamp(125px,calc(34vw_+_5px),165px)] sm:h-[150px] lg:h-[155px] overflow-hidden rounded-lg bg-surface-card ${isMobileList ? "max-sm:h-auto max-sm:min-h-[141px] max-sm:w-[40%] max-sm:shrink-0" : isCarousel ? "max-sm:h-[clamp(125px,calc(34vw_+_5px),155px)]" : ""}`}>
       {hasImage ? (
         <Image
           src={source}
@@ -45,18 +45,11 @@ export default function ProductImage({
         </div>
       )}
 
-      {typeof onToggleFavorite === "function" && (
-        <button
-          type="button"
-          aria-label={isFavorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
-          aria-pressed={isFavorite}
-          disabled={favoriteDisabled}
-          onClick={onToggleFavorite}
-          className={`absolute right-1 top-1 z-20 grid size-11 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 place-items-center rounded-full bg-surface-card/90 text-brand-ink transition-colors hover:text-product-favorite focus-visible:outline-2 focus-visible:outline-border-focus sm:right-2 sm:top-2 ${isMobileList ? "max-sm:top-0 max-sm:right-0" : ""}`}
-        >
-          <FiHeart aria-hidden="true" size={18} className={isFavorite ? "fill-product-favorite text-product-favorite" : ""} />
-        </button>
-      )}
+      <ProductFavoriteButton
+        productId={product.id}
+        appearance="plain"
+        className={`absolute right-1 top-1 z-20 grid size-11 cursor-pointer place-items-center rounded-full bg-surface-card/90 text-brand-ink transition-colors hover:text-product-favorite focus-visible:outline-2 focus-visible:outline-border-focus sm:right-2 sm:top-2 ${isMobileList ? "max-sm:top-0 max-sm:right-0" : ""}`}
+      />
 
       {hasImage && primary?.isIllustration && (
         <span className="pointer-events-none absolute bottom-1 start-1 z-10 rounded bg-surface-card/95 px-1.5 py-0.5 text-[10px] font-medium leading-4 text-text-secondary">تصویر نمونه</span>

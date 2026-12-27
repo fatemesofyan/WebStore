@@ -20,9 +20,9 @@
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  padding: 0 4px;
+  padding: 0 2px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--surface-overlay) 38%, transparent);
+  background: transparent;
 }
 
 /* Small visible dots with a separate 24px interactive target. */
@@ -32,11 +32,15 @@
   height: 24px;
   margin: 0;
   border: 9px solid transparent;
+  background-color: var(--carousel-pagination-inactive-color);
   background-clip: content-box;
+  opacity: .7;
 }
 
 .hero:global(.swiper) :global(.swiper-pagination-bullet-active) {
   border-width: 8px;
+  background-color: var(--carousel-pagination-color);
+  opacity: 1;
 }
 
 /* No visible play/pause icon. Reveal the text control only on keyboard focus. */
@@ -104,39 +108,4 @@
   .banner {
     aspect-ratio: 3 / 1;
   }
-}
-
-/* MEMORA 22.1 HOTFIX */
-
-.hero:global(.swiper) :global(.swiper-pagination) {
-  bottom: 10px;
-  padding: 0 2px;
-  background: transparent;
-}
-
-.hero:global(.swiper) :global(.swiper-pagination-bullet) {
-  box-sizing: border-box;
-  width: 24px;
-  height: 24px;
-  margin: 0;
-  border: 9px solid transparent;
-  background-color: var(--brand-primary-subtle);
-  background-clip: content-box;
-  opacity: .7;
-}
-
-.hero:global(.swiper) :global(.swiper-pagination-bullet-active) {
-  border-width: 8px;
-  background-color: var(--brand-primary-soft);
-  opacity: 1;
-}
-
-.autoplayControl:not(:focus-visible) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  pointer-events: none;
 }

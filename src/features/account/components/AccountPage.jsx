@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FiPackage, FiMapPin, FiUser, FiHeart } from "react-icons/fi";
 import { ROUTES } from "@/config/routes";
 import { useAuth } from "@/context/AuthContext";
+import LogoutButton from "./LogoutButton";
 
 const cards = [
   { href: ROUTES.ACCOUNT_ORDERS, title: "سفارش‌های من", description: "پیگیری و مشاهده سفارش‌ها", Icon: FiPackage },
@@ -22,5 +23,6 @@ export default function AccountPage() {
         <span className="min-w-0"><span className="block font-semibold">{title}</span><span className="mt-1 block text-xs leading-5 text-text-secondary">{description}</span></span>
       </Link>)}
     </div>
+    <div className="mt-6 border-t border-border-default pt-3 lg:hidden"><LogoutButton /></div>
   </>;
 }

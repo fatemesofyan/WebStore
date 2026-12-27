@@ -1,9 +1,10 @@
 "use client";
 
+import ProductFavoriteButton from "@/features/favorites/components/ProductFavoriteButton";
 import useProductGallery from "../../../hooks/useProductGallery";
 import ProductThumbnails from "./ProductThumbnails";
 import Image from "next/image";
-import { FiHeart, FiShare2, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FiShare2, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import Button from "@/components/ui/Button/Button";
 
 function ProductMainImage({ selectedImage, primaryImageId, failed, onError }) {
@@ -34,23 +35,13 @@ function ProductMainImage({ selectedImage, primaryImageId, failed, onError }) {
   );
 }
 
-function ProductGalleryActions({ isFavorite, handleFavorite, handleShare }) {
+function ProductGalleryActions({ productId, handleShare }) {
   return (
     <div className="absolute right-3 top-3 z-10 flex items-center gap-2 sm:right-4 sm:top-4">
-      <Button
-        variant="subtle"
-        type="button"
-        aria-label={isFavorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
-        aria-pressed={isFavorite}
-        onClick={handleFavorite}
+      <ProductFavoriteButton
+        productId={productId}
         className="size-11 sm:size-10 shrink-0 min-h-11! sm:min-h-10! rounded-full! px-0! shadow-memora-sm"
-      >
-        <FiHeart
-          aria-hidden="true"
-          size={18}
-          className={`shrink-0 ${isFavorite ? "fill-product-favorite text-product-favorite" : ""}`}
-        />
-      </Button>
+      />
       <Button
         variant="subtle"
         type="button"
@@ -64,13 +55,13 @@ function ProductGalleryActions({ isFavorite, handleFavorite, handleShare }) {
   );
 }
 
-export default function ProductGallery({ product, isFavorite, onToggleFavorite }) {
-  const gallery = useProductGallery({ product, controlledFavorite: isFavorite, onToggleFavorite });
+export default function ProductGallery({ product }) {
+  const gallery = useProductGallery({ product });
   const { images, selectedImage, selectedIndex } = gallery;
   return (
     <section dir="rtl" aria-label="گالری تصاویر محصول" className="mx-auto w-full min-w-0 max-w-[560px]">
       <div className="relative isolate overflow-hidden rounded-2xl border border-border-default bg-surface-card">
-        <ProductGalleryActions isFavorite={gallery.isFavorite} handleFavorite={gallery.toggleFavorite} handleShare={gallery.share} />
+        <ProductGalleryActions productId={product.id} handleShare={gallery.share} />
         {images.length > 1 && (
           <div className="pointer-events-none absolute inset-x-3 top-1/2 z-10 flex -translate-y-1/2 justify-between sm:inset-x-5" dir="ltr">
             <button type="button" aria-label="تصویر قبلی" onClick={() => gallery.setSelectedId(images[(selectedIndex - 1 + images.length) % images.length].id)} className="pointer-events-auto grid size-11 sm:size-10 place-items-center rounded-full border border-border-default bg-surface-card text-brand-primary transition-colors hover:border-brand-primary focus-visible:outline-2 focus-visible:outline-border-focus"><FiChevronLeft size={20} /></button>

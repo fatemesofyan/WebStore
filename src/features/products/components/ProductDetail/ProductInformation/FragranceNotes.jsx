@@ -67,7 +67,6 @@ function NoteRow({ note }) {
                 <Image
                   src={imageUrl}
                   alt=""
-                  loading="eager"
                   width={80}
                   height={80}
                   className="size-[64px] rounded-lg border border-border-subtle bg-surface-card object-contain sm:size-[80px]"

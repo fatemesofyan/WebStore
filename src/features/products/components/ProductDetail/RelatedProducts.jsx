@@ -2,7 +2,6 @@ import Link from "next/link";
 import { FiChevronLeft } from "react-icons/fi";
 import { ROUTES } from "@/config/routes";
 import ProductCard from "../ProductCard/ProductCard";
-import getProductPricing from "../../utils/getProductPricing";
 
 export default function RelatedProducts({ relatedProducts = [] }) {
   const hasRelated = relatedProducts.length > 0;
@@ -25,7 +24,7 @@ export default function RelatedProducts({ relatedProducts = [] }) {
       {hasRelated && (
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {relatedProducts.map((product) => (
-            <ProductCard key={product.id} product={product} pricing={getProductPricing(product)} eager />
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       )}

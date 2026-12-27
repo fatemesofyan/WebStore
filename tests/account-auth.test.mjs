@@ -97,3 +97,64 @@ test('address validation normalizes Persian digits and rejects invalid required 
 test('account navigation only points to implemented routes', () => {
   assert.deepEqual(accountLinks.map(link => link.href), ['/account','/account/orders','/favorites','/account/addresses','/account/profile']);
 });
+
+test('logout supports HTTP 204 without attempting to read an empty JSON body', async () => {
+  const service = createAuthService({ logoutUrl: '/api/logout', fetcher: async () => new Response(null, { status: 204 }) });
+  assert.deepEqual(await service.logout(), { success: true });
+});
+
+test('session refresh coalesces concurrent requests and can retry after completion', async () => {
+  const { createSessionRefreshCoordinator } = await import('../src/features/auth/services/sessionRefreshCoordinator.js');
+  let calls = 0, release;
+  const coordinator = createSessionRefreshCoordinator(() => {
+    calls++;
+    return new Promise(resolve => { release = resolve; });
+  });
+  const received = [];
+  const a = coordinator.refresh(value => received.push(value));
+  const b = coordinator.refresh(value => received.push(value));
+  assert.equal(a, b);
+  await Promise.resolve();
+  assert.equal(calls, 1);
+  release({ status: 'guest' });
+  await a;
+  assert.deepEqual(received, [{ status: 'guest' }]);
+  const retry = coordinator.refresh(value => received.push(value));
+  await Promise.resolve();
+  assert.equal(calls, 2);
+  release({ status: 'unavailable' });
+  await retry;
+  assert.equal(received.at(-1).status, 'unavailable');
+});
+
+test('session refresh ignores an invalidated response without clearing a newer request', async () => {
+  const { createSessionRefreshCoordinator } = await import('../src/features/auth/services/sessionRefreshCoordinator.js');
+  const resolvers = [];
+  const coordinator = createSessionRefreshCoordinator(() => new Promise(resolve => resolvers.push(resolve)));
+  const received = [];
+  const stale = coordinator.refresh(value => received.push(value));
+  await Promise.resolve();
+  coordinator.invalidate();
+  const current = coordinator.refresh(value => received.push(value));
+  await Promise.resolve();
+  resolvers[0]({ status: 'authenticated' });
+  await stale;
+  assert.deepEqual(received, []);
+  assert.equal(coordinator.refresh(value => received.push(value)), current);
+  resolvers[1]({ status: 'guest' });
+  await current;
+  assert.deepEqual(received, [{ status: 'guest' }]);
+});
+
+test('session refresh converts rejected requests to unavailable and remains retryable', async () => {
+  const { createSessionRefreshCoordinator } = await import('../src/features/auth/services/sessionRefreshCoordinator.js');
+  let calls = 0;
+  const coordinator = createSessionRefreshCoordinator(async () => {
+    if (++calls === 1) throw Error('network');
+    return { status: 'guest' };
+  });
+  const received = [];
+  await coordinator.refresh(value => received.push(value));
+  await coordinator.refresh(value => received.push(value));
+  assert.deepEqual(received, [{ status: 'unavailable' }, { status: 'guest' }]);
+});

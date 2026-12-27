@@ -9,7 +9,7 @@ export default function Input({
 }) {
 const baseClasses =
   "w-full rounded-full py-3 pr-5 pl-5 " +
-  "bg-surface-input text-right text-text-primary placeholder:text-text-muted " +
+  "bg-surface-card text-right text-text-primary placeholder:text-text-muted " +
   "border border-border-strong " +
   "transition-all duration-200 " +
   "focus:outline-none " +

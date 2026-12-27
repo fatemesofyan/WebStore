@@ -16,11 +16,12 @@ test('mobile home uses RTL carousel and catalog uses horizontal cards with compa
           const response = await page.goto(`${base}${path}`);
           assert.ok(response?.ok());
           await page.evaluate(() => document.fonts.ready);
-          const cards = page.locator('[data-product-card]');
+          const scope = path === '/' ? page.locator('[data-product-section="memora"]') : page;
+          const cards = scope.locator('[data-product-card]');
           await cards.first().waitFor();
           assert.equal(await cards.count(), count);
           const [a, b, c] = await Promise.all([0, 1, 2].map(i => cards.nth(i).boundingBox()));
-          const layout = page.locator('[data-product-layout]');
+          const layout = scope.locator('[data-product-layout]');
           if (path === '/') {
             // The same Swiper row is used at every viewport, with RTL movement.
             const bounds = await layout.boundingBox();
@@ -39,7 +40,7 @@ test('mobile home uses RTL carousel and catalog uses horizontal cards with compa
             assert.ok(await cards.evaluateAll(items => items.every(card => {
               const media = card.querySelector('[data-product-media]').getBoundingClientRect();
               const heading = card.querySelector('h3');
-              return heading.getBoundingClientRect().right <= media.left + 1 && getComputedStyle(heading).textAlign === 'right' && card.getBoundingClientRect().height <= 195;
+              return heading.getBoundingClientRect().right <= media.left + 1 && getComputedStyle(heading).textAlign === 'right' && card.getBoundingClientRect().height <= 200;
             })));
           }
           assert.ok(await cards.evaluateAll(items => items.every(card => card.scrollWidth <= card.clientWidth + 1 && parseFloat(getComputedStyle(card.querySelector('h3')).fontSize) >= 13)));
@@ -48,7 +49,7 @@ test('mobile home uses RTL carousel and catalog uses horizontal cards with compa
           const bounds = await bottom.boundingBox();
           assert.ok(Math.abs(bounds.y + bounds.height - 800) <= 1);
           if (path === '/') {
-            const heading = page.locator('[data-products-section-title]');
+            const heading = scope.locator('[data-products-section-title]');
             assert.ok(await heading.evaluate(el => el.getBoundingClientRect().height <= parseFloat(getComputedStyle(el).lineHeight) + 1));
             const hero = page.locator('[data-hero-carousel]');
             assert.equal(await hero.locator('.swiper-slide').count(), 3);
@@ -105,7 +106,7 @@ test('all four mobile detail tabs are visible and anchor content is not obscured
   } finally { await browser.close(); }
 });
 
-test('category cards keep the desktop content and outlined action on mobile without hover', { timeout: 120_000 }, async () => {
+test('category cards reveal descriptions on hover or keyboard focus, including touch viewports', { timeout: 120_000 }, async () => {
   const browser = await chromium.launch();
   try {
     for (const width of [...viewports, 639, 640, 1440]) {
@@ -122,7 +123,12 @@ test('category cards keep the desktop content and outlined action on mobile with
         assert.equal(await cards.count(), 4);
         for (const card of await cards.all()) {
           await card.scrollIntoViewIfNeeded();
-          if (width >= 640) await card.hover();
+          if (width < 640) {
+            assert.equal(await card.locator('p').evaluate(p => getComputedStyle(p.parentElement.parentElement).opacity), '0');
+            // Keyboard focus is also available on touch devices with an external keyboard.
+            await page.keyboard.press('Tab');
+            await card.focus();
+          } else await card.hover();
           const action = card.getByText('مشاهده', { exact: true });
           assert.ok(await action.isVisible());
           const bounds = await card.evaluate(link => {

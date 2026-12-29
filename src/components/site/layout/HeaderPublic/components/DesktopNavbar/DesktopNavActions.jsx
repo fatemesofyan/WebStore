@@ -1,4 +1,4 @@
-import { useShopping } from "@/features/shopping/components/ShoppingProvider";
+import { useShoppingCounts } from "@/features/shopping/components/ShoppingProvider";
 import Link from "next/link";
 import NavIcon from "../NavIcon";
 import ProfileMenu from "../ProfileMenu/ProfileMenu";
@@ -20,8 +20,7 @@ const iconClass = `
 `;
 
 export default function DesktopNavActions() {
-  const { summary, favoriteCount } = useShopping();
-  const cartCount = summary.count;
+  const { cartCount, favoriteCount } = useShoppingCounts();
   return (
     <div
       className="flex flex-row-reverse min-w-0 items-center justify-end gap-1 text-text-primary"

@@ -27,8 +27,8 @@ test('each collection resolves unique real mock catalog records without creating
 
 test('article routes have unique slugs, existing images, complete copy and valid reading times', () => {
   const articles = getArticles();
-  assert.equal(articles.length, 9);
-  assert.equal(new Set(articles.map(article => article.slug)).size, 9);
+  assert.equal(articles.length, 11);
+  assert.equal(new Set(articles.map(article => article.slug)).size, 11);
   assert.deepEqual(getArticleStaticParams(), articles.map(({ slug }) => ({ slug })));
   for (const article of articles) {
     assert.deepEqual(getArticleBySlug(article.slug), article);

@@ -63,10 +63,11 @@ export default function DesktopNavbar() {
       <div
         className="mx-auto grid min-h-20 w-[calc(100%-48px)] max-w-7xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4"
       >
-        <DesktopNavigation pathname={pathname} />
+        <div aria-hidden="true" />
         <DesktopLogo />
         <DesktopNavActions />
       </div>
+      <DesktopNavigation pathname={pathname} />
     </div>
   );
 }

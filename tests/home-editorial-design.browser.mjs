@@ -30,20 +30,8 @@ test("article cards are compact and the home about panel is responsive", { timeo
           assert.ok(card.title.length > 0);
           assert.equal(Math.round(card.height), Math.round(cards[0].height));
         }
-        const about = page.locator("[data-about-preview]");
-        await about.scrollIntoViewIfNeeded();
-        const img = about.getByRole("img");
-        assert.ok(await img.evaluate(async image => { await image.decode(); return image.naturalWidth > 0; }));
-        assert.equal(await img.getAttribute("loading"), "lazy");
-        const heading = about.getByRole("heading", { name: "درباره ممورا" });
-        const link = about.getByRole("link", { name: "آشنایی با ممورا" });
-        assert.ok(await heading.isVisible());
-        assert.equal(await link.getAttribute("href"), "/about");
-        const imageBox = await img.boundingBox();
-        const titleBox = await heading.boundingBox();
-        const actionBox = await link.boundingBox();
-        assert.ok(actionBox.height >= 44);
-        assert.ok(width < 768 ? imageBox.y >= actionBox.y + actionBox.height : imageBox.x + imageBox.width <= titleBox.x + 1);
+        assert.equal(await page.locator("[data-about-preview]").count(), 0);
+        assert.ok(await page.locator("footer").getByRole("link", {name: "درباره ما", exact: true}).isVisible());
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       } finally {
         await page.close();

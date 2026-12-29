@@ -56,8 +56,7 @@ function HeroBanner({ banner, isFirst }) {
           height={mobile.height}
         />
         {/* getImageProps supplies optimized src/srcSet for picture art direction. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img {...desktop} draggable={false} />
+        <img {...desktop} alt={banner.alt} draggable={false} />
       </picture>
     </Link>
   );

@@ -1,12 +1,5 @@
 import Link from "next/link";
-import { ROUTES } from "@/config/routes";
-const navigation = [
-  { label: "خانه", href: ROUTES.HOME },
-  { label: "عطر زنانه", href: ROUTES.CATEGORY.WOMEN },
-  { label: "عطر مردانه", href: ROUTES.CATEGORY.MEN },
-  { label: "برندها", href: ROUTES.BRANDS },
-];
-
+import { desktopNavigation } from "../../navigationConfig";
 const navigationLinkClass = `
   relative inline-flex items-center
   whitespace-nowrap py-3
@@ -42,14 +35,14 @@ export default function DesktopNavigation({ pathname }) {
   return (
     <nav
       aria-label="ناوبری اصلی"
-      className="flex min-w-0 items-center gap-2 xl:gap-4"
+      className="flex flex-wrap justify-center items-center gap-x-4 xl:gap-x-6"
     >
-      {navigation.map((item) => (
+      {desktopNavigation.map((item) => (
         <Link
           key={item.href}
           href={item.href}
-          aria-current={pathname === item.href ? "page" : undefined}
-          className={`${navigationLinkClass} ${pathname === item.href ? "font-semibold after:scale-x-100" : ""}`}
+          aria-current={(pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`))) ? "page" : undefined}
+          className={`${navigationLinkClass} ${(pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`))) ? "font-semibold after:scale-x-100" : ""}`}
         >
           {item.label}
         </Link>

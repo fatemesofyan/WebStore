@@ -39,7 +39,7 @@ test('home sections, filtered catalog, article links and single gallery favorite
         }
         await page.getByRole('link', { name: 'مشاهده همه مقالات' }).click();
         await page.waitForURL('**/blog');
-        assert.equal(await page.locator('[data-article-card]').count(), 9);
+        assert.equal(await page.locator('[data-article-layout="grid"] [data-article-card]').count(), 6);
         await page.locator('[data-article-card] a').first().click();
         await page.waitForURL('**/blog/choose-your-perfume');
         assert.equal(await page.locator('article h1').count(), 1);

@@ -60,14 +60,9 @@ test('mobile home uses RTL carousel and catalog uses horizontal cards with compa
                 Math.abs(img.clientWidth / img.clientHeight - 2) < .02;
             }));
           }
-          const groups = page.locator('footer details');
-          assert.equal(await groups.count(), 3);
-          for (const group of await groups.all()) {
-            assert.equal(await group.locator('nav').isVisible(), false);
-            await group.locator('summary').click();
-            assert.equal(await group.locator('nav').isVisible(), true);
-            await group.locator('summary').click();
-            assert.equal(await group.locator('nav').isVisible(), false);
+          assert.equal(await page.locator('footer details').count(), 0);
+          for (const group of await page.locator('footer nav').all()) {
+            assert.ok(await group.isVisible());
           }
         }
       } finally { await page.close(); }

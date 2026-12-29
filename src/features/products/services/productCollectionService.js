@@ -21,6 +21,7 @@ const collectionDefinitions = {
     category: "perfume",
     audience: "men",
   },
+  unisex: { title: "عطر یونیسکس", description: "رایحه‌های یونیسکس ممورا", category: "perfume", audience: "unisex" },
   perfume: {
     title: "خرید عطر",
     description: "مجموعه عطرهای ممورا",

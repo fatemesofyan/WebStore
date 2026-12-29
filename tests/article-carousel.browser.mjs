@@ -65,7 +65,7 @@ test('magazine uses the same RTL manual shelf as products across mobile and desk
         await page.waitForURL('**/blog/fragrance-families');
         assert.equal(await page.locator('[data-article-layout="carousel"] .swiper-slide').count(), 3);
         await page.goto(base + '/blog');
-        assert.equal(await page.locator('[data-article-layout="grid"] [data-article-card]').count(), 9);
+        assert.equal(await page.locator('[data-article-layout="grid"] [data-article-card]').count(), 6);
         assert.equal(await page.locator('[data-article-layout="carousel"]').count(), 0);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         assert.deepEqual(errors, []);

@@ -90,7 +90,7 @@
 
 /* Desktop Hover */
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 
   .card:hover {
     transform: translateY(-3px);
@@ -116,38 +116,29 @@
 }
 
 
-/* Keyboard Accessibility */
+/* Shared touch and keyboard reveal */
 
 .card:focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 4px;
 }
 
+.card:active .description,
 .card:focus-visible .description {
   grid-template-rows: 1fr;
   opacity: 1;
 }
 
+.card:active .overlay::after,
 .card:focus-visible .overlay::after {
   opacity: 1;
 }
 
+.card:active .content,
 .card:focus-visible .content {
   text-shadow: var(--effect-text-shadow-category-hover);
 }
 
-
-/* Touch: same reveal on press; a normal tap still follows the link. */
-@media (any-hover: none) {
-  .card:active .description {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    transition-duration: 0ms;
-  }
-  .card:active .image { transform: scale(1.06); }
-  .card:active .overlay::after { opacity: 1; }
-  .card:active .content { text-shadow: var(--effect-text-shadow-category-hover); }
-}
 
 @media (width < 640px) {
   .card { border-radius: 16px; min-height: 0; }

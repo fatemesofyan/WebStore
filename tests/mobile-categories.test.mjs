@@ -4,7 +4,7 @@ import { getMobileCategories, toMobileCategoryLinks } from '../src/components/si
 
 test('mobile categories keep existing menu links and order', async () => {
   const rows = await getMobileCategories();
-  assert.deepEqual(rows.map(row => row.href), ['/category/women', '/category/men', '/category/unisex', '/brands', '/category/gift-sets']);
+  assert.deepEqual(rows.map(row => row.href), ['/category/women', '/category/men', '/category/unisex', '/category/gift-sets']);
 });
 
 test('category adapter filters duplicate and inactive entries and encodes slugs', () => {
@@ -14,5 +14,5 @@ test('category adapter filters duplicate and inactive entries and encodes slugs'
     { id: 'b', name: 'غیرفعال', slug: 'b', active: false },
     { id: 'c', name: '', slug: 'c' },
   ]);
-  assert.deepEqual(result.map(row => row.href), ['/category/a%20b', '/brands']);
+  assert.deepEqual(result.map(row => row.href), ['/category/a%20b']);
 });

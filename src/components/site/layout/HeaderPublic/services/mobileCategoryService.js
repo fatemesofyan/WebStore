@@ -26,8 +26,6 @@ export function toMobileCategoryLinks(categories) {
       href: ROUTES.CATEGORY.DETAIL(item.slug),
       order: Number.isFinite(item.displayOrder) ? item.displayOrder : 100,
     }));
-  // Brands is navigation, not a catalog category.
-  links.push({ id: "nav-brands", label: "برندها", href: ROUTES.BRANDS, order: 4 });
   return links.sort((a, b) => a.order - b.order);
 }
 

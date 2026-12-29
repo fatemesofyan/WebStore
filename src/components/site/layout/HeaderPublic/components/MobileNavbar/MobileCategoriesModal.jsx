@@ -3,6 +3,7 @@ import { ModalBottomNav } from "./MobileBottomNav";
 import NavIcon from "../NavIcon";
 import Link from "next/link";
 import { ROUTES } from "@/config/routes";
+import { desktopNavigation } from "../../navigationConfig";
 
 function MobileCategoryList({ categories, onClose }) {
   return (
@@ -107,7 +108,7 @@ export default function MobileCategoriesModal({
             </button>
           </div>
 
-          <MobileCategoryList categories={categories} onClose={onClose} />
+          <MobileCategoryList categories={[...categories, ...desktopNavigation.filter(item => [ROUTES.PRODUCTS, ROUTES.PERFUME_FINDER, ROUTES.BLOG].includes(item.href)).map(item => ({ ...item, id: item.href }))]} onClose={onClose} />
           <Link href={ROUTES.FAVORITES} onClick={onClose}
             aria-label={`علاقه‌مندی‌ها، ${favoriteCount} محصول`}
             className="flex min-h-12 items-center gap-3 border-t border-border-subtle px-2 text-sm text-brand-ink focus-visible:outline-2 focus-visible:outline-border-focus">

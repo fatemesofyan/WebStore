@@ -13,6 +13,16 @@ export function selectProductFavorite(snapshot, scope, productId) {
   return snapshot.favorites.includes(String(productId)) ? 2 : 1;
 }
 
+export function selectCartCount(snapshot, scope) {
+  return scope && scope === snapshot.scope
+    ? snapshot.cart.reduce((count, item) => count + item.quantity, 0)
+    : 0;
+}
+
+export function selectFavoriteCount(snapshot, scope) {
+  return scope && scope === snapshot.scope ? snapshot.favorites.length : 0;
+}
+
 export function normalizeShopping(value) {
   return { cart: normalizeCart(value?.cart), favorites: normalizeFavorites(value?.favorites) };
 }

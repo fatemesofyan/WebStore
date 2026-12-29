@@ -14,6 +14,7 @@ export default function CategoryCard({
   return (
     <Link
       href={href}
+      data-category-card
       className={`${styles.card} bg-brand-primary-soft`}
     >
       {/* Category Image */}

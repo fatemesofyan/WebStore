@@ -5,7 +5,6 @@ import PurchaseBenefits from "@/components/site/home/sections/PurchaseBenefits/P
 import PerfumeFinderBanner from "@/components/site/home/sections/PerfumeFinderBanner/PerfumeFinderBanner";
 import { ProductSection } from "@/features/products";
 import { getProductCollection } from "@/features/products/services/productCollectionService";
-import AboutPreview from "@/features/about/components/AboutPreview";
 import ArticleSection from "@/features/articles/components/ArticleSection";
 import { getArticles } from "@/features/articles/services/articleService";
 import { ROUTES } from "@/config/routes";
@@ -40,7 +39,6 @@ export default function HomePage() {
       <CollectionSection collectionKey="gift-sets" />
       <PurchaseBenefits />
       <ArticleSection articles={getArticles().slice(0, 6)} layout="carousel" showAllLink />
-      <AboutPreview />
     </>
   );
 }

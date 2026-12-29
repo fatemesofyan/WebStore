@@ -9,21 +9,26 @@ const AuthContext = createContext(null);
 const demoMode = process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_MEMORA_AUTH_MODE === "demo";
 const initialSession = { status: "loading" };
 
+// Creating this runtime is pure; browser storage is read only when a request starts.
+function createAuthRuntime() {
+  let service;
+  function getService() {
+    if (!service) {
+      let storage;
+      if (demoMode) { try { storage = window.sessionStorage; } catch { /* storage disabled */ } }
+      service = demoMode ? createDemoAuthService({ storage }) : authService;
+    }
+    return service;
+  }
+  return { getService, coordinator: createSessionRefreshCoordinator(() => getService().session()) };
+}
+
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(initialSession);
   const [busy, setBusy] = useState(false);
-  const serviceRef = useRef(null);
   const mutation = useRef(false);
-  const getService = useCallback(() => {
-    if (!serviceRef.current) {
-      let storage;
-      if (demoMode) { try { storage = window.sessionStorage; } catch { /* storage disabled */ } }
-      serviceRef.current = demoMode ? createDemoAuthService({ storage }) : authService;
-    }
-    return serviceRef.current;
-  }, []);
+  const [{ getService, coordinator }] = useState(createAuthRuntime);
 
-  const [coordinator] = useState(() => createSessionRefreshCoordinator(() => getService().session()));
   const refresh = useCallback(() => {
     if (mutation.current) return;
     return coordinator.refresh(next => setSession(previous => {

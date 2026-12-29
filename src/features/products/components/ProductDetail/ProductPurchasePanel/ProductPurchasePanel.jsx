@@ -89,7 +89,7 @@ export default function ProductPurchasePanel({ product, content }) {
   const purchase = useProductPurchase({ product, onAddToCart: ready && !product.isPreviewOnly ? addToCart : undefined });
   const { selectedVariant, isSubmitting } = purchase;
   return (
-    <section dir="rtl" aria-labelledby="product-title" className="flex min-w-0 flex-col gap-3 sm:gap-4 lg:sticky lg:top-24 lg:gap-5">
+    <section dir="rtl" aria-labelledby="product-title" className="flex min-w-0 flex-col gap-3 sm:gap-4 lg:sticky lg:top-[calc(var(--product-header-height,176px)+12px)] lg:gap-5">
       <ProductHeading product={product} content={content} />
       <ProductPrice variant={selectedVariant} quantity={purchase.quantity} />
       <ProductOptions

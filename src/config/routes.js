@@ -33,6 +33,8 @@ export const ROUTES = Object.freeze({
 
   SEARCH: "/search",
 
+  PERFUME_FINDER: "/perfumeFinder",
+
   ABOUT: "/about",
 
   CONTACT: "/contact",

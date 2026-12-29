@@ -23,7 +23,7 @@ test('guest favorites, cart, quantity, reload and login transfer on desktop and 
         await page.locator(`[data-product-card="${slug}"]`).locator('h3 a').click();
         await page.waitForURL(`**/products/${slug}`);
         const panel = page.getByRole('region', { name: 'ساواج ادو پرفیوم' });
-        await panel.getByRole('button', { name: 'حذف از علاقه‌مندی‌ها' }).waitFor();
+        await page.getByRole('region', { name: 'گالری تصاویر محصول' }).getByRole('button', { name: 'حذف از علاقه‌مندی‌ها' }).waitFor();
         await panel.getByRole('button', { name: 'افزودن به سبد خرید' }).click();
         await panel.getByRole('link', { name: 'مشاهده سبد خرید' }).click();
         await page.waitForURL('**/cart');

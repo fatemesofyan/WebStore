@@ -2,6 +2,7 @@ import { normalizeVariants } from "../../products/adapters/productDetailAdapter.
 import { mockProducts } from "../../products/mocks/products.js";
 
 const catalog = new Map(mockProducts.map(product => [String(product.id), product]));
+const variantIndex = new WeakMap();
 const isId = id => typeof id === "string" || Number.isSafeInteger(id);
 export const getCatalogProduct = id => isId(id) ? catalog.get(String(id)) : undefined;
 const keyOf = (productId, variantId) => JSON.stringify([String(productId), String(variantId)]);
@@ -9,22 +10,34 @@ const keyOf = (productId, variantId) => JSON.stringify([String(productId), Strin
 export function resolveOffer(productId, variantId) {
   const product = getCatalogProduct(productId);
   if (!product || product.isPreviewOnly || !isId(variantId)) return null;
-  const variant = normalizeVariants(product).find(item => item.id != null && String(item.id) === String(variantId));
+  // The bundled demo catalog is static. A new catalog object gets a fresh index.
+  let variants = variantIndex.get(product);
+  if (!variants) {
+    variants = new Map(normalizeVariants(product).filter(item => item.id != null).map(item => [String(item.id), item]));
+    variantIndex.set(product, variants);
+  }
+  const variant = variants.get(String(variantId));
   if (!variant || !Number.isSafeInteger(variant.price) || variant.price <= 0 ||
       !Number.isSafeInteger(variant.stock) || variant.stock <= 0) return null;
-  return { product, variant, key: keyOf(productId, variantId) };
+  return { product, variant: { ...variant }, key: keyOf(productId, variantId) };
 }
 
-export function normalizeCart(input) {
+function normalizeCartEntries(input) {
   const lines = new Map();
   for (const item of Array.isArray(input) ? input : []) {
     if (!item || !Number.isSafeInteger(item.quantity) || item.quantity <= 0) continue;
     const offer = resolveOffer(item.productId, item.variantId);
     if (!offer) continue;
     const quantity = Math.min(offer.variant.stock, (lines.get(offer.key)?.quantity ?? 0) + Math.min(item.quantity, offer.variant.stock));
-    lines.set(offer.key, { productId: String(offer.product.id), variantId: String(offer.variant.id), quantity });
+    lines.set(offer.key, { offer, quantity });
   }
   return [...lines.values()];
+}
+
+export function normalizeCart(input) {
+  return normalizeCartEntries(input).map(({ offer, quantity }) => ({
+    productId: String(offer.product.id), variantId: String(offer.variant.id), quantity,
+  }));
 }
 
 export function addCartItem(cart, input) {
@@ -43,24 +56,26 @@ export function addCartItem(cart, input) {
 
 export function changeCartQuantity(cart, productId, variantId, quantity) {
   const offer = resolveOffer(productId, variantId);
-  if (!offer || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > offer.variant.stock ||
-      !cart.some(item => keyOf(item.productId, item.variantId) === offer.key)) {
+  const matches = item => keyOf(item.productId, item.variantId) === offer.key;
+  if (!offer || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > offer.variant.stock || !cart.some(matches)) {
     return { success: false, message: "تعداد انتخابی معتبر نیست یا از موجودی بیشتر است." };
   }
-  return { success: true, cart: cart.map(item => keyOf(item.productId, item.variantId) === offer.key ? { ...item, quantity } : item) };
+  if (!cart.some(item => matches(item) && item.quantity !== quantity)) return { success: true, cart };
+  return { success: true, cart: cart.map(item => matches(item) ? { ...item, quantity } : item) };
 }
 
 export function removeCartItem(cart, productId, variantId) {
   if (!isId(productId) || !isId(variantId)) return cart;
-  return cart.filter(item => keyOf(item.productId, item.variantId) !== keyOf(productId, variantId));
+  const key = keyOf(productId, variantId);
+  const next = cart.filter(item => keyOf(item.productId, item.variantId) !== key);
+  return next.length === cart.length ? cart : next;
 }
 
 export function getCartSummary(cart) {
-  const lines = normalizeCart(cart).map(item => {
-    const { product, variant, key } = resolveOffer(item.productId, item.variantId);
-    const total = variant.price * item.quantity;
-    const discount = (variant.originalPrice ? variant.originalPrice - variant.price : 0) * item.quantity;
-    return { ...item, product, variant, key, total, discount };
+  const lines = normalizeCartEntries(cart).map(({ offer: { product, variant, key }, quantity }) => {
+    const total = variant.price * quantity;
+    const discount = (variant.originalPrice ? variant.originalPrice - variant.price : 0) * quantity;
+    return { productId: String(product.id), variantId: String(variant.id), quantity, product, variant, key, total, discount };
   });
   return lines.reduce((summary, line) => ({
     lines, count: summary.count + line.quantity, total: summary.total + line.total,

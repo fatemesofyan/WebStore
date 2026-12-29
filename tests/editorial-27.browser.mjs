@@ -6,7 +6,7 @@ import { getArticles } from '../src/features/articles/services/articleService.js
 const base = process.env.MEMORA_BASE_URL || 'http://localhost:3025';
 const executablePath = process.env.MEMORA_CHROMIUM_PATH || undefined;
 
-test('editorial pages and about content are responsive and all nine articles are reachable', { timeout: 120_000 }, async () => {
+test('editorial pages and about content are responsive and all articles are reachable', { timeout: 120_000 }, async () => {
   const browser = await chromium.launch({ executablePath });
   try {
     for (const width of [320, 390, 768, 1440]) {
@@ -17,8 +17,8 @@ test('editorial pages and about content are responsive and all nine articles are
       try {
         await page.goto(base);
         assert.equal(await page.locator('[data-article-card]').count(), 6);
-        const preview = page.locator('[data-about-preview]');
-        await preview.getByRole('link', { name: 'آشنایی با ممورا' }).click();
+        assert.equal(await page.locator('[data-about-preview]').count(), 0);
+        await page.locator('footer').getByRole('link', { name: 'درباره ما', exact: true }).click();
         await page.waitForURL('**/about');
         const about = page.locator('[data-about-page]');
         assert.equal(await about.getByRole('heading', { level: 1, name: 'درباره ممورا' }).count(), 1);
@@ -27,7 +27,7 @@ test('editorial pages and about content are responsive and all nine articles are
         assert.ok(await about.locator('img').first().evaluate(async image => { await image.decode(); return image.naturalWidth > 0; }));
         await about.getByRole('link', { name: 'مجله ممورا', exact: true }).first().click();
         await page.waitForURL('**/blog');
-        assert.equal(await page.locator('[data-article-card]').count(), 9);
+        assert.equal(await page.locator('[data-article-layout="grid"] [data-article-card]').count(), 6);
         assert.equal(await page.locator('main h1').count(), 1);
         for (const article of width === 1440 ? getArticles() : getArticles().slice(0, 1)) {
           const response = await page.goto(base + '/blog/' + article.slug);

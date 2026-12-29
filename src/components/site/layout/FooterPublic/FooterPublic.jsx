@@ -96,10 +96,10 @@ export default function FooterPublic() {
               grid
               w-full
               min-w-0
-              grid-cols-1
+              grid-cols-2
               items-start
-              gap-x-6
-              gap-y-0 sm:gap-y-8
+              gap-x-4 sm:gap-x-6
+              gap-y-6 sm:gap-y-8
 
               sm:grid-cols-2
 

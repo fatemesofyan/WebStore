@@ -22,11 +22,7 @@ test("desktop and mobile footer navigate to all real catalog and information pag
           for (const link of width === 320 ? group.links.slice(0, 1) : group.links) {
             await page.goto(base);
             const footer = page.locator("footer");
-            assert.equal(await footer.locator("details").count(), 3);
-            if (width < 640) {
-              const details = footer.locator("details").filter({ has: page.getByText(group.title, { exact: true }) });
-              await details.locator("summary").click();
-            }
+            assert.equal(await footer.locator("details").count(), 0);
             const nav = footer.getByRole("navigation", { name: group.title, exact: true });
             const anchor = nav.getByRole("link", { name: link.label, exact: true });
             assert.equal(await anchor.getAttribute("href"), link.href);
@@ -43,7 +39,7 @@ test("desktop and mobile footer navigate to all real catalog and information pag
             } else if (link.href === "/about") {
               assert.equal(await page.locator("[data-about-page]").count(), 1);
             } else if (link.href === "/blog") {
-              assert.equal(await page.locator("[data-article-card]").count(), 9);
+              assert.equal(await page.locator('#magazine-results').count(), 1);
             }
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
           }

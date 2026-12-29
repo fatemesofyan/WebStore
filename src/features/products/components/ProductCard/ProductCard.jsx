@@ -12,6 +12,10 @@ export default function ProductCard({
   eager = false,
   mobileLayout = "grid",
 }) {
+  // An explicit empty gallery means that no product image has been verified.
+  const gallery = Array.isArray(product.images) ? product.images : null;
+  const primary = gallery?.find(image => image?.isPrimary && image.url) ?? gallery?.find(image => image?.url);
+  const source = gallery ? primary?.url : product.image;
   // Only the mobile catalog uses a horizontal layout (image right, details left in RTL).
   const isMobileList = mobileLayout === "list";
   const mobileClass = isMobileList
@@ -23,7 +27,10 @@ export default function ProductCard({
       className={`group relative isolate flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-border-default bg-surface-card p-1.5 sm:p-2 transition-colors duration-300 hover:border-accent-gold/80 focus-within:border-brand-primary focus-within:after:pointer-events-none focus-within:after:absolute focus-within:after:inset-0 focus-within:after:z-30 focus-within:after:rounded-[inherit] focus-within:after:border focus-within:after:border-brand-primary/60 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-border-focus ${mobileClass}`}
     >
       <ProductImage
-        product={product}
+        productId={product.id}
+        source={source}
+        alt={primary?.alt || product.name}
+        isIllustration={primary?.isIllustration}
         eager={eager}
         mobileLayout={mobileLayout}
       >

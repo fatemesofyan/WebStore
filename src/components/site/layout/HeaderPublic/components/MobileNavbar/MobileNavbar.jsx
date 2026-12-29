@@ -7,7 +7,7 @@ import MobileBottomNav from "./MobileBottomNav";
 import MobileCategoriesModal from "./MobileCategoriesModal";
 import Link from "next/link";
 import { ROUTES } from "@/config/routes";
-import { useShopping } from "@/features/shopping/components/ShoppingProvider";
+import { useShoppingCounts } from "@/features/shopping/components/ShoppingProvider";
 import SearchBox from "@/components/ui/SearchBox/SearchBox";
 
 const MobileTopBar = memo(function MobileTopBar() {
@@ -61,8 +61,7 @@ const MobileTopBar = memo(function MobileTopBar() {
 });
 
 export default function MobileNavbar({ categories = [] }) {
-  const { summary, favoriteCount } = useShopping();
-  const cartCount = summary.count;
+  const { cartCount, favoriteCount } = useShoppingCounts();
   const pathname = usePathname();
 
   const [categoriesOpen, setCategoriesOpen] = useState(false);
@@ -85,7 +84,10 @@ export default function MobileNavbar({ categories = [] }) {
     if (tab.action === "categories") {
       return (
         categoriesOpen ||
-        pathname === "/brands" ||
+        pathname === ROUTES.BRANDS ||
+        pathname === ROUTES.PERFUME_FINDER ||
+        pathname === ROUTES.BLOG || pathname.startsWith(`${ROUTES.BLOG}/`) ||
+        pathname === ROUTES.SEARCH ||
         pathname === ROUTES.PRODUCTS ||
         pathname.startsWith(`${ROUTES.PRODUCTS}/`) ||
         pathname === "/category" ||

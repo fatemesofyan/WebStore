@@ -6,7 +6,10 @@ import { FiImage } from "react-icons/fi";
 import ProductFavoriteButton from "@/features/favorites/components/ProductFavoriteButton";
 
 export default function ProductImage({
-  product,
+  productId,
+  source,
+  alt,
+  isIllustration,
   children,
   eager = false,
   mobileLayout = "grid",
@@ -14,11 +17,6 @@ export default function ProductImage({
   const isMobileList = mobileLayout === "list";
   const isCarousel = mobileLayout === "carousel";
   const [failedSource, setFailedSource] = useState(null);
-  // An explicit empty gallery means that no product image has been verified.
-  const gallery = Array.isArray(product.images) ? product.images : null;
-  const primary = gallery?.find((image) => image?.isPrimary && image.url)
-    ?? gallery?.find((image) => image?.url);
-  const source = gallery ? primary?.url : product.image;
   const hasImage = typeof source === "string" &&
     /^(\/(?!\/)|https:\/\/)/.test(source) &&
     !source.includes("\\") && source !== failedSource;
@@ -28,7 +26,7 @@ export default function ProductImage({
       {hasImage ? (
         <Image
           src={source}
-          alt={primary?.alt || product.name}
+          alt={alt}
           fill
           draggable={false}
           loading={eager ? "eager" : "lazy"}
@@ -46,12 +44,12 @@ export default function ProductImage({
       )}
 
       <ProductFavoriteButton
-        productId={product.id}
+        productId={productId}
         appearance="plain"
         className={`absolute right-1 top-1 z-20 grid size-11 cursor-pointer place-items-center rounded-full bg-surface-card/90 text-brand-ink transition-colors hover:text-product-favorite focus-visible:outline-2 focus-visible:outline-border-focus sm:right-2 sm:top-2 ${isMobileList ? "max-sm:top-0 max-sm:right-0" : ""}`}
       />
 
-      {hasImage && primary?.isIllustration && (
+      {hasImage && isIllustration && (
         <span className="pointer-events-none absolute bottom-1 start-1 z-10 rounded bg-surface-card/95 px-1.5 py-0.5 text-[10px] font-medium leading-4 text-text-secondary">تصویر نمونه</span>
       )}
       {children}

@@ -41,3 +41,5 @@
   .bodySection p, .takeaway p { font-size: 1.075rem; }
 }
 @media (max-width: 480px) { .heroCopy { padding: 1.25rem; } .cta a { width: 100%; } .heroImage { grid-row: 2; } }
+
+@media (min-width: 1024px) { .contents { top: 12rem; } .bodySection { scroll-margin-top: 12rem; } }

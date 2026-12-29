@@ -2,13 +2,12 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { createShoppingStore, GUEST_KEY, initialShoppingSnapshot, selectProductFavorite } from "../services/shoppingStore";
+import { createShoppingStore, GUEST_KEY, initialShoppingSnapshot, selectProductFavorite, selectCartCount, selectFavoriteCount } from "../services/shoppingStore";
 import { getCartSummary } from "@/features/cart/utils/cart";
 
-const ShoppingContext = createContext(null);
 const StoreContext = createContext(null);
 const serverSnapshot = () => initialShoppingSnapshot;
-const serverFavoriteSnapshot = () => 0;
+const serverZeroSnapshot = () => 0;
 function browserStorage(name) {
   try { return window[name]; } catch { return undefined; }
 }
@@ -29,13 +28,11 @@ export function ShoppingProvider({ children }) {
     return () => window.removeEventListener("storage", sync);
   }, [store]);
   const access = useMemo(() => ({ store, scope, unavailable: status === "unavailable" }), [store, scope, status]);
-  return <StoreContext.Provider value={access}>
-    <ShoppingSnapshotProvider access={access}>{children}</ShoppingSnapshotProvider>
-  </StoreContext.Provider>;
+  return <StoreContext.Provider value={access}>{children}</StoreContext.Provider>;
 }
 
-function ShoppingSnapshotProvider({ access, children }) {
-  const { store, scope, unavailable } = access;
+export function useShopping() {
+  const { store, scope, unavailable } = useShoppingAccess();
   const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, serverSnapshot);
   const ready = Boolean(scope && scope === snapshot.scope);
   const data = ready ? snapshot : initialShoppingSnapshot;
@@ -46,17 +43,10 @@ function ShoppingSnapshotProvider({ access, children }) {
     removeFromCart: (productId, variantId) => store.remove(scope, productId, variantId),
     toggleFavorite: id => store.toggle(scope, id),
   }), [store, scope]);
-  const value = useMemo(() => ({
+  return useMemo(() => ({
     ready, unavailable, persistent: data.persistent,
     favorites: data.favorites, favoriteCount: data.favorites.length, summary, ...actions,
   }), [ready, unavailable, data.persistent, data.favorites, summary, actions]);
-  return <ShoppingContext.Provider value={value}>{children}</ShoppingContext.Provider>;
-}
-
-export function useShopping() {
-  const value = useContext(ShoppingContext);
-  if (!value) throw new Error("useShopping requires ShoppingProvider");
-  return value;
 }
 
 function useShoppingAccess() {
@@ -65,12 +55,22 @@ function useShoppingAccess() {
   return access;
 }
 
+// Header badges need only counts, not full product/price summaries.
+export function useShoppingCounts() {
+  const { store, scope } = useShoppingAccess();
+  const getCartCount = useCallback(() => selectCartCount(store.getSnapshot(), scope), [store, scope]);
+  const getFavoriteCount = useCallback(() => selectFavoriteCount(store.getSnapshot(), scope), [store, scope]);
+  const cartCount = useSyncExternalStore(store.subscribe, getCartCount, serverZeroSnapshot);
+  const favoriteCount = useSyncExternalStore(store.subscribe, getFavoriteCount, serverZeroSnapshot);
+  return { cartCount, favoriteCount };
+}
+
 // A primitive snapshot prevents unrelated cart/favorite changes from rerendering controls.
 export function useProductFavorite(productId) {
   const { store, scope } = useShoppingAccess();
   const id = String(productId);
   const getSnapshot = useCallback(() => selectProductFavorite(store.getSnapshot(), scope, id), [store, scope, id]);
-  const state = useSyncExternalStore(store.subscribe, getSnapshot, serverFavoriteSnapshot);
+  const state = useSyncExternalStore(store.subscribe, getSnapshot, serverZeroSnapshot);
   const toggle = useCallback(() => store.toggle(scope, id), [store, scope, id]);
   return { ready: state !== 0, isFavorite: state === 2, toggle };
 }

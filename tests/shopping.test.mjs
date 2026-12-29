@@ -149,3 +149,60 @@ test('malformed cart payloads and identifiers do not throw or alter valid lines'
   assert.equal(removeCartItem(lines, { toString: null }, 101), lines);
   assert.equal(removeCartItem(lines, 1, { toString: null }), lines);
 });
+
+test('header count selectors reflect only the active shopping scope', async () => {
+  const { selectCartCount, selectFavoriteCount, initialShoppingSnapshot } = await import('../src/features/shopping/services/shoppingStore.js');
+  const store = createShoppingStore();
+  const io = adapters();
+  for (const select of [selectCartCount, selectFavoriteCount]) {
+    assert.equal(select(initialShoppingSnapshot, 'guest'), 0);
+  }
+  store.activate('guest', io);
+  store.add('guest', item(3));
+  assert.equal(selectCartCount(store.getSnapshot(), 'guest'), 3);
+  assert.equal(selectFavoriteCount(store.getSnapshot(), 'guest'), 0);
+  store.toggle('guest', 2);
+  assert.equal(selectCartCount(store.getSnapshot(), 'guest'), 3);
+  assert.equal(selectFavoriteCount(store.getSnapshot(), 'guest'), 1);
+  store.activate(account, io);
+  for (const select of [selectCartCount, selectFavoriteCount]) {
+    assert.equal(select(store.getSnapshot(), 'guest'), 0);
+    assert.equal(select(store.getSnapshot(), null), 0);
+  }
+  assert.equal(selectCartCount(store.getSnapshot(), account), 3);
+  assert.equal(selectFavoriteCount(store.getSnapshot(), account), 1);
+});
+
+test('unchanged quantities and absent removals do not publish or persist', () => {
+  const io = adapters();
+  const store = createShoppingStore();
+  store.activate('guest', io);
+  store.add('guest', item(2));
+  const original = store.getSnapshot();
+  let writes = 0;
+  let notifications = 0;
+  const setItem = io.guest.setItem;
+  io.guest.setItem = (...args) => { writes++; setItem(...args); };
+  const unsubscribe = store.subscribe(() => notifications++);
+  assert.equal(store.quantity('guest', 1, 101, 2).success, true);
+  assert.equal(store.remove('guest', 2, 102).success, true);
+  assert.equal(store.getSnapshot(), original);
+  assert.equal(writes, 0);
+  assert.equal(notifications, 0);
+  assert.equal(store.quantity('guest', 1, 101, 3).success, true);
+  assert.equal(writes, 1);
+  assert.equal(notifications, 1);
+  unsubscribe();
+});
+
+test('cached variant lookup does not expose mutable offer data to callers', () => {
+  const offer = resolveOffer(1, 101);
+  const oldPrice = offer.variant.price;
+  const oldStock = offer.variant.stock;
+  offer.variant.price = 1;
+  offer.variant.stock = 1;
+  const next = resolveOffer(1, 101);
+  assert.equal(next.variant.price, oldPrice);
+  assert.equal(next.variant.stock, oldStock);
+  assert.equal(getCartSummary([item(2)]).total, oldPrice * 2);
+});

@@ -1,7 +1,7 @@
 import { mockProducts } from '../mocks/products.js';
 import getProductPricing from '../utils/getProductPricing.js';
 import { getProductCollection } from './productCollectionService.js';
-import { catalogText } from './catalogNavigation.js';
+import { normalizeSearchQuery, normalizeSearchText } from '../../../lib/searchText.js';
 
 export const sortOptions = [
   ['default', 'پیش‌فرض'], ['best-sellers', 'پرفروش‌ترین'],
@@ -25,14 +25,24 @@ export function catalogFilterParams(filters) {
 }
 export function getCatalogListing(products = mockProducts, params = {}) {
   const filters = readCatalogFilters(params);
-  const brands = [...new Set(products.map(p=>p.brand).filter(Boolean))].sort();
-  const rows = products.map(product => ({ product, pricing: getProductPricing(product) }));
-  const visible = rows.filter(({product:p, pricing}) =>
-    (!filters.brand || catalogText(p.brand) === catalogText(filters.brand)) &&
-    (!filters.type || p.category === filters.type) && (!filters.audience || p.audience === filters.audience) &&
-    (filters.minPrice == null || (pricing.price != null && pricing.price >= filters.minPrice)) &&
-    (filters.maxPrice == null || (pricing.price != null && pricing.price <= filters.maxPrice)) &&
-    (!filters.inStock || (p.stock > 0 && pricing.price != null)) && (!filters.discount || pricing.hasOriginalPriceDiscount));
+  const brands = new Set();
+  const brand = normalizeSearchQuery(filters.brand);
+  const visible = [];
+  for (const product of products) {
+    if (product.brand) brands.add(product.brand);
+    if (brand && normalizeSearchText(product.brand) !== brand) continue;
+    if (filters.type && product.category !== filters.type) continue;
+    if (filters.audience && product.audience !== filters.audience) continue;
+    if (filters.inStock && !(product.stock > 0)) continue;
+
+    const pricing = getProductPricing(product);
+    const { price, hasOriginalPriceDiscount } = pricing;
+    if (filters.minPrice != null && (price == null || price < filters.minPrice)) continue;
+    if (filters.maxPrice != null && (price == null || price > filters.maxPrice)) continue;
+    if (filters.inStock && price == null) continue;
+    if (filters.discount && !hasOriginalPriceDiscount) continue;
+    visible.push({ product, pricing });
+  }
   const rank = key => new Map((getProductCollection(key)?.products ?? []).map((p,i)=>[p.id,i]));
   const sort = filters.sort;
   if (sort === 'price-asc' || sort === 'price-desc') visible.sort((a,b) => {
@@ -46,5 +56,5 @@ export function getCatalogListing(products = mockProducts, params = {}) {
   } else if (sort === 'newest') visible.sort((a,b)=>Number(b.product.badges?.includes('NEW')??false)-Number(a.product.badges?.includes('NEW')??false));
   else if (sort === 'offers') visible.sort((a,b)=>b.pricing.discountRate-a.pricing.discountRate);
   else if (sort === 'rating') visible.sort((a,b)=>(b.product.rating??-1)-(a.product.rating??-1));
-  return {filters, brands, rows: visible};
+  return { filters, brands: [...brands].sort(), rows: visible };
 }

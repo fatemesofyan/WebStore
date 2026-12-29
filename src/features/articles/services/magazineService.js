@@ -1,5 +1,5 @@
 import { getArticles } from './articleService.js';
-import { catalogText } from '../../products/services/catalogNavigation.js';
+import { normalizeSearchQuery, matchesSearch } from '../../../lib/searchText.js';
 export const articleCategories = [
   {slug:'buying-guide', label:'راهنمای خرید'},
   {slug:'fragrance', label:'دانش رایحه'},
@@ -20,9 +20,12 @@ export function magazineHref({category='',q='',page=1}={}) {
   return `/blog${category ? `/category/${encodeURIComponent(category)}` : ''}${params.size ? `?${params}` : ''}`;
 }
 export function getMagazine({category='',q='',page=1}={}) {
-  const query=catalogText(q);
-  const terms=query.split(/\s+/).filter(Boolean);
-  const articles=getArticles().filter(a=>(!category || articleCategory(a).slug===category) && terms.every(t=>catalogText([a.title,a.excerpt,a.category].join(' ')).includes(t)));
+  const query = normalizeSearchQuery(q);
+  const terms = query.split(/\s+/u).filter(Boolean);
+  const articles = getArticles().filter(article =>
+    (!category || articleCategory(article).slug === category) &&
+    matchesSearch([article.title, article.excerpt, article.category], terms)
+  );
   const pageSize=6;
   const pageCount=Math.max(1,Math.ceil(articles.length/pageSize));
   const n=Number(page);
